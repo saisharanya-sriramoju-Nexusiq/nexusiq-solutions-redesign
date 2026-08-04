@@ -17,10 +17,9 @@ export default function Footer() {
           {/* Brand */}
           <div className="flex h-full min-w-0 flex-col">
             <div className="flex items-center">
-
               <Logo height={null} className="h-full min-w-0 max-h-[140px] lg:max-h-[125px] xl:max-h-[155px] 2xl:max-h-[185px]" />
             </div>
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-nexus-muted">
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-nexus-muted">
               The enterprise AI consulting partner. We architect, build, and scale
               intelligent systems for the world's most influential organizations.
             </p>
@@ -83,4 +82,3 @@ function FooterCol({ title, links }) {
     </div>
   );
 }
-
