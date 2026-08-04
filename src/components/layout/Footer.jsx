@@ -16,7 +16,7 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {/* Brand */}
           <div>
-            <Logo height={72} />
+            <Logo height={44} />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-nexus-muted">
               The enterprise AI consulting partner. We architect, build, and scale
               intelligent systems for the world's most influential organizations.
