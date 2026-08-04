@@ -56,7 +56,7 @@ function MagneticButton({ children, className, ...props }) {
   );
 }
 
-/* ---------- Mega menu ---------- */
+/* ---------- Mega menu content ---------- */
 const container = {
   hidden: {},
   show: { transition: { staggerChildren: 0.045, delayChildren: 0.05 } },
@@ -65,60 +65,6 @@ const itemV = {
   hidden: { opacity: 0, y: 12 },
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
 };
-
-function MegaPanel({ item, active }) {
-  const cols = item.sections.length >= 2 ? "md:grid-cols-3" : "md:grid-cols-2";
-
-  return (
-    <AnimatePresence>
-      {active && (
-        <motion.div
-          initial={{ opacity: 0, y: 10, scale: 0.985 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 8, scale: 0.99 }}
-          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-          className="absolute left-1/2 top-full z-50 w-[1400px] max-w-[calc(100vw-2.5rem)] -translate-x-1/2 pt-3"
-        >
-          <div
-            className="overflow-hidden rounded-3xl border border-white/[0.08] p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
-            style={{ background: "rgba(11,17,32,0.88)" }}
-          >
-            {/* gradient divider top */}
-            <div className="neural-rule neural-rule-glow mb-5" />
-
-            <div className={`grid ${cols} gap-6`}>
-              {item.sections.map((section) => (
-                <motion.div
-                  key={section.title}
-                  variants={container}
-                  initial="hidden"
-                  animate="show"
-                  className="space-y-1"
-                >
-                  <div className="data-label mb-3">{section.title}</div>
-                  <div className="space-y-1.5">
-                    {section.items.map((entry) => (
-                      <motion.div key={entry.label} variants={itemV}>
-                        <MegaCard entry={entry} />
-                      </motion.div>
-                    ))}
-                  </div>
-                </motion.div>
-              ))}
-
-              {item.featured && (
-                <motion.div variants={container} initial="hidden" animate="show" className="hidden md:block">
-                  <div className="data-label mb-3">Spotlight</div>
-                  <FeaturedCard featured={item.featured} />
-                </motion.div>
-              )}
-            </div>
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
 
 function MegaCard({ entry }) {
   return (
@@ -185,39 +131,66 @@ function FeaturedCard({ featured }) {
   );
 }
 
-/* ---------- Nav item ---------- */
-function NavItem({ item }) {
-  const location = useLocation();
-  const [open, setOpen] = useState(false);
-  const timer = useRef();
-
-  const isActive = item.type === "link" && location.pathname === item.href;
-
-  if (item.type === "link") {
-    return (
-      <Link
-        to={item.href}
-        className="group relative flex items-center px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300"
-        style={{ color: isActive ? "#FFFFFF" : "#CBD5E1" }}
-      >
-        {item.label}
-        <span
-          className="absolute inset-x-3.5 bottom-0.5 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-          style={{ background: "#16B8F5" }}
-        />
-        {isActive && (
-          <span className="absolute -bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#22D3EE] animate-breathe" />
-        )}
-      </Link>
-    );
-  }
-
+/* ---------- Shared mega panel — anchored to the navbar, viewport-safe ---------- */
+function SharedMegaPanel({ active }) {
   return (
-    <div
-      className="relative"
-      onMouseEnter={() => { clearTimeout(timer.current); setOpen(true); }}
-      onMouseLeave={() => { timer.current = setTimeout(() => setOpen(false), 120); }}
-    >
+    <div className="absolute inset-x-0 top-full z-50">
+      <AnimatePresence mode="wait">
+        {active && (
+          <motion.div
+            key={active.label}
+            initial={{ opacity: 0, y: 10, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 8, scale: 0.99 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            className="px-6 pt-3 lg:px-8"
+          >
+            <div
+              className="mx-auto max-w-[1440px] overflow-hidden rounded-3xl border border-white/[0.08] p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
+              style={{ background: "rgba(11,17,32,0.88)" }}
+            >
+              <div className="neural-rule neural-rule-glow mb-5" />
+
+              <div className={`grid gap-6 ${active.sections.length >= 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+                {active.sections.map((section) => (
+                  <motion.div
+                    key={section.title}
+                    variants={container}
+                    initial="hidden"
+                    animate="show"
+                    className="space-y-1"
+                  >
+                    <div className="data-label mb-3">{section.title}</div>
+                    <div className="space-y-1.5">
+                      {section.items.map((entry) => (
+                        <motion.div key={entry.label} variants={itemV}>
+                          <MegaCard entry={entry} />
+                        </motion.div>
+                      ))}
+                    </div>
+                  </motion.div>
+                ))}
+
+                {active.featured && (
+                  <motion.div variants={container} initial="hidden" animate="show" className="hidden md:block">
+                    <div className="data-label mb-3">Spotlight</div>
+                    <FeaturedCard featured={active.featured} />
+                  </motion.div>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+/* ---------- Nav trigger ---------- */
+function NavTrigger({ item, active, onHover }) {
+  const open = active;
+  return (
+    <div onMouseEnter={() => onHover(item)}>
       <button
         className="group relative flex items-center gap-1 px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300"
         style={{ color: open ? "#16B8F5" : "#CBD5E1" }}
@@ -231,8 +204,28 @@ function NavItem({ item }) {
           style={{ background: "#16B8F5" }}
         />
       </button>
-      <MegaPanel item={item} active={open} />
     </div>
+  );
+}
+
+function NavLink({ item }) {
+  const location = useLocation();
+  const isActive = location.pathname === item.href;
+  return (
+    <Link
+      to={item.href}
+      className="group relative flex items-center px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300"
+      style={{ color: isActive ? "#FFFFFF" : "#CBD5E1" }}
+    >
+      {item.label}
+      <span
+        className="absolute inset-x-3.5 bottom-0.5 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+        style={{ background: "#16B8F5" }}
+      />
+      {isActive && (
+        <span className="absolute -bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#22D3EE] animate-breathe" />
+      )}
+    </Link>
   );
 }
 
@@ -321,6 +314,8 @@ function MobileItem({ item, onClose }) {
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeMenu, setActiveMenu] = useState(null);
+  const closeTimer = useRef();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -329,10 +324,20 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const openMenu = (item) => {
+    clearTimeout(closeTimer.current);
+    setActiveMenu(item);
+  };
+  const scheduleClose = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setActiveMenu(null), 140);
+  };
+
   return (
     <>
       <header
         className="fixed inset-x-0 top-0 z-50 transition-all duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+        onMouseLeave={scheduleClose}
         style={{
           backgroundColor: scrolled ? "rgba(5,8,22,0.92)" : "transparent",
           backdropFilter: scrolled ? "blur(20px)" : "none",
@@ -349,13 +354,17 @@ export default function Navbar() {
 
           {/* Center nav */}
           <nav className="hidden items-center lg:flex">
-            {navigation.map((item) => (
-              <NavItem key={item.label} item={item} />
-            ))}
+            {navigation.map((item) =>
+              item.type === "link" ? (
+                <NavLink key={item.label} item={item} />
+              ) : (
+                <NavTrigger key={item.label} item={item} active={activeMenu?.label === item.label} onHover={openMenu} />
+              )
+            )}
           </nav>
 
           {/* CTAs */}
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
             <button
               className="rounded-lg border px-4 py-2 text-sm font-medium text-[#16B8F5] transition-colors duration-300"
               style={{ borderColor: "#16B8F5" }}
@@ -364,7 +373,8 @@ export default function Navbar() {
             >
               Contact
             </button>
-            <MagneticButton className="group relative overflow-hidden rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-all duration-300"
+            <MagneticButton
+              className="group relative overflow-hidden rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-all duration-300"
               style={{ background: "#0B1E78" }}
               onMouseEnter={(e) => { e.currentTarget.style.background = "#1E3A8A"; e.currentTarget.style.boxShadow = "0 0 30px rgba(11,30,120,0.4)"; }}
               onMouseLeave={(e) => { e.currentTarget.style.background = "#0B1E78"; e.currentTarget.style.boxShadow = "none"; }}
@@ -379,6 +389,9 @@ export default function Navbar() {
             <Menu className="h-6 w-6" />
           </button>
         </div>
+
+        {/* Shared mega panel — centered to navbar container, never overflows */}
+        <SharedMegaPanel active={activeMenu} />
       </header>
       <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
