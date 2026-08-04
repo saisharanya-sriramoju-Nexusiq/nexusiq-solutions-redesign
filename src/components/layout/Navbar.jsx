@@ -250,7 +250,7 @@ function MobileDrawer({ open, onClose }) {
             className="fixed right-0 top-0 z-[70] h-full w-[88%] max-w-sm overflow-y-auto bg-[#0B1120] lg:hidden"
           >
             <div className="flex items-center justify-between border-b border-nexus-border p-5">
-              <Logo height={44} />
+              <Logo variant="nav" className="h-[40px]" />
               <button onClick={onClose} className="rounded-lg p-2 text-nexus-subtext hover:bg-white/5">
                 <X className="h-5 w-5" />
               </button>
@@ -349,7 +349,7 @@ export default function Navbar() {
         <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between px-6 lg:px-8">
           {/* Logo */}
           <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full items-center">
-            <Logo height={88} />
+            <Logo variant="nav" className="h-[40px] lg:h-[44px] xl:h-[48px] 2xl:h-[52px]" />
           </Link>
 
           {/* Center nav */}

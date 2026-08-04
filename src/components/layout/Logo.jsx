@@ -1,42 +1,65 @@
-import { LOGO_URL } from "@/data/navigation";
+import { useLogoUrls } from "@/lib/logoAssets";
 
 /**
- * Renders the official NexusIQ Solutions logo exactly as provided.
- * Transparent background, original aspect ratio locked, no effects.
+ * Renders the NexusIQ Solutions logo.
  *
- * When `height` is numeric (navbar / mobile drawer), the logo is rendered at
- * integer pixel dimensions derived from the native asset (1024×485) so the
- * browser performs a single clean downscale with no fractional-pixel softening.
- * When `height` is null (footer), it fills the container height responsively.
+ * variant="nav"    — horizontal lockup (wordmark + Q icon) for the navbar /
+ *                   mobile drawer. Height is driven by the caller via className
+ *                   (e.g. h-[40px] xl:h-[52px]); width follows the asset aspect.
+ * variant="footer" — tightened stacked lockup for the footer. Fills the brand
+ *                    column width (left-aligned to the artwork edge), height
+ *                    follows.
+ *
+ * Both variants are transparent PNGs generated client-side from the high-res
+ * source, so they render crisp at every display size (including retina).
  */
-const NATIVE_W = 1024;
-const NATIVE_H = 485;
+export default function Logo({ variant = "nav", className = "" }) {
+  const urls = useLogoUrls();
+  const src = urls?.[variant];
+  const isFooter = variant === "footer";
 
-export default function Logo({ height = 100, className = "" }) {
-  const fixed = typeof height === "number";
-  const displayW = fixed ? Math.round(height * NATIVE_W / NATIVE_H) : undefined;
-  const displayH = fixed ? height : undefined;
+  if (isFooter) {
+    return (
+      <span
+        className={`block w-full ${className}`}
+        style={{ lineHeight: 0 }}
+      >
+        {src && (
+          <img
+            src={src}
+            alt="NexusIQ Solutions"
+            draggable={false}
+            style={{
+              display: "block",
+              width: "100%",
+              height: "auto",
+              maxWidth: "100%",
+            }}
+          />
+        )}
+      </span>
+    );
+  }
 
   return (
     <span
       className={`inline-flex items-center ${className}`}
-      style={{ height: displayH ?? "100%", lineHeight: 0 }}>
-      
-      <img
-        src={LOGO_URL}
-        alt="NexusIQ Solutions"
-        width={displayW}
-        height={displayH}
-        draggable={false}
-        style={{
-          height: displayH ?? "100%",
-          width: displayW ?? "auto",
-          maxWidth: "none",
-          objectFit: "contain",
-          display: "block",
-          imageRendering: "auto"
-        }} className="rounded-md" />
-      
-    </span>);
-
+      style={{ lineHeight: 0 }}
+    >
+      {src && (
+        <img
+          src={src}
+          alt="NexusIQ Solutions"
+          draggable={false}
+          style={{
+            display: "block",
+            height: "100%",
+            width: "auto",
+            maxWidth: "none",
+            imageRendering: "auto",
+          }}
+        />
+      )}
+    </span>
+  );
 }

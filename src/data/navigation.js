@@ -1,8 +1,10 @@
 // Central navigation configuration for NexusIQ Solutions.
 // Every non-Home item opens a premium full-width mega menu.
 
+// High-resolution source logo (1024x489). The on-screen navbar/footer variants
+// are cropped from this client-side in src/lib/logoAssets.js.
 export const LOGO_URL =
-  "https://base44.app/api/apps/6a7174dcea486fa038959595/files/mp/public/6a7174dcea486fa038959595/81eb3de2c_nexusiq-logo-transparent.png";
+  "https://media.base44.com/images/public/6a7174dcea486fa038959595/b30744faf_image.png";
 
 export const navigation = [
   { label: "Home", type: "link", href: "/" },
