@@ -21,7 +21,6 @@ export default function Logo({ height = 50, className = "" }) {
           maxWidth: "none",
           objectFit: "contain",
           display: "block",
-          mixBlendMode: "lighten",
         }}
         draggable={false}
       />
