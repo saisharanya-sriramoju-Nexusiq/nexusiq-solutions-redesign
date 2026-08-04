@@ -14,14 +14,14 @@ const NATIVE_H = 485;
 
 export default function Logo({ height = 100, className = "" }) {
   const fixed = typeof height === "number";
-  const displayW = fixed ? Math.round((height * NATIVE_W) / NATIVE_H) : undefined;
+  const displayW = fixed ? Math.round(height * NATIVE_W / NATIVE_H) : undefined;
   const displayH = fixed ? height : undefined;
 
   return (
     <span
       className={`inline-flex items-center ${className}`}
-      style={{ height: displayH ?? "100%", lineHeight: 0 }}
-    >
+      style={{ height: displayH ?? "100%", lineHeight: 0 }}>
+      
       <img
         src={LOGO_URL}
         alt="NexusIQ Solutions"
@@ -34,9 +34,9 @@ export default function Logo({ height = 100, className = "" }) {
           maxWidth: "none",
           objectFit: "contain",
           display: "block",
-          imageRendering: "auto",
-        }}
-      />
-    </span>
-  );
+          imageRendering: "auto"
+        }} className="rounded-md" />
+      
+    </span>);
+
 }
