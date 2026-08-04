@@ -17,7 +17,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="flex h-full min-w-0 flex-col">
             <Logo variant="footer" className="w-[220px]" />
-            <p className="mt-3 max-w-[220px] text-sm leading-relaxed text-nexus-muted">The enterprise AI consulting partner. We architect, build, and scale intelligent systems for the world's most influential organizations.
+            <p className="mt-3 max-w-[320px] text-sm leading-relaxed text-nexus-muted">The enterprise AI consulting partner. We architect, build, and scale intelligent systems for the world's most influential organizations.
 
 
             </p>
