@@ -16,8 +16,8 @@ export default function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {/* Brand */}
           <div className="flex h-full min-w-0 flex-col">
-            // <div className="flex min-h-0 min-w-0 flex-1 items-center">
             <div className="flex items-center">
+
               <Logo height={null} className="h-full min-w-0 max-h-[140px] lg:max-h-[125px] xl:max-h-[155px] 2xl:max-h-[185px]" />
             </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-nexus-muted">
@@ -83,3 +83,4 @@ function FooterCol({ title, links }) {
     </div>
   );
 }
+
