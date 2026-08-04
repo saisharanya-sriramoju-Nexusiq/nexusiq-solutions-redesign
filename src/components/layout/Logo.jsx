@@ -5,7 +5,7 @@ import { LOGO_URL } from "@/data/navigation";
  * Transparent background, original aspect ratio locked, no effects.
  * Height is constrained (default 44px); width scales proportionally.
  */
-export default function Logo({ height = 44, className = "" }) {
+export default function Logo({ height = 50, className = "" }) {
   return (
     <span
       className={`inline-flex items-center ${className}`}
