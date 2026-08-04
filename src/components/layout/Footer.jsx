@@ -15,8 +15,10 @@ export default function Footer() {
       <div className="mx-auto max-w-[1600px] px-6 py-16 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           {/* Brand */}
-          <div>
-            <Logo height={44} />
+          <div className="flex h-full min-w-0 flex-col">
+            <div className="flex min-h-0 min-w-0 flex-1 items-center">
+              <Logo height={null} className="h-full min-w-0 max-h-[140px] lg:max-h-[125px] xl:max-h-[155px] 2xl:max-h-[185px]" />
+            </div>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-nexus-muted">
               The enterprise AI consulting partner. We architect, build, and scale
               intelligent systems for the world's most influential organizations.
