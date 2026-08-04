@@ -2,7 +2,7 @@
 // Every non-Home item opens a premium full-width mega menu.
 
 export const LOGO_URL =
-  "https://media.base44.com/images/public/6a7174dcea486fa038959595/ed8051fb1_NexusSolutions_Transparent_1.png";
+  "https://base44.app/api/apps/6a7174dcea486fa038959595/files/mp/public/6a7174dcea486fa038959595/81eb3de2c_nexusiq-logo-transparent.png";
 
 export const navigation = [
   { label: "Home", type: "link", href: "/" },
