@@ -4,9 +4,9 @@ import Logo from "./Logo";
 import { navigation } from "@/data/navigation";
 
 const SOLUTION_LINKS = [
-  "AI Transformation", "Generative AI", "Agentic AI", "Intelligent Automation",
-  "Predictive AI & ML", "Computer Vision", "Data & Analytics", "AI Workforce Transformation",
-];
+"AI Transformation", "Generative AI", "Agentic AI", "Intelligent Automation",
+"Predictive AI & ML", "Computer Vision", "Data & Analytics", "AI Workforce Transformation"];
+
 
 export default function Footer() {
   return (
@@ -19,21 +19,21 @@ export default function Footer() {
             <div className="flex items-center">
               <Logo height={null} className="h-full min-w-0 max-h-[140px] lg:max-h-[125px] xl:max-h-[155px] 2xl:max-h-[185px]" />
             </div>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-nexus-muted">
-              The enterprise AI consulting partner. We architect, build, and scale
-              intelligent systems for the world's most influential organizations.
+            <p className="max-w-xs text-sm leading-relaxed text-nexus-muted">The enterprise AI consulting partner. We architect, build, and scale intelligent systems for the world's most influential organizations.
+
+
             </p>
             <div className="mt-6 flex gap-3">
-              {[Linkedin, Twitter, Github].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="flex h-9 w-9 items-center justify-center rounded-lg border border-nexus-border text-nexus-muted transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan"
-                  aria-label="social link"
-                >
+              {[Linkedin, Twitter, Github].map((Icon, i) =>
+              <a
+                key={i}
+                href="#"
+                className="flex h-9 w-9 items-center justify-center rounded-lg border border-nexus-border text-nexus-muted transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan"
+                aria-label="social link">
+                
                   <Icon className="h-4 w-4" />
                 </a>
-              ))}
+              )}
             </div>
           </div>
 
@@ -58,8 +58,8 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>);
+
 }
 
 function FooterCol({ title, links }) {
@@ -67,18 +67,18 @@ function FooterCol({ title, links }) {
     <div>
       <div className="data-label mb-4">{title}</div>
       <ul className="space-y-2.5">
-        {links.map((l) => (
-          <li key={l}>
+        {links.map((l) =>
+        <li key={l}>
             <Link
-              to="#"
-              className="group inline-flex items-center gap-1 text-sm text-nexus-subtext transition-colors hover:text-nexus-cyan"
-            >
+            to="#"
+            className="group inline-flex items-center gap-1 text-sm text-nexus-subtext transition-colors hover:text-nexus-cyan">
+            
               {l}
               <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
             </Link>
           </li>
-        ))}
+        )}
       </ul>
-    </div>
-  );
+    </div>);
+
 }
