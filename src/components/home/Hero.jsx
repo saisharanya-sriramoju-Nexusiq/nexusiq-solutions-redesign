@@ -2,26 +2,26 @@ import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 
 const STATS = [
-  { value: "120+", label: "Enterprise Deployments" },
-  { value: "42%", label: "Average ROI" },
-  { value: "9", label: "Industries Served" },
-  { value: "500+", label: "AI Practitioners" },
-];
+{ value: "120+", label: "Enterprise Deployments" },
+{ value: "42%", label: "Average ROI" },
+{ value: "9", label: "Industries Served" },
+{ value: "500+", label: "AI Practitioners" }];
+
 
 export default function Hero({ heroImage }) {
   return (
     <section className="relative min-h-screen overflow-hidden bg-nexus-bg">
       {/* Background image */}
       <div className="absolute inset-0">
-        {heroImage ? (
-          <img
-            src={heroImage}
-            alt=""
-            className="h-full w-full object-cover opacity-60"
-          />
-        ) : (
-          <div className="grid-bg h-full w-full opacity-40" />
-        )}
+        {heroImage ?
+        <img
+          src={heroImage}
+          alt=""
+          className="h-full w-full object-cover opacity-60" /> :
+
+
+        <div className="grid-bg h-full w-full opacity-40" />
+        }
         <div className="absolute inset-0 bg-gradient-to-r from-nexus-bg via-nexus-bg/80 to-nexus-bg/30" />
         <div className="absolute inset-0 bg-gradient-to-t from-nexus-bg via-transparent to-nexus-bg/60" />
       </div>
@@ -35,15 +35,15 @@ export default function Hero({ heroImage }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-4xl"
-        >
+          className="max-w-4xl">
+          
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/20 bg-nexus-cyan/5 px-4 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-nexus-highlight animate-breathe" />
             <span className="data-label !text-nexus-cyan">Enterprise AI Consulting</span>
           </div>
 
           <h1 className="font-heading text-5xl font-semibold leading-[1.05] tracking-tight text-balance md:text-7xl lg:text-[5.5rem]">
-            <span className="headline-gradient">Intelligence,</span>
+            <span className="headline-gradient text-5xl">Intelligence,</span>
             <br />
             <span className="accent-gradient">engineered at enterprise scale.</span>
           </h1>
@@ -67,15 +67,15 @@ export default function Hero({ heroImage }) {
 
           {/* Stats */}
           <div className="mt-16 grid max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-nexus-border bg-nexus-border md:grid-cols-4">
-            {STATS.map((s) => (
-              <div key={s.label} className="bg-nexus-surface/80 p-5 backdrop-blur-sm">
+            {STATS.map((s) =>
+            <div key={s.label} className="bg-nexus-surface/80 p-5 backdrop-blur-sm">
                 <div className="font-heading text-3xl font-semibold text-white">{s.value}</div>
                 <div className="mt-1 text-xs leading-snug text-nexus-muted">{s.label}</div>
               </div>
-            ))}
+            )}
           </div>
         </motion.div>
       </div>
-    </section>
-  );
+    </section>);
+
 }
