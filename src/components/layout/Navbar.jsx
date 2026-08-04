@@ -346,10 +346,10 @@ export default function Navbar() {
           boxShadow: scrolled ? "0 10px 40px rgba(0,0,0,0.35)" : "none",
         }}
       >
-        <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between px-6 lg:px-8">
+        <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-4 pr-6 lg:pl-5 lg:pr-8">
           {/* Logo */}
           <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full items-center">
-            <Logo variant="nav" className="h-[40px] lg:h-[44px] xl:h-[48px] 2xl:h-[52px]" />
+            <Logo variant="nav" className="h-[32px] lg:h-[36px] xl:h-[40px] 2xl:h-[42px]" />
           </Link>
 
           {/* Center nav */}
