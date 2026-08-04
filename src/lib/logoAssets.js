@@ -5,23 +5,21 @@ import { LOGO_URL } from "@/data/navigation";
  * The uploaded source logo is a 1024x489 PNG with an *opaque* near-black
  * background (rgb ~9,8,8), not a truly transparent one. We cannot commit a
  * re-encoded binary to the repo, and blend-modes are off-limits, so we key the
- * background out client-side and crop two purpose-built transparent variants
- * directly from the high-res source (so display size never approaches native
- * resolution -> crisp on retina):
+ * background out client-side and crop a single tightened stacked variant
+ * (Nexus wordmark + Q icon, with SOLUTIONS beneath) used by BOTH the navbar and
+ * the footer — cropped straight from the high-res source so display size stays
+ * well under native resolution (crisp on retina, no scaling filters).
  *
- *   - nav:    the top lockup only (Nexus wordmark + Q icon), SOLUTIONS removed.
- *             Source region: x 61..960, y 128..283  -> 900 x 156.
- *   - footer: the full stacked artwork with the 127px top / 145px bottom
- *             background padding trimmed (the "tightened" stack), left-aligned
- *             to the artwork's left edge so it sits flush with the grid.
- *             Source region: x 61..963, y 128..344  -> 903 x 217.
+ * Source crop: x 61..963, y 128..344  -> 903 x 217.
+ *   - trims the 127px top / 145px bottom background padding (the "tightened" stack)
+ *   - left-aligned to the artwork's true left edge (flush with the grid, no indent)
+ *   - internal Nexus-to-SOLUTIONS spacing preserved exactly (no distortion)
  *
- * Results are memoized for the session.
+ * The navbar renders this crop height-bound (40→52px); the footer renders it
+ * width-bound at ~78% of the brand column.
  */
 
-// Source crop coordinates (measured from the native asset).
-const NAV = { sx: 61, sy: 128, sw: 900, sh: 156 };
-const FOOTER = { sx: 61, sy: 128, sw: 903, sh: 217 };
+const STACK = { sx: 61, sy: 128, sw: 903, sh: 217 };
 
 let promise = null;
 
@@ -57,39 +55,18 @@ function build() {
     }
     bctx.putImageData(imgData, 0, 0);
 
-    const toBlob = (canvas) =>
-      new Promise((resolve) =>
-        canvas.toBlob((b) => resolve(URL.createObjectURL(b)), "image/png")
-      );
-
-    // 2. Nav variant — top lockup only.
-    const nav = document.createElement("canvas");
-    nav.width = NAV.sw;
-    nav.height = NAV.sh;
-    nav
+    // 2. Single tightened stacked crop.
+    const stacked = document.createElement("canvas");
+    stacked.width = STACK.sw;
+    stacked.height = STACK.sh;
+    stacked
       .getContext("2d")
-      .drawImage(base, NAV.sx, NAV.sy, NAV.sw, NAV.sh, 0, 0, NAV.sw, NAV.sh);
+      .drawImage(base, STACK.sx, STACK.sy, STACK.sw, STACK.sh, 0, 0, STACK.sw, STACK.sh);
 
-    // 3. Footer variant — full artwork, padding trimmed.
-    const footer = document.createElement("canvas");
-    footer.width = FOOTER.sw;
-    footer.height = FOOTER.sh;
-    footer
-      .getContext("2d")
-      .drawImage(
-        base,
-        FOOTER.sx,
-        FOOTER.sy,
-        FOOTER.sw,
-        FOOTER.sh,
-        0,
-        0,
-        FOOTER.sw,
-        FOOTER.sh
-      );
-
-    const [navUrl, footerUrl] = await Promise.all([toBlob(nav), toBlob(footer)]);
-    return { nav: navUrl, footer: footerUrl };
+    const blob = await new Promise((resolve) =>
+      stacked.toBlob((b) => resolve(URL.createObjectURL(b)), "image/png")
+    );
+    return { nav: blob, footer: blob };
   })().catch((err) => {
     promise = null;
     console.error("Logo asset processing failed:", err);

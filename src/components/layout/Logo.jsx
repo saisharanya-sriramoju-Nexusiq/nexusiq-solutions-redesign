@@ -21,7 +21,7 @@ export default function Logo({ variant = "nav", className = "" }) {
   if (isFooter) {
     return (
       <span
-        className={`block w-full ${className}`}
+        className={`block ${className}`}
         style={{ lineHeight: 0 }}
       >
         {src && (
