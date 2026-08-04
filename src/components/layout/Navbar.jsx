@@ -131,6 +131,61 @@ function FeaturedCard({ featured }) {
   );
 }
 
+/* ---------- Mega menu grid — balanced, consistent columns ---------- */
+function MenuGrid({ active }) {
+  const sections = active.sections;
+
+  // Multi-section menus: one column per section (2 cols)
+  if (sections.length >= 2) {
+    return (
+      <motion.div
+        variants={container}
+        initial="hidden"
+        animate="show"
+        className="grid gap-6 md:grid-cols-2"
+      >
+        {sections.map((section) => (
+          <div key={section.title} className="space-y-1.5">
+            <div className="data-label mb-3">{section.title}</div>
+            <div className="space-y-1.5">
+              {section.items.map((entry) => (
+                <motion.div key={entry.label} variants={itemV}>
+                  <MegaCard entry={entry} />
+                </motion.div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </motion.div>
+    );
+  }
+
+  // Single-section menus: balanced 2–3 columns under one header
+  const { title, items } = sections[0];
+  const cols = items.length >= 6 || items.length === 3 ? 3 : 2;
+  const gridCls = cols === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
+  const per = Math.ceil(items.length / cols);
+  const groups = [];
+  for (let i = 0; i < items.length; i += per) groups.push(items.slice(i, i + per));
+
+  return (
+    <motion.div variants={container} initial="hidden" animate="show" className="space-y-4">
+      <div className="data-label">{title}</div>
+      <div className={`grid gap-6 ${gridCls}`}>
+        {groups.map((group, gi) => (
+          <div key={gi} className="space-y-1.5">
+            {group.map((entry) => (
+              <motion.div key={entry.label} variants={itemV}>
+                <MegaCard entry={entry} />
+              </motion.div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
 /* ---------- Shared mega panel — anchored to the navbar, viewport-safe ---------- */
 function SharedMegaPanel({ active }) {
   return (
@@ -146,38 +201,11 @@ function SharedMegaPanel({ active }) {
             className="px-6 pt-3 lg:px-8"
           >
             <div
-              className="mx-auto max-w-[1440px] overflow-hidden rounded-3xl border border-white/[0.08] p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.6)] backdrop-blur-2xl"
-              style={{ background: "rgba(11,17,32,0.88)" }}
+              className="mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/[0.08] p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
+              style={{ background: "rgba(7,11,24,0.97)" }}
             >
               <div className="neural-rule neural-rule-glow mb-5" />
-
-              <div className={`grid gap-6 ${active.sections.length >= 2 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-                {active.sections.map((section) => (
-                  <motion.div
-                    key={section.title}
-                    variants={container}
-                    initial="hidden"
-                    animate="show"
-                    className="space-y-1"
-                  >
-                    <div className="data-label mb-3">{section.title}</div>
-                    <div className="space-y-1.5">
-                      {section.items.map((entry) => (
-                        <motion.div key={entry.label} variants={itemV}>
-                          <MegaCard entry={entry} />
-                        </motion.div>
-                      ))}
-                    </div>
-                  </motion.div>
-                ))}
-
-                {active.featured && (
-                  <motion.div variants={container} initial="hidden" animate="show" className="hidden md:block">
-                    <div className="data-label mb-3">Spotlight</div>
-                    <FeaturedCard featured={active.featured} />
-                  </motion.div>
-                )}
-              </div>
+              <MenuGrid active={active} />
             </div>
           </motion.div>
         )}
