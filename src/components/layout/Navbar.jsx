@@ -348,8 +348,8 @@ export default function Navbar() {
       >
         <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between px-6 lg:px-8">
           {/* Logo */}
-          <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full items-center py-4">
-            <Logo height={56} />
+          <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full items-center">
+            <Logo height={88} />
           </Link>
 
           {/* Center nav */}
