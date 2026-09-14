@@ -341,6 +341,7 @@ function MobileItem({ item, onClose }) {
 
 /* ---------- Navbar ---------- */
 export default function Navbar() {
+  const location = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
@@ -352,6 +353,14 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Close any open mega menu after route navigation.
+  // The navbar stays mounted across pages, so navigation alone does not reset
+  // local menu state unless we explicitly clear it when the pathname changes.
+  useEffect(() => {
+    clearTimeout(closeTimer.current);
+    setActiveMenu(null);
+  }, [location.pathname]);
 
   const openMenu = (item) => {
     clearTimeout(closeTimer.current);
