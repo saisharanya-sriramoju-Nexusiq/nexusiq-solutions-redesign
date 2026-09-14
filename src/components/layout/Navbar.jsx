@@ -98,10 +98,10 @@ function MegaCard({ entry }) {
           <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
             {entry.children.map((c) => (
               <span
-                key={c}
+                key={c.href}
                 className="text-[11px] text-nexus-subtext/70 transition-colors hover:text-[#16B8F5]"
               >
-                {c}
+                {c.label}
               </span>
             ))}
           </span>
