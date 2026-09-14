@@ -188,28 +188,30 @@ function MenuGrid({ active }) {
 
 /* ---------- Shared mega panel — anchored to the navbar, viewport-safe ---------- */
 function SharedMegaPanel({ active, instantClose }) {
+  // On route navigation we skip AnimatePresence entirely so the panel unmounts
+  // instantly (no exit animation lingering over the new page). Hover open/close
+  // still goes through AnimatePresence for the animated transition.
+  const content = active && (
+    <motion.div
+      key={active.label}
+      initial={{ opacity: 0, y: 10, scale: 0.985 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      exit={{ opacity: 0, y: 8, scale: 0.99 }}
+      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+      className="px-6 pt-3 lg:px-8"
+    >
+      <div
+        className="mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/[0.08] p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
+        style={{ background: "rgba(7,11,24,0.97)" }}
+      >
+        <div className="neural-rule neural-rule-glow mb-5" />
+        <MenuGrid active={active} />
+      </div>
+    </motion.div>
+  );
   return (
     <div className="absolute inset-x-0 top-full z-50">
-      <AnimatePresence mode="wait">
-        {active && (
-          <motion.div
-            key={active.label}
-            initial={{ opacity: 0, y: 10, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={instantClose ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: 8, scale: 0.99 }}
-            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-            className="px-6 pt-3 lg:px-8"
-          >
-            <div
-              className="mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/[0.08] p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
-              style={{ background: "rgba(7,11,24,0.97)" }}
-            >
-              <div className="neural-rule neural-rule-glow mb-5" />
-              <MenuGrid active={active} />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {instantClose ? content : <AnimatePresence mode="wait">{content}</AnimatePresence>}
     </div>
   );
 }
