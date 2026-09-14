@@ -1,14 +1,19 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import SiteLayout from '@/components/layout/SiteLayout';
 import Home from '@/pages/Home';
-// Add page imports here
+import ContentRoutePage from '@/pages/ContentRoutePage';
+import ProductsPage from '@/pages/ProductsPage';
+import ProductPage from '@/pages/ProductPage';
+import CaseStudiesPage from '@/pages/CaseStudiesPage';
+import InsightsPage from '@/pages/InsightsPage';
+import CompanyPage from '@/pages/CompanyPage';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -39,6 +44,18 @@ const AuthenticatedApp = () => {
       {/* Add your page Route elements here */}
       <Route element={<SiteLayout />}>
         <Route path="/" element={<Home />} />
+        <Route path="/why-nexusiq/*" element={<ContentRoutePage basePath="/why-nexusiq" />} />
+        <Route path="/solutions/*" element={<ContentRoutePage basePath="/solutions" />} />
+        <Route path="/services/*" element={<ContentRoutePage basePath="/services" />} />
+        <Route path="/industries/*" element={<ContentRoutePage basePath="/industries" />} />
+        <Route path="/products" element={<ProductsPage />} />
+        <Route path="/products/:slug" element={<ProductPage />} />
+        <Route path="/case-studies/*" element={<CaseStudiesPage />} />
+        <Route path="/insights" element={<InsightsPage />} />
+        <Route path="/insights/:category" element={<InsightsPage />} />
+        <Route path="/insights/:category/:slug" element={<InsightsPage />} />
+        <Route path="/company" element={<Navigate to="/company/about" replace />} />
+        <Route path="/company/:page" element={<CompanyPage />} />
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>

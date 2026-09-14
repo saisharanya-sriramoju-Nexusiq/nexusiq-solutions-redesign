@@ -16,6 +16,7 @@ export default function ProductPage() {
   const params = useParams();
   const slug = params.slug;
   const product = productMap[slug];
+  const [active, setActive] = useState(() => (product ? product.tabs[0].id : null));
 
   if (!product) {
     return (
@@ -26,7 +27,6 @@ export default function ProductPage() {
     );
   }
 
-  const [active, setActive] = useState(product.tabs[0].id);
   const tab = product.tabs.find((t) => t.id === active) || product.tabs[0];
 
   return (

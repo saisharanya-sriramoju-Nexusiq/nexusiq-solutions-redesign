@@ -4,8 +4,31 @@ import Logo from "./Logo";
 import { navigation } from "@/data/navigation";
 
 const SOLUTION_LINKS = [
-"AI Transformation", "Generative AI", "Agentic AI", "Intelligent Automation",
-"Predictive AI & ML", "Computer Vision", "Data & Analytics", "AI Workforce Transformation"];
+  { label: "AI Transformation", href: "/solutions/ai-transformation" },
+  { label: "Generative AI", href: "/solutions/generative-ai" },
+  { label: "Agentic AI", href: "/solutions/agentic-ai" },
+  { label: "Intelligent Automation", href: "/solutions/intelligent-automation" },
+  { label: "Predictive AI & ML", href: "/solutions/predictive-ai-ml" },
+  { label: "Computer Vision", href: "/solutions/computer-vision" },
+  { label: "Data & Analytics", href: "/solutions/data-analytics" },
+  { label: "AI Workforce Transformation", href: "/solutions/ai-workforce-transformation" },
+];
+
+const COMPANY_LINKS = [
+  { label: "About NexusIQ", href: "/company/about" },
+  { label: "Leadership", href: "/company/leadership" },
+  { label: "Careers", href: "/company/careers" },
+  { label: "Partners", href: "/company/partners" },
+  { label: "Contact", href: "/company/contact" },
+];
+
+const INSIGHTS_LINKS = [
+  { label: "Perspectives", href: "/insights/perspectives" },
+  { label: "Research & Reports", href: "/insights/research-reports" },
+  { label: "Guides", href: "/insights/guides" },
+  { label: "Webinars", href: "/insights/webinars" },
+  { label: "Blog", href: "/insights/blog" },
+];
 
 
 export default function Footer() {
@@ -39,10 +62,10 @@ export default function Footer() {
           <FooterCol title="Solutions" links={SOLUTION_LINKS} />
 
           {/* Company */}
-          <FooterCol title="Company" links={["About NexusIQ", "Leadership", "Careers", "Partners", "Contact"]} />
+          <FooterCol title="Company" links={COMPANY_LINKS} />
 
           {/* Insights */}
-          <FooterCol title="Insights" links={["Perspectives", "Research & Reports", "Guides", "Webinars", "Blog"]} />
+          <FooterCol title="Insights" links={INSIGHTS_LINKS} />
         </div>
 
         <div className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-nexus-border pt-8 md:flex-row md:items-center">
@@ -66,12 +89,12 @@ function FooterCol({ title, links }) {
       <div className="data-label mb-4">{title}</div>
       <ul className="space-y-2.5">
         {links.map((l) =>
-        <li key={l}>
+        <li key={l.label}>
             <Link
-            to="#"
+            to={l.href}
             className="group inline-flex items-center gap-1 text-sm text-nexus-subtext transition-colors hover:text-nexus-cyan">
             
-              {l}
+              {l.label}
               <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />
             </Link>
           </li>

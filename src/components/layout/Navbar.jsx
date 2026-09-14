@@ -69,7 +69,7 @@ const itemV = {
 function MegaCard({ entry }) {
   return (
     <Link
-      to="#"
+      to={entry.href || "#"}
       className="group relative flex items-start gap-3.5 overflow-hidden rounded-2xl border border-transparent p-3.5 transition-all duration-300 hover:border-[#16B8F5]/50 hover:bg-white/[0.04]"
     >
       <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#16B8F5]/10 text-[#16B8F5] ring-1 ring-[#16B8F5]/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#16B8F5]/15 group-hover:shadow-[0_0_20px_rgba(22,184,245,0.25)]">
@@ -114,7 +114,7 @@ function MegaCard({ entry }) {
 function FeaturedCard({ featured }) {
   return (
     <Link
-      to="#"
+      to={featured.href || "#"}
       className="group relative block h-full overflow-hidden rounded-2xl border border-[#16B8F5]/20 bg-gradient-to-br from-[#0B1E78]/40 to-[#111827] p-5 transition-all duration-300 hover:border-[#16B8F5]/45 hover:shadow-[0_0_40px_rgba(22,184,245,0.18)]"
     >
       <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#16B8F5]/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80" />
@@ -219,7 +219,8 @@ function NavTrigger({ item, active, onHover }) {
   const open = active;
   return (
     <div onMouseEnter={() => onHover(item)}>
-      <button
+      <Link
+        to={item.href}
         className="group relative flex items-center gap-1 px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300"
         style={{ color: open ? "#16B8F5" : "#CBD5E1" }}
       >
@@ -231,7 +232,7 @@ function NavTrigger({ item, active, onHover }) {
           className="absolute inset-x-3.5 bottom-0.5 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
           style={{ background: "#16B8F5" }}
         />
-      </button>
+      </Link>
     </div>
   );
 }
@@ -288,12 +289,12 @@ function MobileDrawer({ open, onClose }) {
                 <MobileItem key={item.label} item={item} onClose={onClose} />
               ))}
               <div className="mt-4 space-y-2 border-t border-nexus-border pt-4">
-                <button className="w-full rounded-lg bg-[#0B1E78] px-4 py-3 text-sm font-medium text-white">
+                <Link to="/company/contact" onClick={onClose} className="block w-full rounded-lg bg-[#0B1E78] px-4 py-3 text-center text-sm font-medium text-white">
                   Book a Consultation
-                </button>
-                <button className="w-full rounded-lg border border-[#16B8F5] px-4 py-3 text-sm font-medium text-[#16B8F5]">
+                </Link>
+                <Link to="/company/contact" onClick={onClose} className="block w-full rounded-lg border border-[#16B8F5] px-4 py-3 text-center text-sm font-medium text-[#16B8F5]">
                   Contact
-                </button>
+                </Link>
               </div>
             </div>
           </motion.aside>
@@ -324,7 +325,7 @@ function MobileItem({ item, onClose }) {
             <div className="space-y-1 pb-3 pl-4">
               {item.sections.map((s) =>
                 s.items.map((entry) => (
-                  <Link key={entry.label} to="#" onClick={onClose} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-nexus-muted hover:bg-white/5 hover:text-[#16B8F5]">
+                  <Link key={entry.label} to={entry.href} onClick={onClose} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-nexus-muted hover:bg-white/5 hover:text-[#16B8F5]">
                     <NavIcon name={entry.icon} />
                     {entry.label}
                   </Link>
@@ -394,23 +395,23 @@ export default function Navbar() {
 
           {/* CTAs */}
           <div className="hidden items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
-            <button
-              className="rounded-lg border px-4 py-2 text-sm font-medium text-[#16B8F5] transition-colors duration-300"
-              style={{ borderColor: "#16B8F5" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "rgba(22,184,245,0.12)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
+            <Link
+              to="/company/contact"
+              className="rounded-lg border border-[#16B8F5] px-4 py-2 text-sm font-medium text-[#16B8F5] transition-colors duration-300 hover:bg-[#16B8F5]/10"
             >
               Contact
-            </button>
-            <MagneticButton
-              className="group relative overflow-hidden rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-all duration-300"
-              style={{ background: "#0B1E78" }}
-              onMouseEnter={(e) => { e.currentTarget.style.background = "#1E3A8A"; e.currentTarget.style.boxShadow = "0 0 30px rgba(11,30,120,0.4)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.background = "#0B1E78"; e.currentTarget.style.boxShadow = "none"; }}
-            >
-              Book a Consultation
-              <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            </MagneticButton>
+            </Link>
+            <Link to="/company/contact">
+              <MagneticButton
+                className="group relative overflow-hidden rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-all duration-300"
+                style={{ background: "#0B1E78" }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = "#1E3A8A"; e.currentTarget.style.boxShadow = "0 0 30px rgba(11,30,120,0.4)"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.background = "#0B1E78"; e.currentTarget.style.boxShadow = "none"; }}
+              >
+                Book a Consultation
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+              </MagneticButton>
+            </Link>
           </div>
 
           {/* Mobile toggle */}
