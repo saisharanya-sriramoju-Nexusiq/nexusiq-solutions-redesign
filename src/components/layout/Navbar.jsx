@@ -187,7 +187,7 @@ function MenuGrid({ active }) {
 }
 
 /* ---------- Shared mega panel — anchored to the navbar, viewport-safe ---------- */
-function SharedMegaPanel({ active }) {
+function SharedMegaPanel({ active, instantClose }) {
   return (
     <div className="absolute inset-x-0 top-full z-50">
       <AnimatePresence mode="wait">
@@ -196,7 +196,7 @@ function SharedMegaPanel({ active }) {
             key={active.label}
             initial={{ opacity: 0, y: 10, scale: 0.985 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 8, scale: 0.99 }}
+            exit={instantClose ? { opacity: 0, transition: { duration: 0 } } : { opacity: 0, y: 8, scale: 0.99 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
             className="px-6 pt-3 lg:px-8"
           >
@@ -345,6 +345,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
+  const [instantClose, setInstantClose] = useState(false);
   const closeTimer = useRef();
 
   useEffect(() => {
@@ -357,13 +358,18 @@ export default function Navbar() {
   // Close any open mega menu after route navigation.
   // The navbar stays mounted across pages, so navigation alone does not reset
   // local menu state unless we explicitly clear it when the pathname changes.
+  // Close any open mega menu immediately on route change (no exit animation,
+  // so it never lingers over the newly navigated page). Hover-open/close still
+  // use the normal animated transition via the instantClose flag below.
   useEffect(() => {
     clearTimeout(closeTimer.current);
+    setInstantClose(true);
     setActiveMenu(null);
   }, [location.pathname]);
 
   const openMenu = (item) => {
     clearTimeout(closeTimer.current);
+    setInstantClose(false);
     setActiveMenu(item);
   };
   const scheduleClose = () => {
@@ -430,7 +436,7 @@ export default function Navbar() {
         </div>
 
         {/* Shared mega panel — centered to navbar container, never overflows */}
-        <SharedMegaPanel active={activeMenu} />
+        <SharedMegaPanel active={activeMenu} instantClose={instantClose} />
       </header>
       <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
