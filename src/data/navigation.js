@@ -7,8 +7,6 @@ export const LOGO_URL =
   "https://media.base44.com/images/public/6a7174dcea486fa038959595/b30744faf_image.png";
 
 export const navigation = [
-  { label: "Home", type: "link", href: "/" },
-
   {
     label: "Why NexusIQ",
     type: "mega",
