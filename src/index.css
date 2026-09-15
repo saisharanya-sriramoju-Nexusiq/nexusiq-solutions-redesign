@@ -4,25 +4,44 @@
 
 @layer base {
   :root {
-    --background: 222 47% 6%;
-    --foreground: 0 0% 100%;
-    --card: 222 27% 9%;
-    --card-foreground: 0 0% 100%;
-    --popover: 222 33% 8%;
-    --popover-foreground: 0 0% 100%;
-    --primary: 226 78% 26%;
+    /* ===== Aurora Glow palette (accents, CTAs, hero glows) ===== */
+    --aurora-glow-core: 208 82% 22%;   /* #0A3A64 — brightest point of radial glows */
+    --aurora-glow-mid: 214 79% 19%;    /* #0A2B57 — gradient mid-tone */
+    --aurora-glow-edge: 220 69% 15%;   /* #0C1E41 — gradient edge, blends into page bg */
+    --aurora-cyan: 188 78% 51%;        /* #1FCAE3 — primary accent / button gradient start */
+    --aurora-blue: 205 77% 51%;        /* #2291E2 — secondary accent / button gradient end */
+    --aurora-line: 187 77% 51%;        /* #20CBE2 — dividers, borders, focus rings */
+
+    /* ===== Deep Navy palette (base UI, footer, structure) ===== */
+    --navy-base: 226 85% 8%;           /* #030B24 — page bg, footer, sidebars, cards */
+    --navy-text: 210 40% 98%;          /* #F8FAFC — primary text on dark */
+    --navy-muted: 212 24% 72%;         /* #A7B7C9 — secondary text, muted labels */
+    --navy-heading: 0 0% 100%;         /* #FFFFFF — headings & emphasis */
+    --navy-border: 207 80% 14%;        /* aurora-line ~12% over navy — subtle borders */
+    --navy-surface: 225 68% 11%;       /* slightly elevated section bg */
+    --navy-card: 224 66% 14%;          /* card surface */
+    --navy-elevated: 222 60% 18%;      /* elevated elements */
+
+    /* ===== Semantic tokens (map to the palettes above) ===== */
+    --background: var(--navy-base);
+    --foreground: var(--navy-text);
+    --card: var(--navy-card);
+    --card-foreground: var(--navy-text);
+    --popover: var(--navy-base);
+    --popover-foreground: var(--navy-text);
+    --primary: var(--aurora-cyan);
     --primary-foreground: 0 0% 100%;
-    --secondary: 222 18% 14%;
-    --secondary-foreground: 0 0% 100%;
-    --muted: 222 18% 14%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 197 90% 52%;
+    --secondary: var(--navy-surface);
+    --secondary-foreground: var(--navy-text);
+    --muted: var(--navy-surface);
+    --muted-foreground: var(--navy-muted);
+    --accent: var(--aurora-cyan);
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: 217 19% 23%;
-    --input: 217 19% 23%;
-    --ring: 197 90% 52%;
+    --border: var(--navy-border);
+    --input: var(--navy-border);
+    --ring: var(--aurora-cyan);
     --radius: 0.75rem;
     --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -42,11 +61,11 @@
 
   body {
     @apply bg-background text-foreground font-body antialiased;
-    background-color: #050816;
+    background-color: hsl(var(--navy-base));
   }
 
   ::selection {
-    background-color: rgba(22, 184, 245, 0.3);
+    background-color: hsl(var(--aurora-cyan) / 0.3);
     color: #ffffff;
   }
 }
@@ -60,17 +79,17 @@
   /* Neural rule — thin connective line */
   .neural-rule {
     @apply h-px w-full;
-    background: linear-gradient(90deg, transparent, #2D3748 20%, #2D3748 80%, transparent);
+    background: linear-gradient(90deg, transparent, hsl(var(--navy-border)) 20%, hsl(var(--navy-border)) 80%, transparent);
   }
 
   .neural-rule-glow {
-    background: linear-gradient(90deg, transparent, rgba(22, 184, 245, 0.5) 50%, transparent);
-    box-shadow: 0 0 12px rgba(22, 184, 245, 0.35);
+    background: linear-gradient(90deg, transparent, hsl(var(--aurora-line) / 0.5) 50%, transparent);
+    box-shadow: 0 0 12px hsl(var(--aurora-line) / 0.35);
   }
 
   /* Gradient clip headline */
   .headline-gradient {
-    background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+    background: linear-gradient(180deg, #FFFFFF 0%, hsl(var(--navy-text)) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -78,7 +97,7 @@
   }
 
   .accent-gradient {
-    background: linear-gradient(90deg, #16B8F5, #22D3EE);
+    background: linear-gradient(90deg, hsl(var(--aurora-cyan)), hsl(var(--aurora-blue)));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -87,33 +106,49 @@
 
   /* Glass surfaces */
   .glass-panel {
-    background: rgba(11, 17, 32, 0.72);
+    background: hsl(var(--navy-base) / 0.72);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.08);
+    border: 1px solid hsl(var(--aurora-line) / 0.10);
   }
 
   .glass-nav {
-    background: rgba(5, 8, 22, 0.92);
+    background: hsl(var(--navy-base) / 0.92);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-bottom: 1px solid hsl(var(--aurora-line) / 0.10);
   }
 
   /* Grid background */
   .grid-bg {
     background-image:
-      linear-gradient(rgba(45, 55, 72, 0.25) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(45, 55, 72, 0.25) 1px, transparent 1px);
+      linear-gradient(hsl(var(--aurora-line) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--aurora-line) / 0.07) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 
   .glow-cyan {
-    box-shadow: 0 0 40px rgba(22, 184, 245, 0.25);
+    box-shadow: 0 0 40px hsl(var(--aurora-cyan) / 0.25);
   }
 
   .glow-brand {
-    box-shadow: 0 0 40px rgba(11, 30, 120, 0.45);
+    box-shadow: 0 0 40px hsl(var(--aurora-blue) / 0.45);
+  }
+
+  /* Aurora radial glow — hero & final CTA sections */
+  .aurora-glow {
+    background: radial-gradient(ellipse at 50% 0%, hsl(var(--aurora-glow-core)), hsl(var(--aurora-glow-mid)) 45%, hsl(var(--aurora-glow-edge)) 100%);
+  }
+
+  /* Primary gradient pill button (aurora-cyan → aurora-blue) */
+  .btn-aurora {
+    background: linear-gradient(90deg, hsl(var(--aurora-cyan)), hsl(var(--aurora-blue)));
+    color: hsl(var(--navy-base));
+    transition: filter .25s ease, box-shadow .25s ease, transform .25s ease;
+  }
+  .btn-aurora:hover {
+    filter: brightness(1.12);
+    box-shadow: 0 0 40px hsl(var(--aurora-cyan) / 0.35);
   }
 }
 
@@ -131,8 +166,8 @@
   }
 
   @keyframes pulse-glow {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(22, 184, 245, 0.4); }
-    50% { box-shadow: 0 0 24px 4px rgba(22, 184, 245, 0.15); }
+    0%, 100% { box-shadow: 0 0 0 0 rgba(31, 202, 227, 0.4); }
+    50% { box-shadow: 0 0 24px 4px rgba(31, 202, 227, 0.15); }
   }
   .animate-pulse-glow {
     animation: pulse-glow 3s ease-in-out infinite;

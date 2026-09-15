@@ -70,18 +70,18 @@ function MegaCard({ entry }) {
   return (
     <Link
       to={entry.href || "#"}
-      className="group relative flex items-start gap-3.5 overflow-hidden rounded-2xl border border-transparent p-3.5 transition-all duration-300 hover:border-[#16B8F5]/50 hover:bg-white/[0.04]"
+      className="group relative flex items-start gap-3.5 overflow-hidden rounded-2xl border border-transparent p-3.5 transition-all duration-300 hover:border-nexus-cyan/50 hover:bg-white/[0.04]"
     >
-      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#16B8F5]/10 text-[#16B8F5] ring-1 ring-[#16B8F5]/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#16B8F5]/15 group-hover:shadow-[0_0_20px_rgba(22,184,245,0.25)]">
+      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-nexus-cyan/15 group-hover:shadow-[0_0_20px_rgba(31,202,227,0.25)]">
         <NavIcon name={entry.icon} />
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
-          <span className="text-sm font-medium text-[#CBD5E1] transition-colors group-hover:text-[#16B8F5]">
+          <span className="text-sm font-medium text-nexus-subtext transition-colors group-hover:text-nexus-cyan">
             {entry.label}
           </span>
           {entry.isProduct && (
-            <ArrowRight className="h-3.5 w-3.5 text-[#16B8F5] opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
+            <ArrowRight className="h-3.5 w-3.5 text-nexus-cyan opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
           )}
         </span>
         {entry.description && (
@@ -90,7 +90,7 @@ function MegaCard({ entry }) {
           </span>
         )}
         {entry.isProduct && (
-          <span className="mt-1.5 block text-[11px] font-medium text-[#16B8F5]/80">
+          <span className="mt-1.5 block text-[11px] font-medium text-nexus-cyan/80">
             Learn More
           </span>
         )}
@@ -99,7 +99,7 @@ function MegaCard({ entry }) {
             {entry.children.map((c) => (
               <span
                 key={c.href}
-                className="text-[11px] text-nexus-subtext/70 transition-colors hover:text-[#16B8F5]"
+                className="text-[11px] text-nexus-subtext/70 transition-colors hover:text-nexus-cyan"
               >
                 {c.label}
               </span>
@@ -115,14 +115,14 @@ function FeaturedCard({ featured }) {
   return (
     <Link
       to={featured.href || "#"}
-      className="group relative block h-full overflow-hidden rounded-2xl border border-[#16B8F5]/20 bg-gradient-to-br from-[#0B1E78]/40 to-[#111827] p-5 transition-all duration-300 hover:border-[#16B8F5]/45 hover:shadow-[0_0_40px_rgba(22,184,245,0.18)]"
+      className="group relative block h-full overflow-hidden rounded-2xl border border-nexus-cyan/20 bg-gradient-to-br from-nexus-brand/40 to-nexus-card p-5 transition-all duration-300 hover:border-nexus-cyan/45 hover:shadow-[0_0_40px_rgba(31,202,227,0.18)]"
     >
-      <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-[#16B8F5]/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80" />
+      <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-nexus-cyan/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80" />
       <div className="relative flex h-full flex-col">
-        <div className="data-label mb-2 text-[#22D3EE]">{featured.tag}</div>
-        <div className="text-base font-semibold leading-snug text-white">{featured.title}</div>
+        <div className="data-label mb-2 text-nexus-highlight">{featured.tag}</div>
+        <div className="text-base font-semibold leading-snug text-nexus-heading">{featured.title}</div>
         <p className="mt-2 flex-1 text-xs leading-relaxed text-nexus-subtext">{featured.description}</p>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-[#16B8F5]">
+        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan">
           {featured.cta}
           <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
         </span>
@@ -201,8 +201,8 @@ function SharedMegaPanel({ active, instantClose }) {
       className="px-6 pt-3 lg:px-8"
     >
       <div
-        className="mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-white/[0.08] p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
-        style={{ background: "rgba(7,11,24,0.97)" }}
+        className="mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
+        style={{ background: "hsl(var(--navy-base) / 0.97)", borderColor: "hsl(var(--aurora-line) / 0.12)" }}
       >
         <div className="neural-rule neural-rule-glow mb-5" />
         <MenuGrid active={active} />
@@ -224,7 +224,7 @@ function NavTrigger({ item, active, onHover }) {
       <Link
         to={item.href}
         className="group relative flex items-center gap-1 px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300"
-        style={{ color: open ? "#16B8F5" : "#CBD5E1" }}
+        style={{ color: open ? "hsl(var(--aurora-cyan))" : "hsl(var(--navy-text))" }}
       >
         {item.label}
         <ChevronDown
@@ -232,7 +232,7 @@ function NavTrigger({ item, active, onHover }) {
         />
         <span
           className="absolute inset-x-3.5 bottom-0.5 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-          style={{ background: "#16B8F5" }}
+          style={{ background: "hsl(var(--aurora-cyan))" }}
         />
       </Link>
     </div>
@@ -246,15 +246,15 @@ function NavLink({ item }) {
     <Link
       to={item.href}
       className="group relative flex items-center px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300"
-      style={{ color: isActive ? "#FFFFFF" : "#CBD5E1" }}
+      style={{ color: isActive ? "hsl(var(--navy-heading))" : "hsl(var(--navy-text))" }}
     >
       {item.label}
       <span
         className="absolute inset-x-3.5 bottom-0.5 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
-        style={{ background: "#16B8F5" }}
+        style={{ background: "hsl(var(--aurora-cyan))" }}
       />
       {isActive && (
-        <span className="absolute -bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#22D3EE] animate-breathe" />
+        <span className="absolute -bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-nexus-highlight animate-breathe" />
       )}
     </Link>
   );
@@ -278,7 +278,7 @@ function MobileDrawer({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed right-0 top-0 z-[70] h-full w-[88%] max-w-sm overflow-y-auto bg-[#0B1120] lg:hidden"
+            className="fixed right-0 top-0 z-[70] h-full w-[88%] max-w-sm overflow-y-auto bg-nexus-bg lg:hidden"
           >
             <div className="flex items-center justify-between border-b border-nexus-border p-5">
               <Logo variant="nav" className="h-[40px]" />
@@ -291,10 +291,10 @@ function MobileDrawer({ open, onClose }) {
                 <MobileItem key={item.label} item={item} onClose={onClose} />
               ))}
               <div className="mt-4 space-y-2 border-t border-nexus-border pt-4">
-                <Link to="/company/contact" onClick={onClose} className="block w-full rounded-lg bg-[#0B1E78] px-4 py-3 text-center text-sm font-medium text-white">
+                <Link to="/company/contact" onClick={onClose} className="btn-aurora block w-full rounded-full px-4 py-3 text-center text-sm font-medium">
                   Book a Consultation
                 </Link>
-                <Link to="/company/contact" onClick={onClose} className="block w-full rounded-lg border border-[#16B8F5] px-4 py-3 text-center text-sm font-medium text-[#16B8F5]">
+                <Link to="/company/contact" onClick={onClose} className="block w-full rounded-full border border-nexus-cyan px-4 py-3 text-center text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10">
                   Contact
                 </Link>
               </div>
@@ -327,7 +327,7 @@ function MobileItem({ item, onClose }) {
             <div className="space-y-1 pb-3 pl-4">
               {item.sections.map((s) =>
                 s.items.map((entry) => (
-                  <Link key={entry.label} to={entry.href} onClick={onClose} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-nexus-muted hover:bg-white/5 hover:text-[#16B8F5]">
+                  <Link key={entry.label} to={entry.href} onClick={onClose} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-nexus-muted hover:bg-white/5 hover:text-nexus-cyan">
                     <NavIcon name={entry.icon} />
                     {entry.label}
                   </Link>
@@ -357,9 +357,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close any open mega menu after route navigation.
-  // The navbar stays mounted across pages, so navigation alone does not reset
-  // local menu state unless we explicitly clear it when the pathname changes.
   // Close any open mega menu immediately on route change (no exit animation,
   // so it never lingers over the newly navigated page). Hover-open/close still
   // use the normal animated transition via the instantClose flag below.
@@ -385,16 +382,16 @@ export default function Navbar() {
         className="fixed inset-x-0 top-0 z-50 transition-all duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
         onMouseLeave={scheduleClose}
         style={{
-          backgroundColor: scrolled ? "rgba(5,8,22,0.92)" : "transparent",
+          backgroundColor: scrolled ? "hsl(var(--navy-base) / 0.92)" : "transparent",
           backdropFilter: scrolled ? "blur(20px)" : "none",
           WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(255,255,255,0.08)" : "1px solid transparent",
+          borderBottom: scrolled ? "1px solid hsl(var(--aurora-line) / 0.10)" : "1px solid transparent",
           boxShadow: scrolled ? "0 10px 40px rgba(0,0,0,0.35)" : "none",
         }}
       >
         <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-4 pr-6 lg:pl-5 lg:pr-8">
           {/* Logo */}
-          
+
           <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full items-center -ml-2 lg:-ml-3">
             <Logo variant="nav" className="h-[26px] lg:h-[29px] xl:h-[32px] 2xl:h-[34px]" />
           </Link>
@@ -414,17 +411,12 @@ export default function Navbar() {
           <div className="hidden items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
             <Link
               to="/company/contact"
-              className="rounded-lg border border-[#16B8F5] px-4 py-2 text-sm font-medium text-[#16B8F5] transition-colors duration-300 hover:bg-[#16B8F5]/10"
+              className="rounded-full border border-nexus-cyan px-4 py-2 text-sm font-medium text-nexus-cyan transition-colors duration-300 hover:bg-nexus-cyan/10"
             >
               Contact
             </Link>
             <Link to="/company/contact">
-              <MagneticButton
-                className="group relative overflow-hidden rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-all duration-300"
-                style={{ background: "#0B1E78" }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = "#1E3A8A"; e.currentTarget.style.boxShadow = "0 0 30px rgba(11,30,120,0.4)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = "#0B1E78"; e.currentTarget.style.boxShadow = "none"; }}
-              >
+              <MagneticButton className="btn-aurora group relative overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium">
                 Book a Consultation
                 <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               </MagneticButton>

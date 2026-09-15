@@ -49,7 +49,7 @@ function StatCounter({ stat, delay }) {
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-nexus-bg">
+    <section className="relative min-h-screen overflow-hidden aurora-glow">
       <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col items-center justify-center px-6 pb-20 pt-[84px] text-center lg:px-10">
         {/* Badge */}
         <motion.div
@@ -96,12 +96,12 @@ export default function Hero() {
           <motion.button
             whileHover={{ scale: 1.03 }}
             transition={{ duration: 0.25, ease: EASE }}
-            className="group inline-flex items-center gap-2 rounded-lg bg-nexus-brand px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A] hover:shadow-[0_0_40px_rgba(11,30,120,0.5)]"
+            className="btn-aurora group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium"
           >
             Book a Consultation
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </motion.button>
-          <button className="group inline-flex items-center gap-2 rounded-lg border border-nexus-cyan/50 px-6 py-3.5 text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10">
+          <button className="group inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-6 py-3.5 text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10">
             <Play className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
             Watch Overview
           </button>

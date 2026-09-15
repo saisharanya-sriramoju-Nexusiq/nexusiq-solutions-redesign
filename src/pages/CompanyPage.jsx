@@ -200,7 +200,7 @@ function ContactSection({ data }) {
               </div>
               <button
                 type="submit"
-                className="group inline-flex items-center justify-center gap-2 rounded-lg bg-nexus-brand px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A] hover:shadow-[0_0_40px_rgba(11,30,120,0.5)]"
+                className="btn-aurora group inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
               >
                 Send message
                 <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

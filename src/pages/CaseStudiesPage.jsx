@@ -29,7 +29,7 @@ function CaseCard({ c, index }) {
     >
       <Link
         to={`/case-studies/${c.slug}`}
-        className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(22,184,245,0.3)]"
+        className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.3)]"
       >
         <div className="flex items-center justify-between">
           <span className="data-label !text-nexus-cyan">{c.domain}</span>

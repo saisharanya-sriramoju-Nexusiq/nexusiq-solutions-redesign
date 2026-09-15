@@ -33,7 +33,7 @@ const INSIGHTS_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="relative border-t border-nexus-border bg-nexus-surface">
+    <footer className="relative border-t border-nexus-border bg-nexus-bg">
       <div className="neural-rule neural-rule-glow" />
       <div className="mx-auto max-w-[1600px] px-6 py-16 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">

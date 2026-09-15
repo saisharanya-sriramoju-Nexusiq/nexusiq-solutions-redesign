@@ -18,7 +18,7 @@ export default function CapabilityGrid({ items = [], columns = 3 }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, delay: (i % 4) * 0.08, ease: EASE }}
-          className="group relative overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(22,184,245,0.3)]"
+          className="group relative overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.3)]"
         >
           <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-nexus-cyan/0 blur-3xl transition-all duration-500 group-hover:bg-nexus-cyan/10" />
           <div className="relative">

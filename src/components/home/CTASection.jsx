@@ -3,10 +3,8 @@ import { ArrowRight } from "lucide-react";
 
 export default function CTASection() {
   return (
-    <section className="relative overflow-hidden bg-nexus-bg py-28 lg:py-36">
+    <section className="relative overflow-hidden aurora-glow py-28 lg:py-36">
       <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="absolute left-1/2 top-1/2 h-[400px] w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-nexus-brand/30 blur-[140px]" />
-      <div className="absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-nexus-cyan/15 blur-[100px]" />
 
       <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
         <motion.div
@@ -29,11 +27,11 @@ export default function CTASection() {
             highest-leverage opportunities and the path to production.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <button className="group inline-flex items-center gap-2 rounded-lg bg-nexus-brand px-7 py-4 text-sm font-medium text-white transition-all hover:bg-[#1E3A8A] hover:shadow-[0_0_50px_rgba(11,30,120,0.5)]">
+            <button className="btn-aurora group inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-medium">
               Book a Consultation
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </button>
-            <button className="inline-flex items-center gap-2 rounded-lg border border-nexus-cyan/50 px-7 py-4 text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10">
+            <button className="inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-7 py-4 text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10">
               Contact
             </button>
           </div>

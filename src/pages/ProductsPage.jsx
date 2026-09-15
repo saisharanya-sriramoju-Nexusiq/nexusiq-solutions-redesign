@@ -31,7 +31,7 @@ export default function ProductsPage() {
             >
               <Link
                 to={`/products/${p.slug}`}
-                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card transition-all duration-300 hover:-translate-y-1.5 hover:border-nexus-cyan/40 hover:shadow-[0_24px_70px_-20px_rgba(22,184,245,0.35)]"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card transition-all duration-300 hover:-translate-y-1.5 hover:border-nexus-cyan/40 hover:shadow-[0_24px_70px_-20px_rgba(31,202,227,0.35)]"
               >
                 <div className={`relative h-32 bg-gradient-to-br ${p.accent} p-6`}>
                   <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-nexus-cyan/20 blur-3xl" />

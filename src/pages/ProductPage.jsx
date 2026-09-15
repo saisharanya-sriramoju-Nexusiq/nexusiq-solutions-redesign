@@ -191,7 +191,7 @@ function TabContent({ tab, product }) {
             Book a personalized demo with our product team. We'll walk you through {product.name} tailored to your use case. This is sample content — replace the contact details with your real information.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link to="/company/contact" className="group inline-flex items-center gap-2 rounded-lg bg-nexus-brand px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1E3A8A] hover:shadow-[0_0_40px_rgba(11,30,120,0.5)]">
+            <Link to="/company/contact" className="btn-aurora group inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium">
               Request Demo
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>

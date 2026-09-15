@@ -1,4 +1,5 @@
 /** @type {import('tailwindcss').Config} */
+// NexusIQ design system — Aurora Glow + Deep Navy palettes (see src/index.css)
 module.exports = {
     darkMode: ["class"],
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
@@ -44,18 +45,18 @@ module.exports = {
                 input: 'hsl(var(--input))',
                 ring: 'hsl(var(--ring))',
                 nexus: {
-                    bg: '#050816',
-                    surface: '#0B1120',
-                    card: '#111827',
-                    elevated: '#1F2937',
-                    border: '#2D3748',
-                    brand: '#0B1E78',
-                    brand2: '#6366F1',
-                    cyan: '#16B8F5',
-                    highlight: '#22D3EE',
-                    text: '#FFFFFF',
-                    subtext: '#CBD5E1',
-                    muted: '#94A3B8',
+                    bg: 'hsl(var(--navy-base))',
+                    surface: 'hsl(var(--navy-surface))',
+                    card: 'hsl(var(--navy-card))',
+                    elevated: 'hsl(var(--navy-elevated))',
+                    border: 'hsl(var(--navy-border))',
+                    brand: 'hsl(var(--aurora-blue))',
+                    brand2: 'hsl(var(--aurora-blue))',
+                    cyan: 'hsl(var(--aurora-cyan))',
+                    highlight: 'hsl(var(--aurora-cyan))',
+                    text: 'hsl(var(--navy-heading))',
+                    subtext: 'hsl(var(--navy-text))',
+                    muted: 'hsl(var(--navy-muted))',
                 },
                 chart: {
                     '1': 'hsl(var(--chart-1))',
