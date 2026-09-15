@@ -94,18 +94,6 @@ function MegaCard({ entry }) {
             Learn More
           </span>
         )}
-        {entry.children && (
-          <span className="mt-2 flex flex-wrap gap-x-3 gap-y-1">
-            {entry.children.map((c) => (
-              <span
-                key={c.href}
-                className="text-[11px] text-nexus-subtext/70 transition-colors hover:text-nexus-cyan"
-              >
-                {c.label}
-              </span>
-            ))}
-          </span>
-        )}
       </span>
     </Link>
   );
