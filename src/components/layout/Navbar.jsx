@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import {
@@ -119,7 +119,29 @@ function FeaturedCard({ featured }) {
   );
 }
 
-/* ---------- Mega menu grid — balanced, consistent columns ---------- */
+/* ---------- Menu link — small cyan icon + label, glass hover ---------- */
+function MenuLink({ entry, overview = false }) {
+  return (
+    <Link
+      to={entry.href}
+      className="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all duration-200 hover:border-nexus-cyan/15 hover:bg-white/[0.05]"
+    >
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-nexus-cyan/[0.08] text-nexus-cyan/75 ring-1 ring-inset ring-nexus-cyan/15 transition-all duration-200 group-hover:bg-nexus-cyan/15 group-hover:text-nexus-cyan group-hover:ring-nexus-cyan/35 group-hover:shadow-[0_0_14px_rgba(31,202,227,0.22)]">
+        <NavIcon name={entry.icon} />
+      </span>
+      <span
+        className={
+          "text-sm transition-colors duration-200 group-hover:text-nexus-cyan " +
+          (overview ? "font-medium text-nexus-text" : "text-nexus-subtext")
+        }
+      >
+        {entry.label}
+      </span>
+    </Link>
+  );
+}
+
+/* ---------- Mega menu grid — plain links with subtle icon chips ---------- */
 function MenuGrid({ active }) {
   const items = active.sections.flatMap((s) => s.items);
   const twoCol = items.length > 6;
@@ -128,17 +150,23 @@ function MenuGrid({ active }) {
       variants={container}
       initial="hidden"
       animate="show"
-      className={twoCol ? "grid gap-x-10 gap-y-1 md:grid-cols-2" : "space-y-1"}
+      className={twoCol ? "grid gap-x-12 gap-y-1.5 md:grid-cols-2" : "space-y-1.5"}
     >
-      {items.map((entry) => (
-        <motion.div key={entry.href} variants={itemV}>
-          <Link
-            to={entry.href}
-            className="block rounded-lg px-3 py-2 text-sm text-nexus-subtext transition-colors duration-200 hover:bg-white/5 hover:text-nexus-cyan"
-          >
-            {entry.label}
-          </Link>
-        </motion.div>
+      {items.map((entry, i) => (
+        <Fragment key={entry.href}>
+          <motion.div variants={itemV} className={twoCol && i === 0 ? "md:col-span-2" : ""}>
+            <MenuLink entry={entry} overview={i === 0} />
+          </motion.div>
+          {i === 0 && (
+            <div
+              className={(twoCol ? "md:col-span-2 " : "") + "mb-1 h-px w-full"}
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent, hsl(var(--aurora-line) / 0.20) 20%, hsl(var(--aurora-line) / 0.20) 80%, transparent)",
+              }}
+            />
+          )}
+        </Fragment>
       ))}
     </motion.div>
   );
@@ -159,10 +187,17 @@ function SharedMegaPanel({ active, instantClose, onEnter, onClose }) {
       className="px-6 pt-3 lg:px-8"
     >
       <div
-        className="mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border p-6 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.7)] backdrop-blur-2xl"
+        className="relative mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border p-6 pt-5 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.7),0_-10px_30px_-8px_rgba(31,202,227,0.22)] backdrop-blur-2xl"
         style={{ background: "hsl(var(--navy-base) / 0.97)", borderColor: "hsl(var(--aurora-line) / 0.12)" }}
       >
-        <div className="neural-rule neural-rule-glow mb-5" />
+        {/* Top accent line — connects the panel to the active nav item above */}
+        <div
+          className="absolute inset-x-0 top-0 h-px"
+          style={{
+            background: "linear-gradient(90deg, transparent, hsl(var(--aurora-cyan) / 0.7) 50%, transparent)",
+            boxShadow: "0 0 12px hsl(var(--aurora-cyan) / 0.45)",
+          }}
+        />
         <MenuGrid active={active} />
       </div>
     </motion.div>
