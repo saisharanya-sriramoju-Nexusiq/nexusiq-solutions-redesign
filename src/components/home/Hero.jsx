@@ -3,8 +3,8 @@ import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } fro
 import { Link } from "react-router-dom";
 import { Sparkles, ArrowRight, Play } from "lucide-react";
 
-// Replace with the uploaded hero video URL once the file is provided.
-const HERO_VIDEO_URL = "";
+const HERO_VIDEO_URL = "https://media.base44.com/videos/public/6a7174dcea486fa038959595/479ec6fae_ai-robot.mp4";
+const HERO_POSTER_URL = "https://media.base44.com/images/public/6a7174dcea486fa038959595/084a3bc48_download.jpg";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -120,7 +120,7 @@ export default function Hero() {
           <div className="glass relative aspect-square rounded-3xl p-3">
             <div className="relative h-full w-full overflow-hidden rounded-2xl" style={{ background: "hsl(var(--navy))" }}>
               {HERO_VIDEO_URL ? (
-                <video src={HERO_VIDEO_URL} autoPlay muted loop playsInline className="h-full w-full object-cover" />
+                <video src={HERO_VIDEO_URL} poster={HERO_POSTER_URL} autoPlay muted loop playsInline className="h-full w-full object-cover" />
               ) : (
                 <div className="flex h-full w-full flex-col items-center justify-center text-center">
                   <Play className="h-10 w-10" style={{ color: "hsl(var(--cyan) / 0.7)" }} />
