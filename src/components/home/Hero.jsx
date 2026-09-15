@@ -1,122 +1,148 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { ArrowRight, Play } from "lucide-react";
+import { useRef } from "react";
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
+import { Link } from "react-router-dom";
+import { Sparkles, ArrowRight, Play } from "lucide-react";
 
-const STATS = [
-  { value: "120+", label: "Enterprise Deployments" },
-  { value: "42%", label: "Average ROI" },
-  { value: "9", label: "Industries Served" },
-  { value: "500+", label: "AI Practitioners" },
-];
+// Replace with the uploaded hero video URL once the file is provided.
+const HERO_VIDEO_URL = "";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-function parseValue(value) {
-  const m = value.match(/^(\d+)(.*)$/);
-  return { num: parseInt(m[1], 10), suffix: m[2] };
-}
-
-function StatCounter({ stat, delay }) {
-  const { num, suffix } = parseValue(stat.value);
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    let raf;
-    let start = null;
-    const begin = setTimeout(() => {
-      const dur = 1200;
-      const tick = (t) => {
-        if (start == null) start = t;
-        const p = Math.min((t - start) / dur, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        setDisplay(Math.round(eased * num));
-        if (p < 1) raf = requestAnimationFrame(tick);
-      };
-      raf = requestAnimationFrame(tick);
-    }, delay);
-    return () => { clearTimeout(begin); cancelAnimationFrame(raf); };
-  }, [num, delay]);
-
-  return (
-    <div className="bg-nexus-surface/80 p-5 backdrop-blur-sm">
-      <div className="font-heading text-3xl font-semibold text-white">
-        {display}{suffix}
-      </div>
-      <div className="mt-1 text-xs leading-snug text-nexus-muted">{stat.label}</div>
-    </div>
-  );
-}
-
 export default function Hero() {
+  const reduce = useReducedMotion();
+  const sectionRef = useRef(null);
+
+  const mx = useMotionValue(50);
+  const my = useMotionValue(50);
+  const gx = useSpring(mx, { stiffness: 60, damping: 20 });
+  const gy = useSpring(my, { stiffness: 60, damping: 20 });
+  const glowLeft = useTransform(gx, (v) => `${v}%`);
+  const glowTop = useTransform(gy, (v) => `${v}%`);
+
+  const handleMouse = (e) => {
+    if (reduce || !sectionRef.current) return;
+    const r = sectionRef.current.getBoundingClientRect();
+    mx.set(((e.clientX - r.left) / r.width) * 100);
+    my.set(((e.clientY - r.top) / r.height) * 100);
+  };
+
+  const fade = (delay) =>
+    reduce
+      ? { initial: { opacity: 1, y: 0 }, animate: { opacity: 1, y: 0 } }
+      : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay } };
+
   return (
-    <section className="relative min-h-screen overflow-hidden aurora-glow">
-      <div className="relative mx-auto flex min-h-screen max-w-[1600px] flex-col items-center justify-center px-6 pb-20 pt-[84px] text-center lg:px-10">
-        {/* Badge */}
+    <section
+      ref={sectionRef}
+      onMouseMove={handleMouse}
+      className="relative overflow-hidden pb-20 pt-[128px] lg:pb-28 lg:pt-[152px]"
+      style={{ background: "var(--gradient-hero)" }}
+    >
+      {/* Ambient drifting blobs */}
+      {!reduce && (
+        <>
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full blur-3xl"
+            style={{ background: "hsl(var(--aurora-cyan) / 0.10)" }}
+            animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          />
+          <motion.div
+            aria-hidden
+            className="pointer-events-none absolute right-10 top-40 h-80 w-80 rounded-full blur-3xl"
+            style={{ background: "hsl(var(--aurora-blue) / 0.10)" }}
+            animate={{ x: [0, -28, 0], y: [0, 24, 0] }}
+            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </>
+      )}
+
+      {/* Mouse-follow radial glow */}
+      {!reduce && (
         <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
-          className="mb-6 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/20 bg-nexus-cyan/5 px-4 py-1.5"
-        >
-          <span className="h-1.5 w-1.5 rounded-full bg-nexus-highlight animate-breathe" />
-          <span className="data-label !text-nexus-cyan">Enterprise AI Consulting</span>
-        </motion.div>
+          aria-hidden
+          className="pointer-events-none absolute h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
+          style={{
+            left: glowLeft,
+            top: glowTop,
+            background: "radial-gradient(circle, hsl(var(--aurora-cyan) / 0.14), transparent 70%)",
+          }}
+        />
+      )}
 
-        {/* Heading */}
-        <motion.h1
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.1, ease: EASE }}
-          className="font-heading text-[2.75rem] font-semibold leading-[1.05] tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-[4.75rem]"
-        >
-          <span className="headline-gradient">Intelligence,</span>
-          <br />
-          <span className="accent-gradient">engineered at enterprise scale.</span>
-        </motion.h1>
+      <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr] lg:px-10">
+        {/* Left column */}
+        <div>
+          <motion.div {...fade(0)} className="mb-7">
+            <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-nexus-subtext">
+              <Sparkles className="h-4 w-4" style={{ color: "hsl(var(--cyan))" }} />
+              Enterprise AI · Cloud · Digital Engineering
+            </span>
+          </motion.div>
 
-        {/* Description */}
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.55, delay: 0.3, ease: EASE }}
-          className="mt-8 max-w-2xl text-lg leading-relaxed text-nexus-subtext md:text-xl"
-        >
-          NexusIQ Solutions partners with the world's most influential organizations to
-          architect, build, and scale AI — from strategy and governance to production-grade
-          copilots, agents, and intelligent automation.
-        </motion.p>
+          <h1 className="font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight md:text-[3.2rem]">
+            <motion.span {...fade(0.1)} className="block text-white">Engineering</motion.span>
+            <motion.span {...fade(0.2)} className="block text-white">
+              <span className="text-gradient">Intelligent</span> Digital
+            </motion.span>
+            <motion.span {...fade(0.3)} className="block text-white">Transformation.</motion.span>
+          </h1>
 
-        {/* Buttons */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.55, ease: EASE }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4"
-        >
-          <motion.button
-            whileHover={{ scale: 1.03 }}
-            transition={{ duration: 0.25, ease: EASE }}
-            className="btn-aurora group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium"
+          <motion.p
+            {...fade(0.4)}
+            className="mt-6 max-w-[460px] text-lg leading-relaxed"
+            style={{ color: "hsl(var(--muted-foreground))" }}
           >
-            Book a Consultation
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </motion.button>
-          <button className="group inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-6 py-3.5 text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10">
-            <Play className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            Watch Overview
-          </button>
-        </motion.div>
+            Helping enterprises accelerate innovation through AI, Cloud, Data Engineering, Digital Products, Automation, and Emerging Technologies.
+          </motion.p>
 
-        {/* Stats */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.4, delay: 0.8, ease: EASE }}
-          className="mt-16 grid w-full max-w-3xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-nexus-border bg-nexus-border md:grid-cols-4"
-        >
-          {STATS.map((s) => (
-            <StatCounter key={s.label} stat={s} delay={800} />
-          ))}
+          <motion.div {...fade(0.5)} className="mt-9 flex flex-wrap items-center gap-4">
+            <Link
+              to="/company/contact"
+              className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+              style={{ background: "var(--gradient-accent)", color: "hsl(var(--primary-foreground))", boxShadow: "var(--shadow-glow)" }}
+            >
+              Start Your Transformation
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </Link>
+            <Link
+              to="/services"
+              className="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-nexus-subtext transition-colors hover:border-[hsl(var(--cyan))] hover:text-white"
+            >
+              Explore Services
+            </Link>
+          </motion.div>
+        </div>
+
+        {/* Right column — glass panel with hero media + floating stat card */}
+        <motion.div {...fade(0.35)} className="relative">
+          <div className="glass relative aspect-square rounded-3xl p-3">
+            <div className="relative h-full w-full overflow-hidden rounded-2xl" style={{ background: "hsl(var(--navy))" }}>
+              {HERO_VIDEO_URL ? (
+                <video src={HERO_VIDEO_URL} autoPlay muted loop playsInline className="h-full w-full object-cover" />
+              ) : (
+                <div className="flex h-full w-full flex-col items-center justify-center text-center">
+                  <Play className="h-10 w-10" style={{ color: "hsl(var(--cyan) / 0.7)" }} />
+                  <p className="mt-3 max-w-[220px] text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>
+                    Upload your hero video to replace this preview
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {/* Floating stat card */}
+            <motion.div
+              className="glass absolute -bottom-6 -left-6 rounded-2xl p-4"
+              animate={reduce ? {} : { y: [0, -10, 0] }}
+              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <div className="font-display text-3xl font-bold text-white">99.9%</div>
+              <div className="text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>
+                Platform availability
+              </div>
+            </motion.div>
+          </div>
         </motion.div>
       </div>
     </section>
