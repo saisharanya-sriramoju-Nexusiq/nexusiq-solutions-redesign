@@ -187,7 +187,7 @@ function MenuGrid({ active }) {
 }
 
 /* ---------- Shared mega panel — anchored to the navbar, viewport-safe ---------- */
-function SharedMegaPanel({ active, instantClose }) {
+function SharedMegaPanel({ active, instantClose, onEnter, onClose }) {
   // On route navigation we skip AnimatePresence entirely so the panel unmounts
   // instantly (no exit animation lingering over the new page). Hover open/close
   // still goes through AnimatePresence for the animated transition.
@@ -210,7 +210,7 @@ function SharedMegaPanel({ active, instantClose }) {
     </motion.div>
   );
   return (
-    <div className="absolute inset-x-0 top-full z-50">
+    <div className="absolute inset-x-0 top-full z-50" onMouseEnter={onEnter} onClick={onClose}>
       {instantClose ? content : <AnimatePresence mode="wait">{content}</AnimatePresence>}
     </div>
   );
@@ -349,6 +349,7 @@ export default function Navbar() {
   const [activeMenu, setActiveMenu] = useState(null);
   const [instantClose, setInstantClose] = useState(false);
   const closeTimer = useRef();
+  const headerRef = useRef(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -360,26 +361,60 @@ export default function Navbar() {
   // Close any open mega menu immediately on route change (no exit animation,
   // so it never lingers over the newly navigated page). Hover-open/close still
   // use the normal animated transition via the instantClose flag below.
+  // Close any open mega menu immediately on route change (no exit animation,
+  // so it never lingers over the newly navigated page). Hover-open/close still
+  // use the normal animated transition via the instantClose flag below.
   useEffect(() => {
     clearTimeout(closeTimer.current);
     setInstantClose(true);
     setActiveMenu(null);
   }, [location.pathname]);
 
+  // Close the mega menu on Escape, click outside the header, or page scroll.
+  useEffect(() => {
+    if (!activeMenu) return;
+    const close = () => {
+      clearTimeout(closeTimer.current);
+      setInstantClose(false);
+      setActiveMenu(null);
+    };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    const onDown = (e) => {
+      if (headerRef.current && !headerRef.current.contains(e.target)) close();
+    };
+    const onScroll = () => close();
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("mousedown", onDown);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("mousedown", onDown);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [activeMenu]);
+
   const openMenu = (item) => {
     clearTimeout(closeTimer.current);
     setInstantClose(false);
     setActiveMenu(item);
   };
+  const cancelClose = () => clearTimeout(closeTimer.current);
   const scheduleClose = () => {
     clearTimeout(closeTimer.current);
-    closeTimer.current = setTimeout(() => setActiveMenu(null), 140);
+    closeTimer.current = setTimeout(() => setActiveMenu(null), 160);
+  };
+  const closeMenu = () => {
+    clearTimeout(closeTimer.current);
+    setInstantClose(false);
+    setActiveMenu(null);
   };
 
   return (
     <>
       <header
+        ref={headerRef}
         className="fixed inset-x-0 top-0 z-50 transition-all duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
+        onMouseEnter={cancelClose}
         onMouseLeave={scheduleClose}
         style={{
           backgroundColor: scrolled ? "hsl(var(--navy-base) / 0.92)" : "transparent",
@@ -430,7 +465,7 @@ export default function Navbar() {
         </div>
 
         {/* Shared mega panel — centered to navbar container, never overflows */}
-        <SharedMegaPanel active={activeMenu} instantClose={instantClose} />
+        <SharedMegaPanel active={activeMenu} instantClose={instantClose} onEnter={cancelClose} onClose={closeMenu} />
       </header>
       <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
