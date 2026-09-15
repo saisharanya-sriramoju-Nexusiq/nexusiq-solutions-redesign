@@ -121,55 +121,25 @@ function FeaturedCard({ featured }) {
 
 /* ---------- Mega menu grid — balanced, consistent columns ---------- */
 function MenuGrid({ active }) {
-  const sections = active.sections;
-
-  // Multi-section menus: one column per section (2 cols)
-  if (sections.length >= 2) {
-    return (
-      <motion.div
-        variants={container}
-        initial="hidden"
-        animate="show"
-        className="grid gap-6 md:grid-cols-2"
-      >
-        {sections.map((section) => (
-          <div key={section.title} className="space-y-1.5">
-            <div className="data-label mb-3">{section.title}</div>
-            <div className="space-y-1.5">
-              {section.items.map((entry) => (
-                <motion.div key={entry.label} variants={itemV}>
-                  <MegaCard entry={entry} />
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </motion.div>
-    );
-  }
-
-  // Single-section menus: balanced 2–3 columns under one header
-  const { title, items } = sections[0];
-  const cols = items.length >= 6 || items.length === 3 ? 3 : 2;
-  const gridCls = cols === 3 ? "md:grid-cols-3" : "md:grid-cols-2";
-  const per = Math.ceil(items.length / cols);
-  const groups = [];
-  for (let i = 0; i < items.length; i += per) groups.push(items.slice(i, i + per));
-
+  const items = active.sections.flatMap((s) => s.items);
+  const twoCol = items.length > 6;
   return (
-    <motion.div variants={container} initial="hidden" animate="show" className="space-y-4">
-      <div className="data-label">{title}</div>
-      <div className={`grid gap-6 ${gridCls}`}>
-        {groups.map((group, gi) => (
-          <div key={gi} className="space-y-1.5">
-            {group.map((entry) => (
-              <motion.div key={entry.label} variants={itemV}>
-                <MegaCard entry={entry} />
-              </motion.div>
-            ))}
-          </div>
-        ))}
-      </div>
+    <motion.div
+      variants={container}
+      initial="hidden"
+      animate="show"
+      className={twoCol ? "grid gap-x-10 gap-y-1 md:grid-cols-2" : "space-y-1"}
+    >
+      {items.map((entry) => (
+        <motion.div key={entry.href} variants={itemV}>
+          <Link
+            to={entry.href}
+            className="block rounded-lg px-3 py-2 text-sm text-nexus-subtext transition-colors duration-200 hover:bg-white/5 hover:text-nexus-cyan"
+          >
+            {entry.label}
+          </Link>
+        </motion.div>
+      ))}
     </motion.div>
   );
 }
