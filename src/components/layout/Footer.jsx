@@ -40,10 +40,11 @@ export default function Footer() {
           {/* Brand */}
           <div className="flex h-full min-w-0 flex-col">
             <Logo variant="footer" className="w-[220px]" />
-            <p className="mt-3 max-w-[320px] text-sm leading-relaxed text-nexus-muted">The enterprise AI consulting partner. We architect, build, and scale intelligent systems for the world's most influential organizations.
+            <p className="mt-3 max-w-[320px] text-sm leading-relaxed text-nexus-muted">The strategy, skills and technology to make AI part of how your business works.
 
 
             </p>
+            <p className="mt-4 text-xs uppercase tracking-[0.18em] text-nexus-muted/80">India · United States · Middle East</p>
             <div className="mt-6 flex gap-3">
               {[Linkedin, Twitter, Github].map((Icon, i) =>
               <a

@@ -292,7 +292,7 @@ function MobileDrawer({ open, onClose }) {
               ))}
               <div className="mt-4 space-y-2 border-t border-nexus-border pt-4">
                 <Link to="/company/contact" onClick={onClose} className="btn-aurora block w-full rounded-full px-4 py-3 text-center text-sm font-medium">
-                  Book a Consultation
+                  Let's talk
                 </Link>
                 <Link to="/company/contact" onClick={onClose} className="block w-full rounded-full border border-nexus-cyan px-4 py-3 text-center text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10">
                   Contact
@@ -417,7 +417,7 @@ export default function Navbar() {
             </Link>
             <Link to="/company/contact">
               <MagneticButton className="btn-aurora group relative overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium">
-                Book a Consultation
+                Let's talk
                 <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               </MagneticButton>
             </Link>

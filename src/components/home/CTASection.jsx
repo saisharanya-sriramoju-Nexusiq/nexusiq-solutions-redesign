@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 export default function CTASection() {
@@ -15,25 +16,24 @@ export default function CTASection() {
         >
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/20 bg-nexus-cyan/5 px-4 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-nexus-highlight animate-breathe" />
-            <span className="data-label !text-nexus-cyan">Start the conversation</span>
+            <span className="data-label !text-nexus-cyan">Your next step</span>
           </div>
           <h2 className="font-heading text-4xl font-semibold leading-tight tracking-tight text-balance md:text-6xl">
-            <span className="headline-gradient">Let's architect your</span>
+            <span className="headline-gradient">Make your next AI move</span>
             <br />
-            <span className="accent-gradient">AI advantage.</span>
+            <span className="accent-gradient">a meaningful one.</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-nexus-subtext">
-            Book a consultation with our AI strategists. In one session, we'll map your
-            highest-leverage opportunities and the path to production.
+            Bring your business challenge. Explore the way forward in a free technical consultation.
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
-            <button className="btn-aurora group inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-medium">
-              Book a Consultation
+            <Link
+              to="/company/contact"
+              className="btn-aurora group inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-medium"
+            >
+              Discuss Your Priorities
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </button>
-            <button className="inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-7 py-4 text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10">
-              Contact
-            </button>
+            </Link>
           </div>
         </motion.div>
       </div>

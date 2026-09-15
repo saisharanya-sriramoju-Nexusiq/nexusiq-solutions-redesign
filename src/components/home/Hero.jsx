@@ -1,12 +1,13 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { Sparkles, ArrowRight, Play } from "lucide-react";
+import { ArrowRight, Globe } from "lucide-react";
 
 const HERO_VIDEO_URL = "https://media.base44.com/videos/public/6a7174dcea486fa038959595/479ec6fae_ai-robot.mp4";
 const HERO_POSTER_URL = "https://media.base44.com/images/public/6a7174dcea486fa038959595/084a3bc48_download.jpg";
 
 const EASE = [0.16, 1, 0.3, 1];
+const AUDIENCE_TAGS = ["Startups", "Mid-sized companies", "Enterprises", "GCCs"];
 
 export default function Hero() {
   const reduce = useReducedMotion();
@@ -74,74 +75,69 @@ export default function Hero() {
       <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr] lg:px-10">
         {/* Left column */}
         <div>
-          <motion.div {...fade(0)} className="mb-7">
+          <motion.div {...fade(0)} className="mb-5">
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-nexus-subtext">
-              <Sparkles className="h-4 w-4" style={{ color: "hsl(var(--cyan))" }} />
-              Enterprise AI · Cloud · Digital Engineering
+              <Globe className="h-4 w-4" style={{ color: "hsl(var(--cyan))" }} />
+              India · United States · Middle East
             </span>
           </motion.div>
 
+          <motion.div {...fade(0.08)} className="data-label mb-4">Enterprise AI transformation</motion.div>
+
           <h1 className="font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight md:text-[3.2rem]">
-            <motion.span {...fade(0.1)} className="block text-white">Engineering</motion.span>
-            <motion.span {...fade(0.2)} className="block text-white">
-              <span className="text-gradient">Intelligent</span> Digital
+            <motion.span {...fade(0.1)} className="block text-white">Turn AI ambition into</motion.span>
+            <motion.span {...fade(0.2)} className="block">
+              <span className="text-gradient">business advantage.</span>
             </motion.span>
-            <motion.span {...fade(0.3)} className="block text-white">Transformation.</motion.span>
           </h1>
 
           <motion.p
-            {...fade(0.4)}
-            className="mt-6 max-w-[460px] text-lg leading-relaxed"
+            {...fade(0.3)}
+            className="mt-6 max-w-[480px] text-lg leading-relaxed"
             style={{ color: "hsl(var(--muted-foreground))" }}
           >
-            Helping enterprises accelerate innovation through AI, Cloud, Data Engineering, Digital Products, Automation, and Emerging Technologies.
+            Automate information-heavy work. Build intelligent products. Equip your people to deliver. Connect the strategy, skills and technology to make AI work for your business.
           </motion.p>
 
-          <motion.div {...fade(0.5)} className="mt-9 flex flex-wrap items-center gap-4">
+          <motion.div {...fade(0.45)} className="mt-9 flex flex-wrap items-center gap-4">
             <Link
               to="/company/contact"
               className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
               style={{ background: "var(--gradient-accent)", color: "hsl(var(--primary-foreground))", boxShadow: "var(--shadow-glow)" }}
             >
-              Start Your Transformation
+              Discuss Your AI Priorities
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <Link
               to="/services"
               className="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-nexus-subtext transition-colors hover:border-[hsl(var(--cyan))] hover:text-white"
             >
-              Explore Services
+              Explore Our Services
             </Link>
+          </motion.div>
+
+          <motion.p {...fade(0.55)} className="mt-5 text-sm text-nexus-subtext">
+            Your priorities. Our technical expertise. Start with a free consultation.
+          </motion.p>
+
+          <motion.div {...fade(0.65)} className="mt-8 border-t border-nexus-border pt-6">
+            <p className="text-sm text-nexus-muted">Ambitious startups. Established enterprises. Your next stage.</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {AUDIENCE_TAGS.map((t) => (
+                <span key={t} className="rounded-full border border-nexus-border bg-nexus-card px-3 py-1 text-xs text-nexus-subtext">
+                  {t}
+                </span>
+              ))}
+            </div>
           </motion.div>
         </div>
 
-        {/* Right column — glass panel with hero media + floating stat card */}
+        {/* Right column — glass panel with hero video */}
         <motion.div {...fade(0.35)} className="relative">
           <div className="glass relative aspect-square rounded-3xl p-3">
             <div className="relative h-full w-full overflow-hidden rounded-2xl" style={{ background: "hsl(var(--navy))" }}>
-              {HERO_VIDEO_URL ? (
-                <video src={HERO_VIDEO_URL} poster={HERO_POSTER_URL} autoPlay muted loop playsInline className="h-full w-full object-cover" />
-              ) : (
-                <div className="flex h-full w-full flex-col items-center justify-center text-center">
-                  <Play className="h-10 w-10" style={{ color: "hsl(var(--cyan) / 0.7)" }} />
-                  <p className="mt-3 max-w-[220px] text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>
-                    Upload your hero video to replace this preview
-                  </p>
-                </div>
-              )}
+              <video src={HERO_VIDEO_URL} poster={HERO_POSTER_URL} autoPlay muted loop playsInline className="h-full w-full object-cover" />
             </div>
-
-            {/* Floating stat card */}
-            <motion.div
-              className="glass absolute -bottom-6 -left-6 rounded-2xl p-4"
-              animate={reduce ? {} : { y: [0, -10, 0] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
-            >
-              <div className="font-display text-3xl font-bold text-white">99.9%</div>
-              <div className="text-xs" style={{ color: "hsl(var(--muted-foreground))" }}>
-                Platform availability
-              </div>
-            </motion.div>
           </div>
         </motion.div>
       </div>
