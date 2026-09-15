@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, Compass, GraduationCap, Users, Boxes, Cloud } from "lucide-react";
 import { SectionHeading } from "./SolutionsMatrix";
+import { useHomeVariants } from "@/lib/homeMotion";
 
 const SERVICES = [
   {
@@ -37,6 +38,7 @@ const SERVICES = [
 ];
 
 export default function ServicesSection() {
+  const v = useHomeVariants();
   return (
     <section id="services" className="relative bg-nexus-surface py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
@@ -46,15 +48,9 @@ export default function ServicesSection() {
           subtitle="Find the right use case, strengthen your team or build what comes next. Bring together the capabilities your business needs."
         />
 
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {SERVICES.map((s, i) => (
-            <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: (i % 5) * 0.07, ease: [0.16, 1, 0.3, 1] }}
-            >
+        <motion.div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" {...v.container}>
+          {SERVICES.map((s) => (
+            <motion.div key={s.title} {...v.item}>
               <Link
                 to={s.href}
                 className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.3)]"
@@ -73,7 +69,7 @@ export default function ServicesSection() {
               </Link>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

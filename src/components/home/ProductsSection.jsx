@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Gauge, PenLine, Workflow } from "lucide-react";
 import { SectionHeading } from "./SolutionsMatrix";
+import { useHomeVariants } from "@/lib/homeMotion";
 
 const PRODUCTS = [
   {
@@ -29,6 +30,7 @@ const PRODUCTS = [
 ];
 
 export default function ProductsSection() {
+  const v = useHomeVariants();
   return (
     <section id="products" className="relative bg-nexus-surface py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
@@ -38,15 +40,9 @@ export default function ProductsSection() {
           subtitle="Create assessments, embed rich content editing and explore AI-assisted SAP testing."
         />
 
-        <div className="mt-14 grid gap-5 md:grid-cols-3">
-          {PRODUCTS.map((p, i) => (
-            <motion.div
-              key={p.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-            >
+        <motion.div className="mt-14 grid gap-5 md:grid-cols-3" {...v.container}>
+          {PRODUCTS.map((p) => (
+            <motion.div key={p.title} {...v.item}>
               <Link
                 to={p.href}
                 className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.3)]"
@@ -71,7 +67,7 @@ export default function ProductsSection() {
               </Link>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

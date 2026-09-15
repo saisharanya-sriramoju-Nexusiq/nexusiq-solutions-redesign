@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe } from "lucide-react";
+import MagneticButton from "@/components/ui/MagneticButton";
 
 const HERO_VIDEO_URL = "https://media.base44.com/videos/public/6a7174dcea486fa038959595/479ec6fae_ai-robot.mp4";
 const HERO_POSTER_URL = "https://media.base44.com/images/public/6a7174dcea486fa038959595/084a3bc48_download.jpg";
@@ -100,14 +101,16 @@ export default function Hero() {
           </motion.p>
 
           <motion.div {...fade(0.45)} className="mt-9 flex flex-wrap items-center gap-4">
-            <Link
-              to="/company/contact"
-              className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
-              style={{ background: "var(--gradient-accent)", color: "hsl(var(--primary-foreground))", boxShadow: "var(--shadow-glow)" }}
-            >
-              Discuss Your AI Priorities
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            <MagneticButton>
+              <Link
+                to="/company/contact"
+                className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
+                style={{ background: "var(--gradient-accent)", color: "hsl(var(--primary-foreground))", boxShadow: "var(--shadow-glow)" }}
+              >
+                Discuss Your AI Priorities
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </MagneticButton>
             <Link
               to="/services"
               className="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-nexus-subtext transition-colors hover:border-[hsl(var(--cyan))] hover:text-white"

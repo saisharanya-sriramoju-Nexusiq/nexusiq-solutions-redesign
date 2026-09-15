@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "./SolutionsMatrix";
+import { useHomeVariants } from "@/lib/homeMotion";
 
 const CASES = [
   {
@@ -28,6 +29,7 @@ const CASES = [
 ];
 
 export default function CaseStudies() {
+  const v = useHomeVariants();
   return (
     <section id="case-studies" className="relative bg-nexus-bg py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
@@ -42,15 +44,9 @@ export default function CaseStudies() {
           </Link>
         </div>
 
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
-          {CASES.map((c, i) => (
-            <motion.div
-              key={c.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.12, ease: [0.16, 1, 0.3, 1] }}
-            >
+        <motion.div className="mt-14 grid gap-5 lg:grid-cols-3" {...v.container}>
+          {CASES.map((c) => (
+            <motion.div key={c.title} {...v.item}>
               <Link
                 to={c.href}
                 className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-gradient-to-br ${c.gradient} p-7 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40`}
@@ -68,7 +64,7 @@ export default function CaseStudies() {
               </Link>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
 
         <p className="mt-8 text-sm text-nexus-muted">
           Explore the challenge, the solution and the delivered scope. Client identities remain confidential.

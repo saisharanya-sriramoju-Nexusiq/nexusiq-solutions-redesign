@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { SectionHeading } from "./SolutionsMatrix";
+import { useHomeVariants } from "@/lib/homeMotion";
 
 const INDUSTRIES = [
   { label: "Automotive", href: "/industries/automotive" },
@@ -15,6 +16,7 @@ const INDUSTRIES = [
 ];
 
 export default function IndustriesSection() {
+  const v = useHomeVariants();
   return (
     <section id="industries" className="relative bg-nexus-bg py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
@@ -24,15 +26,9 @@ export default function IndustriesSection() {
           subtitle="Make AI relevant to the decisions your teams make, the systems they depend on and the customers they serve."
         />
 
-        <div className="mt-12 flex flex-wrap gap-3">
-          {INDUSTRIES.map((it, i) => (
-            <motion.div
-              key={it.label}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: (i % 5) * 0.06, ease: [0.16, 1, 0.3, 1] }}
-            >
+        <motion.div className="mt-12 flex flex-wrap gap-3" {...v.container}>
+          {INDUSTRIES.map((it) => (
+            <motion.div key={it.label} {...v.item}>
               <Link
                 to={it.href}
                 className="inline-flex items-center rounded-full border border-nexus-border bg-nexus-card px-5 py-2.5 text-sm text-nexus-subtext transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan"
@@ -41,7 +37,7 @@ export default function IndustriesSection() {
               </Link>
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
