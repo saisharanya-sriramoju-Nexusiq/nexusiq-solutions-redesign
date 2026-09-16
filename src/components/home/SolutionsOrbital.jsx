@@ -23,15 +23,25 @@ const SOLUTIONS = [
 const STEP_MS = 4000;
 const ROTATION = 0.9; // seconds per step — "slow orbit rotation"
 
+// Ring distance between two card indices (shortest way around the 8-node ring).
+const ringDistance = (a, b, n) => {
+  const d = Math.abs(a - b) % n;
+  return Math.min(d, n - d);
+};
+// Focus opacity tiers: active 1.0, nearest 0.5, next ring 0.25, farthest ~0.1.
+const tierOpacity = (d) => (d === 0 ? 1 : d === 1 ? 0.5 : d === 2 ? 0.25 : d === 3 ? 0.12 : 0.1);
+
 export default function SolutionsOrbital() {
   const reduce = useReducedMotion();
   const [step, setStep] = useState(0);
   const [autoPlay, setAutoPlay] = useState(!reduce);
-  const [hoverPaused, setHoverPaused] = useState(false);
+  const [hovered, setHovered] = useState(null); // hovered card index, or null
   const containerRef = useRef(null);
   const [size, setSize] = useState(520);
 
   const active = ((step % SOLUTIONS.length) + SOLUTIONS.length) % SOLUTIONS.length;
+  // Focused card = hovered card (when hovering) or the top-position card.
+  const focus = hovered ?? active;
 
   // Measure container so the ring radius scales responsively.
   useEffect(() => {
@@ -46,10 +56,10 @@ export default function SolutionsOrbital() {
 
   // Auto-rotate, paused on hover or when the toggle is off.
   useEffect(() => {
-    if (!autoPlay || hoverPaused) return;
+    if (!autoPlay || hovered !== null) return;
     const id = setInterval(() => setStep((s) => s + 1), STEP_MS);
     return () => clearInterval(id);
-  }, [autoPlay, hoverPaused]);
+  }, [autoPlay, hovered]);
 
   const radius = size * 0.32;
   const transition = reduce ? { duration: 0 } : { duration: ROTATION, ease: EASE };
@@ -80,14 +90,13 @@ export default function SolutionsOrbital() {
         <div
           ref={containerRef}
           className="relative aspect-square w-full max-w-[520px]"
-          onMouseEnter={() => setHoverPaused(true)}
-          onMouseLeave={() => setHoverPaused(false)}
         >
           {/* Rotating ring of cards */}
           <motion.div className="absolute inset-0" animate={{ rotate: -step * 45 }} transition={transition}>
             {SOLUTIONS.map((s, i) => {
               const angle = i * 45;
-              const isActive = i === active;
+              const dist = ringDistance(i, focus, SOLUTIONS.length);
+              const isFocus = dist === 0;
               return (
                 <div
                   key={s.label}
@@ -96,13 +105,18 @@ export default function SolutionsOrbital() {
                 >
                   {/* Counter-rotate so cards stay upright as the ring spins */}
                   <motion.div animate={{ rotate: step * 45 }} transition={transition}>
-                    <motion.div animate={{ scale: isActive ? 1.12 : 1, opacity: isActive ? 1 : 0.7 }} transition={transition}>
+                    <motion.div
+                      animate={{ scale: isFocus ? 1.08 : 1, opacity: tierOpacity(dist) }}
+                      transition={{ duration: 0.8, ease: EASE }}
+                    >
                       <Link
                         to={s.href}
+                        onMouseEnter={() => setHovered(i)}
+                        onMouseLeave={() => setHovered(null)}
                         className={
-                          "group block w-[140px] rounded-2xl border bg-nexus-card/95 p-4 text-center backdrop-blur-sm transition-colors duration-300 " +
-                          (isActive
-                            ? "border-nexus-cyan/60 shadow-[0_0_36px_rgba(31,202,227,0.28)]"
+                          "group block w-[140px] rounded-2xl border bg-nexus-card/95 p-4 text-center backdrop-blur-sm transition-[box-shadow,border-color] duration-[800ms] ease-out " +
+                          (isFocus
+                            ? "border-nexus-cyan/70 shadow-[0_0_40px_rgba(31,202,227,0.5),0_0_80px_rgba(31,202,227,0.18)]"
                             : "border-nexus-border shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:border-nexus-cyan/40")
                         }
                       >
