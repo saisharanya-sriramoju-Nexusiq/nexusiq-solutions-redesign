@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
-  ChevronLeft, ChevronRight, Pause, Play,
+  ChevronLeft, ChevronRight,
   Brain, Sparkles, Bot, Workflow, LineChart, Eye, Database, Users,
 } from "lucide-react";
 import { EASE } from "@/lib/homeMotion";
@@ -66,13 +66,6 @@ export default function SolutionsOrbital() {
 
   const prev = () => setStep((s) => s - 1);
   const next = () => setStep((s) => s + 1);
-  const goTo = (i) =>
-    setStep((s) => {
-      const cur = ((s % SOLUTIONS.length) + SOLUTIONS.length) % SOLUTIONS.length;
-      let delta = (i - cur + SOLUTIONS.length) % SOLUTIONS.length;
-      if (delta > SOLUTIONS.length / 2) delta -= SOLUTIONS.length; // shortest path
-      return s + delta;
-    });
 
   return (
     <div>
@@ -157,26 +150,6 @@ export default function SolutionsOrbital() {
         </button>
       </div>
 
-      {/* Pagination dots + auto-rotate control */}
-      <div className="mt-6 flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          {SOLUTIONS.map((s, i) => (
-            <button
-              key={s.label}
-              onClick={() => goTo(i)}
-              aria-label={`Go to ${s.label}`}
-              className={"h-2 rounded-full transition-all duration-300 " + (i === active ? "w-6 bg-nexus-cyan" : "w-2 bg-nexus-border hover:bg-nexus-muted")}
-            />
-          ))}
-        </div>
-        <button
-          onClick={() => setAutoPlay((p) => !p)}
-          className="inline-flex items-center gap-2 rounded-full border border-nexus-border bg-nexus-card px-3 py-1.5 text-xs font-medium text-nexus-subtext transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan"
-        >
-          {autoPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-          Auto rotate
-        </button>
-      </div>
     </div>
   );
 }
