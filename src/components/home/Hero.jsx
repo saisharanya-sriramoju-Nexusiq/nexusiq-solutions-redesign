@@ -18,10 +18,10 @@ export default function Hero() {
       : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay } };
 
   return (
-    <section className="hero-bg relative overflow-hidden pb-20 pt-[128px] lg:pb-28 lg:pt-[152px]">
-      <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr] lg:px-10">
+    <section className="hero-bg relative overflow-hidden pb-24 pt-[136px] lg:pb-32 lg:pt-[160px]">
+      <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pl-2 lg:pr-8">
         {/* Left column */}
-        <div>
+        <div className="lg:-translate-y-4">
           <motion.div {...fade(0)} className="mb-5">
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-nexus-subtext">
               <Globe className="h-4 w-4" style={{ color: "var(--cyan)" }} />
@@ -29,7 +29,7 @@ export default function Hero() {
             </span>
           </motion.div>
 
-          <motion.div {...fade(0.08)} className="data-label mb-4">Enterprise AI transformation</motion.div>
+          <motion.div {...fade(0.08)} className="data-label mb-5">Enterprise AI transformation</motion.div>
 
           <h1 className="font-display text-[2.6rem] font-bold leading-[1.08] tracking-tight md:text-[3.2rem]">
             <motion.span {...fade(0.1)} className="block text-white">Turn AI ambition into</motion.span>
@@ -46,7 +46,7 @@ export default function Hero() {
             Automate information-heavy work. Build intelligent products. Equip your people to deliver. Connect the strategy, skills and technology to make AI work for your business.
           </motion.p>
 
-          <motion.div {...fade(0.45)} className="mt-9 flex flex-wrap items-center gap-4">
+          <motion.div {...fade(0.45)} className="mt-8 flex flex-wrap items-center gap-4">
             <MagneticButton>
               <Link
                 to="/company/contact"
@@ -69,9 +69,9 @@ export default function Hero() {
             Your priorities. Our technical expertise. Start with a free consultation.
           </motion.p>
 
-          <motion.div {...fade(0.65)} className="mt-8 border-t border-nexus-border pt-6">
+          <motion.div {...fade(0.65)} className="mt-6 border-t border-nexus-border pt-5">
             <p className="text-sm text-nexus-muted">Ambitious startups. Established enterprises. Your next stage.</p>
-            <div className="mt-3 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2">
               {AUDIENCE_TAGS.map((t) => (
                 <span key={t} className="rounded-full border border-nexus-border bg-nexus-card px-3 py-1 text-xs text-nexus-subtext">
                   {t}
@@ -83,7 +83,7 @@ export default function Hero() {
 
         {/* Right column — glass panel with hero video */}
         <motion.div {...fade(0.35)} className="relative">
-          <div className="glass relative aspect-square rounded-3xl p-3">
+          <div className="glass relative aspect-square rounded-3xl p-3 scale-[0.94]">
             <div className="relative h-full w-full overflow-hidden rounded-2xl" style={{ background: "var(--navy)" }}>
               <video src={HERO_VIDEO_URL} poster={HERO_POSTER_URL} autoPlay muted loop playsInline className="h-full w-full object-cover" />
             </div>
