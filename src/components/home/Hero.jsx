@@ -7,7 +7,7 @@ const HERO_VIDEO_URL = "https://media.base44.com/videos/public/6a7174dcea486fa03
 const HERO_POSTER_URL = "https://media.base44.com/images/public/6a7174dcea486fa038959595/084a3bc48_download.jpg";
 
 const EASE = [0.16, 1, 0.3, 1];
-const AUDIENCE_TAGS = ["Startups", "Mid-sized companies", "Enterprises", "GCCs"];
+const AUDIENCE_TAGS = ["Enterprises", "GCCs", "Mid-sized companies", "Startups"];
 
 export default function Hero() {
   const reduce = useReducedMotion();
