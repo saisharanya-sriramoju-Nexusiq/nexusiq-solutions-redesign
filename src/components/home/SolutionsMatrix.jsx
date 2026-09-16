@@ -4,14 +4,12 @@ import { ArrowRight } from "lucide-react";
 import { useHomeVariants } from "@/lib/homeMotion";
 
 const SOLUTIONS = [
-  { label: "AI Transformation", href: "/solutions/ai-transformation" },
   { label: "Generative AI", href: "/solutions/generative-ai" },
   { label: "Agentic AI", href: "/solutions/agentic-ai" },
   { label: "Intelligent Automation", href: "/solutions/intelligent-automation" },
-  { label: "Predictive AI and Machine Learning", href: "/solutions/predictive-ai-ml" },
+  { label: "Predictive AI and ML", href: "/solutions/predictive-ai-ml" },
   { label: "Computer Vision", href: "/solutions/computer-vision" },
   { label: "Data and Analytics", href: "/solutions/data-analytics" },
-  { label: "AI Workforce Transformation", href: "/solutions/ai-workforce-transformation" },
 ];
 
 export default function SolutionsMatrix() {
@@ -19,33 +17,25 @@ export default function SolutionsMatrix() {
   return (
     <section id="solutions" className="relative bg-nexus-bg py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
-        <SectionHeading
-          kicker="Practical AI solutions"
-          title="Put AI to work where it matters."
-          subtitle="Find answers buried in documents. Move repetitive workflows forward. Spot patterns in business data. Start with the work you want to improve and build the AI around it."
-        />
-
-        <motion.div className="mt-12 flex flex-wrap gap-3" {...v.container}>
-          {SOLUTIONS.map((s) => (
-            <motion.div key={s.label} {...v.item}>
-              <Link
-                to={s.href}
-                className="inline-flex items-center rounded-full border border-nexus-border bg-nexus-card px-5 py-2.5 text-sm text-nexus-subtext transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan"
-              >
-                {s.label}
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-
-        <div className="mt-10">
-          <Link
-            to="/solutions"
-            className="group inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-6 py-3 text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10"
-          >
-            Explore all solutions
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-          </Link>
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <SectionHeading kicker="Practical AI solutions" title="Put AI to work where it matters." />
+          <motion.div {...v.container}>
+            <div className="grid grid-cols-2 border-t border-nexus-border">
+              {SOLUTIONS.map((s) => (
+                <motion.div key={s.label} {...v.item}>
+                  <Link
+                    to={s.href}
+                    className="group flex items-center justify-between border-b border-nexus-border px-6 py-5 transition-colors hover:bg-white/[0.03]"
+                  >
+                    <span className="text-sm text-nexus-subtext transition-colors group-hover:text-nexus-cyan">
+                      {s.label}
+                    </span>
+                    <ArrowRight className="h-4 w-4 text-nexus-cyan opacity-70 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
+                  </Link>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>
