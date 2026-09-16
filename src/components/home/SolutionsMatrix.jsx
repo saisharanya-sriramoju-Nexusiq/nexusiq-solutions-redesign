@@ -1,35 +1,24 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useHomeVariants } from "@/lib/homeMotion";
 import SolutionsOrbital from "./SolutionsOrbital";
+import SolutionsWave from "./SolutionsWave";
 
 export default function SolutionsMatrix() {
   const v = useHomeVariants();
-  const reduce = useReducedMotion();
 
   return (
     <section id="solutions" className="relative overflow-hidden bg-nexus-bg py-24 lg:py-32">
-      {/* Flowing dotted wave background graphic */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-32 opacity-50" aria-hidden="true">
-        <svg className="absolute bottom-0 h-full w-full" viewBox="0 0 1200 120" preserveAspectRatio="none">
-          <motion.path
-            d="M0 70 Q 150 30 300 70 T 600 70 T 900 70 T 1200 70"
-            fill="none"
-            stroke="hsl(var(--aurora-cyan))"
-            strokeWidth="2"
-            strokeDasharray="2 10"
-            strokeLinecap="round"
-            animate={reduce ? {} : { strokeDashoffset: [0, -48] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-          />
-        </svg>
-      </div>
+      {/* Dense particle-field wave background */}
+      <SolutionsWave />
 
       <div className="relative z-10 mx-auto max-w-[1600px] px-6 lg:px-10">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        {/* Two columns only on wide screens so the cluster gets enough room;
+            the left text block content is unchanged. */}
+        <div className="grid grid-cols-1 items-center gap-14 xl:grid-cols-[0.7fr_1.3fr] xl:gap-20">
           {/* Left column — eyebrow, heading, subtitle, CTA (unchanged) */}
-          <motion.div {...v.heading} className="lg:pr-4">
+          <motion.div {...v.heading} className="xl:pr-4">
             <div className="data-label mb-4">Practical AI solutions</div>
             <h2 className="font-heading text-3xl font-semibold tracking-tight text-balance md:text-5xl">
               <span className="headline-gradient">Put AI to work where it matters.</span>
@@ -46,7 +35,7 @@ export default function SolutionsMatrix() {
             </Link>
           </motion.div>
 
-          {/* Right column — orbital carousel */}
+          {/* Right column — orbital cluster (grows to fit, no clipping) */}
           <SolutionsOrbital />
         </div>
       </div>
