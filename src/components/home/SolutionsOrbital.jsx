@@ -101,7 +101,7 @@ export default function SolutionsOrbital() {
                 <div
                   key={s.label}
                   className="absolute left-1/2 top-1/2"
-                  style={{ transform: `rotate(${angle}deg) translateY(${-radius}px) rotate(${-angle}deg) translate(-50%, -50%)` }}
+                  style={{ transform: `rotate(${angle}deg) translateY(${-radius}px) rotate(${-angle}deg) translate(-50%, -50%)`, zIndex: isFocus ? 10 : 1 }}
                 >
                   {/* Counter-rotate so cards stay upright as the ring spins */}
                   <motion.div animate={{ rotate: step * 45 }} transition={transition}>
