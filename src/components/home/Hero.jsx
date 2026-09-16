@@ -1,5 +1,4 @@
-import { useRef } from "react";
-import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight, Globe } from "lucide-react";
 import MagneticButton from "@/components/ui/MagneticButton";
@@ -12,21 +11,6 @@ const AUDIENCE_TAGS = ["Startups", "Mid-sized companies", "Enterprises", "GCCs"]
 
 export default function Hero() {
   const reduce = useReducedMotion();
-  const sectionRef = useRef(null);
-
-  const mx = useMotionValue(50);
-  const my = useMotionValue(50);
-  const gx = useSpring(mx, { stiffness: 60, damping: 20 });
-  const gy = useSpring(my, { stiffness: 60, damping: 20 });
-  const glowLeft = useTransform(gx, (v) => `${v}%`);
-  const glowTop = useTransform(gy, (v) => `${v}%`);
-
-  const handleMouse = (e) => {
-    if (reduce || !sectionRef.current) return;
-    const r = sectionRef.current.getBoundingClientRect();
-    mx.set(((e.clientX - r.left) / r.width) * 100);
-    my.set(((e.clientY - r.top) / r.height) * 100);
-  };
 
   const fade = (delay) =>
     reduce
@@ -34,45 +18,7 @@ export default function Hero() {
       : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay } };
 
   return (
-    <section
-      ref={sectionRef}
-      onMouseMove={handleMouse}
-      className="relative overflow-hidden pb-20 pt-[128px] lg:pb-28 lg:pt-[152px]"
-      style={{ background: "var(--gradient-hero)" }}
-    >
-      {/* Ambient drifting blobs */}
-      {!reduce && (
-        <>
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute -left-24 top-24 h-72 w-72 rounded-full blur-3xl"
-            style={{ background: "hsl(var(--aurora-cyan) / 0.10)" }}
-            animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
-          />
-          <motion.div
-            aria-hidden
-            className="pointer-events-none absolute right-10 top-40 h-80 w-80 rounded-full blur-3xl"
-            style={{ background: "hsl(var(--aurora-blue) / 0.10)" }}
-            animate={{ x: [0, -28, 0], y: [0, 24, 0] }}
-            transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </>
-      )}
-
-      {/* Mouse-follow radial glow */}
-      {!reduce && (
-        <motion.div
-          aria-hidden
-          className="pointer-events-none absolute h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
-          style={{
-            left: glowLeft,
-            top: glowTop,
-            background: "radial-gradient(circle, hsl(var(--aurora-cyan) / 0.14), transparent 70%)",
-          }}
-        />
-      )}
-
+    <section className="hero-bg relative overflow-hidden pb-20 pt-[128px] lg:pb-28 lg:pt-[152px]">
       <div className="relative mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr] lg:px-10">
         {/* Left column */}
         <div>

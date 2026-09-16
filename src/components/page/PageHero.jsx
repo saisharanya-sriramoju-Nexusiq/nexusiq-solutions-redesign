@@ -6,9 +6,7 @@ const EASE = [0.16, 1, 0.3, 1];
 
 export default function PageHero({ eyebrow, title, subtitle, breadcrumb = [] }) {
   return (
-    <section className="relative overflow-hidden aurora-glow pt-[140px] pb-16 lg:pt-[168px] lg:pb-24">
-      <div className="absolute inset-0 grid-bg opacity-20" />
-
+    <section className="hero-bg relative overflow-hidden pt-[140px] pb-16 lg:pt-[168px] lg:pb-24">
       <div className="relative mx-auto max-w-[1200px] px-6 lg:px-10">
         {breadcrumb.length > 0 && (
           <nav className="mb-8 flex flex-wrap items-center gap-1.5 text-xs text-nexus-muted">
