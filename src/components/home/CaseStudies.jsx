@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { SectionHeading } from "./SolutionsMatrix";
-import { useHomeVariants } from "@/lib/homeMotion";
+import { cardEntrance } from "@/lib/homeMotion";
 
 const CASES = [
   {
@@ -29,9 +29,9 @@ const CASES = [
 ];
 
 export default function CaseStudies() {
-  const v = useHomeVariants();
+  const reduce = useReducedMotion();
   return (
-    <section id="case-studies" className="relative bg-nexus-bg pb-24 pt-12 lg:pb-32 lg:pt-16">
+    <section id="case-studies" className="relative overflow-x-clip bg-nexus-bg pb-24 pt-12 lg:pb-32 lg:pt-16">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading kicker="Selected experience" title="See the work behind the possibilities." />
@@ -44,16 +44,16 @@ export default function CaseStudies() {
           </Link>
         </div>
 
-        <motion.div className="mt-14 grid gap-5 lg:grid-cols-3" {...v.container}>
-          {CASES.map((c) => (
-            <motion.div key={c.title} {...v.item}>
+        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+          {CASES.map((c, idx) => (
+            <motion.div key={c.title} {...cardEntrance(idx, reduce)}>
               <Link
                 to={c.href}
-                className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-gradient-to-br ${c.gradient} p-7 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40`}
+                className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-gradient-to-br ${c.gradient} p-7 transition-all duration-[280ms] ease-out hover:-translate-y-1.5 hover:scale-[1.01] hover:border-nexus-cyan/50 hover:shadow-[0_10px_40px_-12px_rgba(31,202,227,0.22)]`}
               >
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-nexus-cyan/10 blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="relative flex h-full flex-col">
-                  <div className="data-label mb-4 text-nexus-cyan">{c.tag}</div>
+                  <div className="data-label mb-4 text-nexus-cyan transition-colors duration-300 group-hover:text-white">{c.tag}</div>
                   <h3 className="font-heading text-xl font-semibold leading-snug text-white">{c.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-nexus-subtext">{c.description}</p>
                   <span className="mt-6 inline-flex items-center gap-1.5 border-t border-nexus-border pt-5 text-sm font-medium text-nexus-cyan">
@@ -64,7 +64,7 @@ export default function CaseStudies() {
               </Link>
             </motion.div>
           ))}
-        </motion.div>
+        </div>
 
         <p className="mt-8 text-sm text-nexus-muted">
           Explore the challenge, the solution and the delivered scope. Client identities remain confidential.

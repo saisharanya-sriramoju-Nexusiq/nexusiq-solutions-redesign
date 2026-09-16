@@ -6,6 +6,33 @@ import { useReducedMotion } from "framer-motion";
 export const EASE = [0.16, 1, 0.3, 1];
 const VIEWPORT = { once: true, margin: "-100px" };
 
+// Per-card directional entrance for 3-card rows: left card slides in from the
+// left, middle card rises from below, right card slides in from the right.
+// 700ms duration, ease-out, 120ms stagger per index, plays once per entry.
+// Reduced motion: fade only, no translate.
+export function cardEntrance(index, reduce) {
+  const offsets = [
+    { x: -60, y: 0 },
+    { x: 0, y: 60 },
+    { x: 60, y: 0 },
+  ];
+  const off = offsets[index] ?? { x: 0, y: 0 };
+  if (reduce) {
+    return {
+      initial: { opacity: 0, x: 0, y: 0 },
+      whileInView: { opacity: 1, x: 0, y: 0 },
+      viewport: { once: true, margin: "-80px" },
+      transition: { duration: 0.3, ease: EASE },
+    };
+  }
+  return {
+    initial: { opacity: 0, x: off.x, y: off.y },
+    whileInView: { opacity: 1, x: 0, y: 0 },
+    viewport: { once: true, margin: "-80px" },
+    transition: { duration: 0.7, ease: EASE, delay: index * 0.12 },
+  };
+}
+
 export function useHomeVariants() {
   const reduce = useReducedMotion();
 
