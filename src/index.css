@@ -30,17 +30,17 @@
     --popover: var(--navy-base);
     --popover-foreground: var(--navy-text);
     --primary: var(--aurora-cyan);
-    --primary-foreground: 0 0% 100%;
+    --primary-foreground: #040C22;
     --secondary: var(--navy-surface);
     --secondary-foreground: var(--navy-text);
     --muted: var(--navy-surface);
-    --muted-foreground: var(--navy-muted);
+    --muted-foreground: #A0B0C1;
     --accent: var(--aurora-cyan);
     --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
-    --border: var(--navy-border);
-    --input: var(--navy-border);
+    --border: rgba(255, 255, 255, 0.12);
+    --input: var(--border);
     --ring: var(--aurora-cyan);
     --radius: 0.75rem;
     --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -48,17 +48,20 @@
     --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-    /* ===== Hero token aliases (mapped to the existing Aurora/Navy palette — no new colors) ===== */
-    --navy-deep: var(--navy-base);
-    --navy: var(--navy-card);
-    --navy-foreground: var(--navy-text);
-    --cyan: var(--aurora-cyan);
-    --cyan-soft: var(--aurora-blue);
-    --muted-foreground: var(--navy-muted);
-    --primary-foreground: 0 0% 100%;
-    --gradient-hero: radial-gradient(ellipse 80% 55% at 15% 0%, hsl(var(--aurora-cyan) / 0.22), transparent 60%), radial-gradient(ellipse 70% 50% at 85% 5%, hsl(var(--aurora-blue) / 0.16), transparent 55%), linear-gradient(180deg, hsl(var(--navy-base)) 0%, hsl(var(--navy-base)) 100%);
-    --gradient-accent: linear-gradient(90deg, hsl(var(--aurora-cyan)), hsl(var(--aurora-blue)));
-    --shadow-glow: 0 0 40px hsl(var(--aurora-cyan) / 0.35);
+    /* ===== Hero token set ===== */
+    --navy-deep: #030B24;
+    --navy: #0C1D40;
+    --navy-foreground: #F2F8FC;
+    --cyan: #20CEE4;
+    --cyan-soft: #A7ECF6;
+    --muted-foreground: #A0B0C1;
+    --primary-foreground: #040C22;
+    --gradient-hero:
+      radial-gradient(120% 100% at 15% 10%, #102E6A 0%, transparent 55%),
+      radial-gradient(90% 80% at 90% 20%, rgba(0, 100, 126, 0.55) 0%, transparent 60%),
+      linear-gradient(160deg, #06122E 0%, #01061B 100%);
+    --gradient-accent: linear-gradient(120deg, #20CEE4 0%, #2389E2 100%);
+    --shadow-glow: 0 0 0 1px rgba(32, 206, 228, 0.35), 0 20px 60px -20px rgba(35, 137, 226, 0.45);
   }
 }
 
@@ -124,12 +127,13 @@
     border: 1px solid hsl(var(--aurora-line) / 0.10);
   }
 
-  /* Frosted glass surface (hero tokens) */
+  /* Frosted glass surface */
   .glass {
-    background: hsl(var(--navy-base) / 0.55);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border: 1px solid hsl(var(--aurora-line) / 0.14);
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
   }
 
   /* White → cyan gradient text */
@@ -156,20 +160,12 @@
     background-size: 64px 64px;
   }
 
-  /* Unified hero background — diagonal gradient (bright blue upper-right →
-     near-black navy lower-left) with a strong soft radial glow blooming in the
-     upper-right (below the navbar) and a faint technical grid. The glow is
-     deliberately positioned lower so it stays visible on short heroes. */
+  /* Unified hero background — the --gradient-hero token, applied to every page
+     hero. Each hero section starts at the top of the document, behind the
+     fixed transparent navbar, so this single gradient spans both the navbar
+     and the hero as one continuous background (no hard seam). */
   .hero-bg {
-    background-color: #0a0f1f;
-    background-image:
-      linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-      radial-gradient(ellipse 72% 90% at 80% 26%, rgba(59, 130, 246, 0.55), rgba(37, 99, 235, 0.20) 46%, transparent 76%),
-      linear-gradient(to bottom left, #1e3a8a 0%, #142450 28%, #0d1428 62%, #0a0f1f 100%);
-    background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
-    background-position: 0 0, 0 0, 0 0, 0 0;
-    background-repeat: no-repeat;
+    background: var(--gradient-hero);
   }
 
   .glow-cyan {
@@ -185,15 +181,16 @@
     background: radial-gradient(ellipse at 50% 0%, hsl(var(--aurora-glow-core)), hsl(var(--aurora-glow-mid)) 45%, hsl(var(--aurora-glow-edge)) 100%);
   }
 
-  /* Primary gradient pill button (aurora-cyan → aurora-blue) */
+  /* Primary gradient pill button (--gradient-accent + --shadow-glow) */
   .btn-aurora {
-    background: linear-gradient(90deg, hsl(var(--aurora-cyan)), hsl(var(--aurora-blue)));
-    color: hsl(var(--navy-base));
+    background: var(--gradient-accent);
+    color: var(--primary-foreground);
+    box-shadow: var(--shadow-glow);
     transition: filter .25s ease, box-shadow .25s ease, transform .25s ease;
   }
   .btn-aurora:hover {
-    filter: brightness(1.12);
-    box-shadow: 0 0 40px hsl(var(--aurora-cyan) / 0.35);
+    filter: brightness(1.08);
+    box-shadow: 0 0 0 1px rgba(32, 206, 228, 0.5), 0 24px 70px -18px rgba(35, 137, 226, 0.6);
   }
 }
 

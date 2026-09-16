@@ -407,11 +407,11 @@ export default function Navbar() {
         onMouseEnter={cancelClose}
         onMouseLeave={scheduleClose}
         style={{
-          backgroundColor: scrolled ? "hsl(var(--navy-base) / 0.92)" : "transparent",
-          backdropFilter: scrolled ? "blur(20px)" : "none",
-          WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
-          borderBottom: scrolled ? "1px solid hsl(var(--aurora-line) / 0.10)" : "1px solid transparent",
-          boxShadow: scrolled ? "0 10px 40px rgba(0,0,0,0.35)" : "none",
+          backgroundColor: scrolled ? "rgba(255,255,255,0.07)" : "transparent",
+          backdropFilter: scrolled ? "blur(18px)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(18px)" : "none",
+          borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
+          boxShadow: scrolled ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
         }}
       >
         <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-4 pr-6 lg:pl-5 lg:pr-8">

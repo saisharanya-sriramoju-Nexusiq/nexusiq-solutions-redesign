@@ -24,7 +24,7 @@ export default function Hero() {
         <div>
           <motion.div {...fade(0)} className="mb-5">
             <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm text-nexus-subtext">
-              <Globe className="h-4 w-4" style={{ color: "hsl(var(--cyan))" }} />
+              <Globe className="h-4 w-4" style={{ color: "var(--cyan)" }} />
               India · United States · Middle East
             </span>
           </motion.div>
@@ -41,7 +41,7 @@ export default function Hero() {
           <motion.p
             {...fade(0.3)}
             className="mt-6 max-w-[480px] text-lg leading-relaxed"
-            style={{ color: "hsl(var(--muted-foreground))" }}
+            style={{ color: "var(--muted-foreground)" }}
           >
             Automate information-heavy work. Build intelligent products. Equip your people to deliver. Connect the strategy, skills and technology to make AI work for your business.
           </motion.p>
@@ -51,7 +51,7 @@ export default function Hero() {
               <Link
                 to="/company/contact"
                 className="group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold"
-                style={{ background: "var(--gradient-accent)", color: "hsl(var(--primary-foreground))", boxShadow: "var(--shadow-glow)" }}
+                style={{ background: "var(--gradient-accent)", color: "var(--primary-foreground)", boxShadow: "var(--shadow-glow)" }}
               >
                 Discuss Your AI Priorities
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -59,7 +59,7 @@ export default function Hero() {
             </MagneticButton>
             <Link
               to="/services"
-              className="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-nexus-subtext transition-colors hover:border-[hsl(var(--cyan))] hover:text-white"
+              className="glass inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold text-nexus-subtext transition-colors hover:border-[color:var(--cyan)] hover:text-white"
             >
               Explore Our Services
             </Link>
@@ -84,7 +84,7 @@ export default function Hero() {
         {/* Right column — glass panel with hero video */}
         <motion.div {...fade(0.35)} className="relative">
           <div className="glass relative aspect-square rounded-3xl p-3">
-            <div className="relative h-full w-full overflow-hidden rounded-2xl" style={{ background: "hsl(var(--navy))" }}>
+            <div className="relative h-full w-full overflow-hidden rounded-2xl" style={{ background: "var(--navy)" }}>
               <video src={HERO_VIDEO_URL} poster={HERO_POSTER_URL} autoPlay muted loop playsInline className="h-full w-full object-cover" />
             </div>
           </div>

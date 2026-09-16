@@ -23,7 +23,7 @@ module.exports = {
                 },
                 primary: {
                     DEFAULT: 'hsl(var(--primary))',
-                    foreground: 'hsl(var(--primary-foreground))'
+                    foreground: 'var(--primary-foreground)'
                 },
                 secondary: {
                     DEFAULT: 'hsl(var(--secondary))',
@@ -31,7 +31,7 @@ module.exports = {
                 },
                 muted: {
                     DEFAULT: 'hsl(var(--muted))',
-                    foreground: 'hsl(var(--muted-foreground))'
+                    foreground: 'var(--muted-foreground)'
                 },
                 accent: {
                     DEFAULT: 'hsl(var(--accent))',
@@ -41,8 +41,8 @@ module.exports = {
                     DEFAULT: 'hsl(var(--destructive))',
                     foreground: 'hsl(var(--destructive-foreground))'
                 },
-                border: 'hsl(var(--border))',
-                input: 'hsl(var(--input))',
+                border: 'var(--border)',
+                input: 'var(--input)',
                 ring: 'hsl(var(--ring))',
                 nexus: {
                     bg: 'hsl(var(--navy-base))',
