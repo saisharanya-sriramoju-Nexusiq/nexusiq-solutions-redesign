@@ -61,7 +61,7 @@ export default function SolutionsOrbital() {
     return () => clearInterval(id);
   }, [autoPlay, hovered]);
 
-  const radius = size * 0.26;
+  const radius = size * 0.32;
   const transition = reduce ? { duration: 0 } : { duration: ROTATION, ease: EASE };
 
   const prev = () => setStep((s) => s - 1);
