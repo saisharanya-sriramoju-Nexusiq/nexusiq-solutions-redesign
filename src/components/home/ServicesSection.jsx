@@ -13,40 +13,6 @@ const SERVICES = [
 
 export default function ServicesSection() {
   const v = useHomeVariants();
-  const reduceMotion = useReducedMotion();
-
-const v = {
-  heading: {
-    initial: { opacity: 0, y: reduceMotion ? 0 : 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.3 },
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
-  container: {
-    initial: "hidden",
-    whileInView: "visible",
-    viewport: { once: true, amount: 0.2 },
-    variants: {
-      hidden: {},
-      visible: {
-        transition: {
-          staggerChildren: 0.08,
-          delayChildren: 0.1,
-        },
-      },
-    },
-  },
-  item: {
-    variants: {
-      hidden: { opacity: 0, y: reduceMotion ? 0 : 24 },
-      visible: {
-        opacity: 1,
-        y: 0,
-        transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] },
-      },
-    },
-  },
-};
   return (
     <section id="services" className="relative bg-nexus-surface py-24 lg:py-32">
       <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
