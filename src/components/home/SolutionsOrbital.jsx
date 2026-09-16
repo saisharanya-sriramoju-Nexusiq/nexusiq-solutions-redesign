@@ -24,7 +24,7 @@ const SOLUTIONS = [
 
 // Exact geometry — radius chosen so no card bounding box intersects the center
 // circle or a neighbor (min neighbor gap ≈ 26px ≥ 24px requirement).
-const R = 250;
+const R = 310;
 const CARD_W = 150;
 const CARD_H = 148;
 const ORBITAL_W = 2 * R + CARD_W;            // 650
