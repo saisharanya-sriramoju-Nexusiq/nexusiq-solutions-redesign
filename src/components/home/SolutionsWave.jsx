@@ -1,69 +1,53 @@
 import { motion, useReducedMotion } from "framer-motion";
 
-// Layered dotted wave curves — depth via different heights, opacities, and
-// dash densities. All flow in the same direction/speed as the original.
-const WAVES = [
-  { y: 152, amp: 16, dash: "1.5 5",  op: 0.50, color: "hsl(var(--aurora-cyan))" },
-  { y: 132, amp: 20, dash: "1.5 6",  op: 0.34, color: "hsl(var(--aurora-cyan))" },
-  { y: 112, amp: 14, dash: "1 7",    op: 0.22, color: "hsl(var(--aurora-blue))" },
-  { y: 92,  amp: 22, dash: "1 8",    op: 0.16, color: "hsl(var(--aurora-blue))" },
-  { y: 72,  amp: 12, dash: "1 9",    op: 0.10, color: "hsl(var(--aurora-cyan))" },
+// 5 overlapping gentle S-curve (ocean-swell) layers, clustered toward the bottom
+// of the band. Each curve is rendered as a field of small circular particles
+// sampled along its path — not a continuous line.
+const LAYERS = [
+  { baseY: 150, amp: 16, period: 620, phase: 0.0, baseOp: 1.00 },
+  { baseY: 134, amp: 20, period: 540, phase: 1.1, baseOp: 0.85 },
+  { baseY: 118, amp: 14, period: 680, phase: 2.2, baseOp: 0.70 },
+  { baseY: 102, amp: 22, period: 500, phase: 3.3, baseOp: 0.55 },
+  { baseY: 86,  amp: 12, period: 640, phase: 4.4, baseOp: 0.42 },
 ];
 
-// Seeded particle field — denser and brighter toward the bottom-left, fading
-// to sparse/near-transparent toward the top-right. Duplicated at +1200 so the
-// leftward flow loops seamlessly.
+// Particles sampled along each curve. Diagonal fade: bright/dense bottom-left
+// (~0.55–0.65) → faint/sparse top-right (~0.05–0.10). ~170 dots total.
 const PARTICLES = (() => {
-  const dots = [];
-  let seed = 1337;
+  const out = [];
+  let seed = 2024;
   const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
-  for (let i = 0; i < 80; i++) {
-    const x = Math.pow(rnd(), 1.7) * 1200;          // bias left
-    const y = 180 - Math.pow(rnd(), 1.7) * 170;     // bias bottom
-    const xF = x / 1200;
-    const yF = y / 180;
-    const opacity = Math.max(0.04, Math.pow(1 - xF, 1.5) * Math.pow(yF, 0.7) * 0.9);
-    const r = 0.7 + rnd() * 1.5;
-    const fill = rnd() > 0.5 ? "hsl(var(--aurora-cyan))" : "hsl(var(--aurora-blue))";
-    dots.push({ x, y, opacity, r, fill });
-  }
-  return dots;
+  LAYERS.forEach((L) => {
+    const N = 34;
+    for (let k = 0; k < N; k++) {
+      const x = (k / (N - 1)) * 1200;
+      const y = L.baseY + L.amp * Math.sin((x / L.period) * Math.PI * 2 + L.phase);
+      const xF = x / 1200;           // 0 left → 1 right
+      const yF = y / 180;           // 0 top → 1 bottom
+      let op = (0.05 + 0.6 * Math.pow(1 - xF, 1.3) * Math.pow(yF, 0.7)) * L.baseOp;
+      op = Math.max(0.04, Math.min(0.65, op));
+      const r = 1.0 + op * 1.8 + rnd() * 0.4;
+      const fill = rnd() > 0.45 ? "hsl(var(--aurora-cyan))" : "hsl(var(--aurora-blue))";
+      out.push({ x: x + (rnd() - 0.5) * 3, y: y + (rnd() - 0.5) * 4, r, fill, op });
+    }
+  });
+  return out;
 })();
 
 export default function SolutionsWave() {
   const reduce = useReducedMotion();
+  // Duplicate at +1200 so the left-to-right drift loops seamlessly.
   const all = PARTICLES.concat(PARTICLES.map((p) => ({ ...p, x: p.x + 1200 })));
 
   return (
     <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-40" aria-hidden="true">
       <svg className="absolute bottom-0 h-full w-full" viewBox="0 0 1200 180" preserveAspectRatio="none">
-        {/* Layered dotted wave curves */}
-        {WAVES.map((w, i) => (
-          <motion.path
-            key={i}
-            d={`M0 ${w.y} Q 150 ${w.y - w.amp} 300 ${w.y} T 600 ${w.y} T 900 ${w.y} T 1200 ${w.y}`}
-            fill="none"
-            stroke={w.color}
-            strokeWidth="2"
-            strokeDasharray={w.dash}
-            strokeLinecap="round"
-            initial={{ opacity: 0 }}
-            animate={reduce ? { opacity: w.op } : { opacity: w.op, strokeDashoffset: [0, -48] }}
-            transition={
-              reduce
-                ? { duration: 0.3 }
-                : { opacity: { duration: 0.6 }, strokeDashoffset: { duration: 3, repeat: Infinity, ease: "linear" } }
-            }
-          />
-        ))}
-
-        {/* Particle field — dense bottom-left, fading to sparse top-right */}
         <motion.g
-          animate={reduce ? {} : { x: [0, -1200] }}
+          animate={reduce ? {} : { x: [-1200, 0] }}
           transition={reduce ? {} : { duration: 12, repeat: Infinity, ease: "linear" }}
         >
           {all.map((p, i) => (
-            <circle key={i} cx={p.x} cy={p.y} r={p.r} fill={p.fill} opacity={p.opacity} />
+            <circle key={i} cx={p.x} cy={p.y} r={p.r} fill={p.fill} opacity={p.op} />
           ))}
         </motion.g>
       </svg>
