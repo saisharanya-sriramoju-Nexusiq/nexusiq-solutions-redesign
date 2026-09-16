@@ -156,19 +156,20 @@
     background-size: 64px 64px;
   }
 
-  /* Unified hero background — diagonal gradient (bright blue upper-right →
-     near-black navy lower-left) with a strong soft radial glow blooming in the
-     upper-right (below the navbar) and a faint technical grid. The glow is
-     deliberately positioned lower so it stays visible on short heroes. */
+  /* Unified hero background — off-center radial glow (brightest in the
+     upper-right, behind the hero graphic) fading outward in all directions to
+     dark navy at the edges, a faint technical grid, and a smooth bottom fade
+     into the page base color so there is no hard seam. Applied to every hero. */
   .hero-bg {
-    background-color: #0a0f1f;
+    background-color: #030b24;
     background-image:
       linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
       linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-      radial-gradient(ellipse 72% 90% at 80% 26%, rgba(59, 130, 246, 0.55), rgba(37, 99, 235, 0.20) 46%, transparent 76%),
-      linear-gradient(to bottom left, #1e3a8a 0%, #142450 28%, #0d1428 62%, #0a0f1f 100%);
-    background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
-    background-position: 0 0, 0 0, 0 0, 0 0;
+      radial-gradient(45% 45% at 80% 16%, rgba(59, 130, 246, 0.55), rgba(37, 99, 235, 0.25) 42%, transparent 76%),
+      radial-gradient(75% 70% at 76% 20%, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.10) 55%, transparent 80%),
+      linear-gradient(180deg, transparent 0%, transparent 80%, #030b24 100%);
+    background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%, 100% 100%;
+    background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
     background-repeat: no-repeat;
   }
 
