@@ -5,9 +5,9 @@ import { useHomeVariants } from "@/lib/homeMotion";
 
 const SERVICES = [
   { num: "01", title: "AI Consulting", href: "/services/ai-consulting" },
-  { num: "02", title: "Corporate Training", href: "/services/corporate-training" },
+  { num: "02", title: "Corporate Training", href: "/services/corporate-ai-training" },
   { num: "03", title: "AI Talent Deployment", href: "/services/ai-talent-deployment" },
-  { num: "04", title: "Product Development", href: "/services/product-development" },
+  { num: "04", title: "Product Development", href: "/services/ai-product-development" },
   { num: "05", title: "Technology Consulting", href: "/services/technology-consulting" },
 ];
 
