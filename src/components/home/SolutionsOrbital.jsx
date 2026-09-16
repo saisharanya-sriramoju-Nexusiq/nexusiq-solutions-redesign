@@ -1,55 +1,71 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import {
   ChevronLeft, ChevronRight, Pause, Play,
   Brain, Sparkles, Bot, Workflow, LineChart, Eye, Database, Users,
 } from "lucide-react";
+import { EASE } from "@/lib/homeMotion";
 
-// Ring radius as a percentage of the cluster's own width — scales with the
-// cluster, never a fixed pixel value.
-const R = 37;
-const STEP_MS = 4000;
-const EASE = [0.16, 1, 0.3, 1];
-
-// 8 solutions at fixed clock positions (angle in degrees, 0° = right, 90° = down).
+// 8 solutions arranged clockwise from top; AI Transformation is the featured
+// card at the 12 o'clock position (active by default).
 const SOLUTIONS = [
-  { label: "AI Transformation", tagline: "From vision to real business impact.", href: "/solutions/ai-transformation", icon: Brain, angle: 270 },
-  { label: "Generative AI", tagline: "Create. Innovate. Scale.", href: "/solutions/generative-ai", icon: Sparkles, angle: 315 },
-  { label: "Agentic AI", tagline: "Autonomous agents for real impact.", href: "/solutions/agentic-ai", icon: Bot, angle: 0 },
-  { label: "Predictive AI and Machine Learning", tagline: "Forecast. Detect. Decide.", href: "/solutions/predictive-ai-ml", icon: LineChart, angle: 45 },
-  { label: "AI Workforce Transformation", tagline: "Empower people with AI.", href: "/solutions/ai-workforce-transformation", icon: Users, angle: 90 },
-  { label: "Data and Analytics", tagline: "Turn data into decisions.", href: "/solutions/data-analytics", icon: Database, angle: 135 },
-  { label: "Computer Vision", tagline: "See more. Do more.", href: "/solutions/computer-vision", icon: Eye, angle: 180 },
-  { label: "Intelligent Automation", tagline: "Automate. Optimize. Scale.", href: "/solutions/intelligent-automation", icon: Workflow, angle: 225 },
+  { label: "AI Transformation", tagline: "From vision to real business impact.", href: "/solutions/ai-transformation", icon: Brain },
+  { label: "Generative AI", tagline: "Create. Innovate. Scale.", href: "/solutions/generative-ai", icon: Sparkles },
+  { label: "Agentic AI", tagline: "Autonomous agents for real impact.", href: "/solutions/agentic-ai", icon: Bot },
+  { label: "Intelligent Automation", tagline: "Automate. Optimize. Scale.", href: "/solutions/intelligent-automation", icon: Workflow },
+  { label: "Predictive AI and Machine Learning", tagline: "Forecast. Detect. Decide.", href: "/solutions/predictive-ai-ml", icon: LineChart },
+  { label: "Computer Vision", tagline: "See more. Do more.", href: "/solutions/computer-vision", icon: Eye },
+  { label: "Data and Analytics", tagline: "Turn data into decisions.", href: "/solutions/data-analytics", icon: Database },
+  { label: "AI Workforce Transformation", tagline: "Empower people with AI.", href: "/solutions/ai-workforce-transformation", icon: Users },
 ];
 
-const pos = (angle) => {
-  const rad = (angle * Math.PI) / 180;
-  return { left: 50 + R * Math.cos(rad), top: 50 + R * Math.sin(rad) };
-};
+const STEP_MS = 4000;
+const ROTATION = 0.9; // seconds per step — "slow orbit rotation"
 
 export default function SolutionsOrbital() {
   const reduce = useReducedMotion();
-  const [active, setActive] = useState(0);
+  const [step, setStep] = useState(0);
   const [autoPlay, setAutoPlay] = useState(!reduce);
   const [hoverPaused, setHoverPaused] = useState(false);
+  const containerRef = useRef(null);
+  const [size, setSize] = useState(520);
 
-  // Auto-rotate the active highlight; paused on hover or via the toggle.
+  const active = ((step % SOLUTIONS.length) + SOLUTIONS.length) % SOLUTIONS.length;
+
+  // Measure container so the ring radius scales responsively.
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => setSize(el.clientWidth);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // Auto-rotate, paused on hover or when the toggle is off.
   useEffect(() => {
     if (!autoPlay || hoverPaused) return;
-    const id = setInterval(() => setActive((a) => (a + 1) % SOLUTIONS.length), STEP_MS);
+    const id = setInterval(() => setStep((s) => s + 1), STEP_MS);
     return () => clearInterval(id);
   }, [autoPlay, hoverPaused]);
 
-  const prev = () => setActive((a) => (a - 1 + SOLUTIONS.length) % SOLUTIONS.length);
-  const next = () => setActive((a) => (a + 1) % SOLUTIONS.length);
-  const goTo = (i) => setActive(i);
+  const radius = size * 0.32;
+  const transition = reduce ? { duration: 0 } : { duration: ROTATION, ease: EASE };
 
-  const cardTransition = reduce ? { duration: 0 } : { duration: 0.6, ease: EASE };
+  const prev = () => setStep((s) => s - 1);
+  const next = () => setStep((s) => s + 1);
+  const goTo = (i) =>
+    setStep((s) => {
+      const cur = ((s % SOLUTIONS.length) + SOLUTIONS.length) % SOLUTIONS.length;
+      let delta = (i - cur + SOLUTIONS.length) % SOLUTIONS.length;
+      if (delta > SOLUTIONS.length / 2) delta -= SOLUTIONS.length; // shortest path
+      return s + delta;
+    });
 
   return (
-    <div onMouseEnter={() => setHoverPaused(true)} onMouseLeave={() => setHoverPaused(false)}>
+    <div>
       <div className="flex items-center justify-center gap-3">
         {/* Left navigation arrow */}
         <button
@@ -60,62 +76,50 @@ export default function SolutionsOrbital() {
           <ChevronLeft className="h-5 w-5" />
         </button>
 
-        {/* Cluster — square, grows to fit its column, no clipping or fixed cap */}
-        <div className="relative aspect-square min-w-0 flex-1">
-          {/* Radiating lines + nodes (behind cards, covered by center globe & cards at the ends) */}
-          <svg className="absolute inset-0 z-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {/* Orbital cluster */}
+        <div
+          ref={containerRef}
+          className="relative aspect-square w-full max-w-[520px]"
+          onMouseEnter={() => setHoverPaused(true)}
+          onMouseLeave={() => setHoverPaused(false)}
+        >
+          {/* Rotating ring of cards */}
+          <motion.div className="absolute inset-0" animate={{ rotate: -step * 45 }} transition={transition}>
             {SOLUTIONS.map((s, i) => {
-              const p = pos(s.angle);
+              const angle = i * 45;
               const isActive = i === active;
               return (
-                <g key={s.label}>
-                  <line
-                    x1="50" y1="50" x2={p.left} y2={p.top}
-                    stroke="hsl(var(--aurora-cyan))"
-                    strokeWidth={isActive ? 0.4 : 0.25}
-                    strokeOpacity={isActive ? 0.55 : 0.18}
-                  />
-                  <circle cx={p.left} cy={p.top} r={isActive ? 1 : 0.7} fill="hsl(var(--aurora-cyan))" fillOpacity={isActive ? 0.7 : 0.3} />
-                </g>
+                <div
+                  key={s.label}
+                  className="absolute left-1/2 top-1/2"
+                  style={{ transform: `rotate(${angle}deg) translateY(${-radius}px) rotate(${-angle}deg) translate(-50%, -50%)` }}
+                >
+                  {/* Counter-rotate so cards stay upright as the ring spins */}
+                  <motion.div animate={{ rotate: step * 45 }} transition={transition}>
+                    <motion.div animate={{ scale: isActive ? 1.12 : 1, opacity: isActive ? 1 : 0.7 }} transition={transition}>
+                      <Link
+                        to={s.href}
+                        className={
+                          "group block w-[140px] rounded-2xl border bg-nexus-card/95 p-4 text-center backdrop-blur-sm transition-colors duration-300 " +
+                          (isActive
+                            ? "border-nexus-cyan/60 shadow-[0_0_36px_rgba(31,202,227,0.28)]"
+                            : "border-nexus-border shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:border-nexus-cyan/40")
+                        }
+                      >
+                        <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-nexus-cyan/15">
+                          <s.icon className="h-4 w-4" strokeWidth={1.75} />
+                        </div>
+                        <div className="text-sm font-semibold leading-tight text-white">{s.label}</div>
+                        <div className="mt-1 text-[11px] leading-tight text-nexus-muted">{s.tagline}</div>
+                      </Link>
+                    </motion.div>
+                  </motion.div>
+                </div>
               );
             })}
-          </svg>
+          </motion.div>
 
-          {/* Cards at fixed positions */}
-          {SOLUTIONS.map((s, i) => {
-            const p = pos(s.angle);
-            const isActive = i === active;
-            return (
-              <div
-                key={s.label}
-                className="absolute z-10 -translate-x-1/2 -translate-y-1/2"
-                style={{ left: `${p.left}%`, top: `${p.top}%` }}
-              >
-                <motion.div
-                  animate={{ scale: isActive ? 1.04 : 1, opacity: isActive ? 1 : 0.78 }}
-                  transition={cardTransition}
-                >
-                  <Link
-                    to={s.href}
-                    className={
-                      "group block w-[140px] rounded-2xl border bg-nexus-card/95 p-4 text-center backdrop-blur-sm transition-colors duration-300 " +
-                      (isActive
-                        ? "border-nexus-cyan/60 shadow-[0_0_36px_rgba(31,202,227,0.28)]"
-                        : "border-nexus-border shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:border-nexus-cyan/40")
-                    }
-                  >
-                    <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-nexus-cyan/15">
-                      <s.icon className="h-4 w-4" strokeWidth={1.75} />
-                    </div>
-                    <div className="text-sm font-semibold leading-tight text-white">{s.label}</div>
-                    <div className="mt-1 text-[11px] leading-tight text-nexus-muted">{s.tagline}</div>
-                  </Link>
-                </motion.div>
-              </div>
-            );
-          })}
-
-          {/* Central globe — "AI" / "NEXUSIQ SOLUTIONS" in a glowing ring */}
+          {/* Central globe — "AI" + "NEXUSIQ SOLUTIONS" inside a glowing ring */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 z-20 -translate-x-1/2 -translate-y-1/2">
             <motion.div
               animate={reduce ? {} : { scale: [1, 1.05, 1] }}
