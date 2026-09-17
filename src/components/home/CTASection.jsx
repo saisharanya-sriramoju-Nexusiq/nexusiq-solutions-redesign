@@ -3,12 +3,14 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { useHomeVariants } from "@/lib/homeMotion";
 import MagneticButton from "@/components/ui/MagneticButton";
+import LightTrailBackground from "@/components/home/LightTrailBackground";
 
 export default function CTASection() {
   const v = useHomeVariants();
   return (
     <section className="relative overflow-hidden aurora-glow py-28 lg:py-36">
       <div className="absolute inset-0 grid-bg opacity-20" />
+      <LightTrailBackground />
 
       <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
         <motion.div {...v.cta}>
