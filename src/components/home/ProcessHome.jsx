@@ -188,14 +188,14 @@ export default function ProcessHome() {
             initial={HIDDEN_LINE}
             animate={lineC[0]}
             style={{ transformOrigin: "left center", willChange: "transform, opacity" }}
-            className="absolute left-[16.6667%] top-8 hidden h-[1.5px] w-[33.3333%] bg-nexus-cyan/50 md:block"
+            className="absolute left-8 top-8 hidden h-[1.5px] w-[calc(33.3333%+10.67px)] bg-nexus-cyan/50 md:block"
           />
           <motion.div
             aria-hidden
             initial={HIDDEN_LINE}
             animate={lineC[1]}
             style={{ transformOrigin: "left center", willChange: "transform, opacity" }}
-            className="absolute left-1/2 top-8 hidden h-[1.5px] w-[33.3333%] bg-nexus-cyan/50 md:block"
+            className="absolute left-[calc(33.3333%+42.67px)] top-8 hidden h-[1.5px] w-[calc(33.3333%+10.67px)] bg-nexus-cyan/50 md:block"
           />
 
           {STEPS.map((s, i) => (
