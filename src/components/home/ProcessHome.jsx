@@ -3,49 +3,79 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1];
+const D_NODE = 0.45;
+const D_LINE = 0.75;
 
 const STEPS = [
   {
     num: "01",
-    title: "Understand and frame",
+    title: "Understand",
     description:
-      "Clarify the business problem, the stakeholders, constraints and outcomes that matter.",
+      "Find the business problem, the workflow friction and the outcome that matters.",
   },
   {
     num: "02",
     title: "Define",
     description:
-      "Choose the right use case, align the scope and decide how success will be measured.",
+      "Choose the use case, agree the scope and decide how success will be evaluated.",
   },
   {
     num: "03",
     title: "Deliver",
     description:
-      "Build with feedback to validate the solution, establish governance and prepare teams for adoption.",
+      "Build with feedback, validate against the agreed criteria and prepare teams for adoption.",
   },
 ];
+
+// Staged delays — node appears, then line draws toward the next node, then next node appears.
+const DELAYS = [
+  { node: 0, line: D_NODE },          // node 1 -> line to node 2
+  { node: D_NODE + D_LINE, line: D_NODE + D_LINE }, // node 2 -> line to node 3
+  { node: 2 * (D_NODE + D_LINE), line: null },      // node 3 (no outgoing line)
+];
+const BUTTON_DELAY = 2 * (D_NODE + D_LINE) + D_NODE + 0.15;
 
 export default function ProcessHome() {
   const reduce = useReducedMotion();
 
-  const fadeUp = (delay = 0) =>
+  const nodeAnim = (delay) =>
+    reduce
+      ? { initial: { opacity: 1, y: 0 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } }
+      : {
+          initial: { opacity: 0, y: 12 },
+          whileInView: { opacity: 1, y: 0 },
+          viewport: { once: true, margin: "-80px" },
+          transition: { duration: D_NODE, ease: EASE, delay },
+        };
+
+  const cardAnim = (delay) =>
     reduce
       ? { initial: { opacity: 1, y: 0 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } }
       : {
           initial: { opacity: 0, y: 18 },
           whileInView: { opacity: 1, y: 0 },
           viewport: { once: true, margin: "-80px" },
-          transition: { duration: 0.7, ease: EASE, delay },
+          transition: { duration: D_NODE, ease: EASE, delay },
         };
 
-  const stepIn = (i) =>
+  const lineAnim = (delay) =>
+    reduce
+      ? { initial: { scaleX: 1 }, whileInView: { scaleX: 1 }, viewport: { once: true } }
+      : {
+          initial: { scaleX: 0 },
+          whileInView: { scaleX: 1 },
+          viewport: { once: true, margin: "-80px" },
+          transition: { duration: D_LINE, ease: EASE, delay },
+        };
+
+  const fadeUp = (delay) =>
     reduce
       ? { initial: { opacity: 1, y: 0 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } }
       : {
-          initial: { opacity: 0, y: 26 },
+          initial: { opacity: 0, y: 16 },
           whileInView: { opacity: 1, y: 0 },
-          viewport: { once: true, margin: "-60px" },
-          transition: { duration: 0.75, ease: EASE, delay: 0.15 + i * 0.18 },
+          viewport: { once: true, margin: "-80px" },
+          transition: { duration: 0.5, ease: EASE, delay },
         };
 
   return (
@@ -96,23 +126,46 @@ export default function ProcessHome() {
           </motion.p>
         </div>
 
-        {/* Floating 3-step process — no cards, spread across width, lower portion */}
-        <div className="mt-24 grid grid-cols-1 gap-16 md:grid-cols-3 md:gap-12 lg:mt-32 lg:gap-24">
+        {/* Connector timeline + cards */}
+        <div className="relative mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:mt-28">
+          {/* Connecting lines (desktop/tablet only) — sit behind circles, at circle vertical center (top-8 = 32px) */}
+          <motion.div
+            aria-hidden
+            {...lineAnim(DELAYS[0].line)}
+            style={{ transformOrigin: "left center" }}
+            className="absolute left-[16.6667%] top-8 hidden h-[1.5px] w-[33.3333%] bg-nexus-cyan/50 md:block"
+          />
+          <motion.div
+            aria-hidden
+            {...lineAnim(DELAYS[1].line)}
+            style={{ transformOrigin: "left center" }}
+            className="absolute left-1/2 top-8 hidden h-[1.5px] w-[33.3333%] bg-nexus-cyan/50 md:block"
+          />
+
           {STEPS.map((s, i) => (
-            <motion.div key={s.num} {...stepIn(i)} className="flex flex-col">
-              <div className="font-mono text-sm font-medium tracking-[0.2em] text-nexus-cyan/70">
+            <div key={s.num} className="flex flex-col items-center md:items-stretch">
+              {/* Timeline node */}
+              <motion.div
+                {...nodeAnim(DELAYS[i].node)}
+                className="flex h-16 w-16 items-center justify-center rounded-full border border-nexus-cyan bg-[#03152D] font-mono text-base font-bold text-white"
+              >
                 {s.num}
-              </div>
-              <h3 className="mt-4 font-heading text-xl font-semibold text-white">{s.title}</h3>
-              <p className="mt-3 max-w-[260px] text-sm leading-relaxed text-nexus-muted">
-                {s.description}
-              </p>
-            </motion.div>
+              </motion.div>
+
+              {/* Card */}
+              <motion.div
+                {...cardAnim(DELAYS[i].node)}
+                className="mt-6 w-full rounded-[14px] border border-nexus-border bg-nexus-card p-6"
+              >
+                <h3 className="font-heading text-base font-semibold text-white">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-nexus-muted">{s.description}</p>
+              </motion.div>
+            </div>
           ))}
         </div>
 
-        {/* Our Approach button — bottom left */}
-        <motion.div {...fadeUp(0.3)} className="mt-16 lg:mt-24">
+        {/* Our Approach button — centered under all three cards */}
+        <motion.div {...fadeUp(BUTTON_DELAY)} className="mt-8 flex justify-center">
           <Link
             to="/why-nexusiq/our-approach"
             className="group inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-6 py-3 text-sm font-medium text-nexus-cyan transition-all duration-300 hover:border-nexus-cyan hover:shadow-[0_0_24px_-4px_rgba(32,206,228,0.45)]"
