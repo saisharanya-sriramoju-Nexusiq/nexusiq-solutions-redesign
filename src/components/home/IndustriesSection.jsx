@@ -5,6 +5,7 @@ import {
   ShoppingCart, Flame, Briefcase, Building2,
 } from "lucide-react";
 import { useHomeVariants } from "@/lib/homeMotion";
+import IndustriesMarquee from "./IndustriesMarquee";
 
 const INDUSTRIES = [
   { label: "Automotive", href: "/industries/automotive", icon: Car },
@@ -40,12 +41,15 @@ export default function IndustriesSection() {
           </p>
         </motion.div>
 
-        {/* Icon grid */}
-        <motion.div {...v.container} className="mt-16 flex flex-wrap justify-center gap-x-5 gap-y-10">
-          {INDUSTRIES.map((it) => {
+        {/* Auto-scrolling icon row */}
+        <IndustriesMarquee
+          items={INDUSTRIES}
+          containerProps={v.container}
+          className="mt-16"
+          renderItem={(it, idx) => {
             const Icon = it.icon;
             return (
-              <motion.div key={it.label} {...v.item} className="w-[150px]">
+              <motion.div key={idx} {...v.item} className="w-[150px] shrink-0">
                 <Link to={it.href} className="group flex w-full flex-col items-center text-center">
                   <span className="h-[5px] w-[5px] rounded-full bg-nexus-cyan" />
                   <span className="h-[14px] w-px bg-nexus-border" />
@@ -59,8 +63,8 @@ export default function IndustriesSection() {
                 </Link>
               </motion.div>
             );
-          })}
-        </motion.div>
+          }}
+        />
       </div>
     </section>
   );
