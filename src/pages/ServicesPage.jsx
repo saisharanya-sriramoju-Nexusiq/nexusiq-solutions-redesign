@@ -64,7 +64,7 @@ export default function ServicesPage() {
     <>
       {/* Header — left-aligned */}
       <section className="hero-bg relative overflow-hidden pt-[140px] pb-14 lg:pt-[168px] lg:pb-20">
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+        <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
           <nav className="mb-8 flex items-center gap-1.5 text-xs text-nexus-muted">
             <Link to="/" className="transition-colors hover:text-nexus-cyan">Home</Link>
             <ChevronRight className="h-3 w-3 text-nexus-muted/60" />
