@@ -14,6 +14,7 @@ import ProductPage from '@/pages/ProductPage';
 import CaseStudiesPage from '@/pages/CaseStudiesPage';
 import InsightsPage from '@/pages/InsightsPage';
 import CompanyPage from '@/pages/CompanyPage';
+import ServicesPage from '@/pages/ServicesPage';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -46,6 +47,7 @@ const AuthenticatedApp = () => {
         <Route path="/" element={<Home />} />
         <Route path="/why-nexusiq/*" element={<ContentRoutePage basePath="/why-nexusiq" />} />
         <Route path="/solutions/*" element={<ContentRoutePage basePath="/solutions" />} />
+        <Route path="/services" element={<ServicesPage />} />
         <Route path="/services/*" element={<ContentRoutePage basePath="/services" />} />
         <Route path="/industries/*" element={<ContentRoutePage basePath="/industries" />} />
         <Route path="/products" element={<ProductsPage />} />
