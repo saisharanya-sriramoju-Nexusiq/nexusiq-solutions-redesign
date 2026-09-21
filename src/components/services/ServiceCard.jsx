@@ -6,15 +6,6 @@ import { Image } from "@/components/ui/image";
 const EASE = [0.16, 1, 0.3, 1];
 const ICONS = { Compass, Users, UserPlus, Package, Cloud };
 
-function Caption({ label }) {
-  return (
-    <div className="absolute right-4 top-4 z-10 flex max-w-[160px] flex-col items-end gap-1.5">
-      <span className="h-px w-7 bg-nexus-cyan/70" />
-      <span className="data-label text-right text-white/90">{label}</span>
-    </div>
-  );
-}
-
 function CardContent({ s }) {
   const Icon = ICONS[s.icon] ?? Compass;
   return (
@@ -47,7 +38,6 @@ export default function ServiceCard({ s, size = "small" }) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, ease: EASE }}
       className="group flex flex-col overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card transition-colors duration-300 hover:border-nexus-cyan/40 md:flex-row"
-      style={large ? undefined : { flexDirection: "column" }}
     >
       {large ? (
         <>
@@ -55,27 +45,15 @@ export default function ServiceCard({ s, size = "small" }) {
             <CardContent s={s} />
           </div>
           <div className="relative min-h-[240px] md:w-[42%] md:shrink-0">
-            <Image src={s.image} fittingType="fill" className="absolute inset-0 h-full w-full" alt="" />
-            <div className="absolute inset-0 bg-gradient-to-r from-nexus-card via-nexus-card/15 to-transparent" />
-            <Caption label={s.caption} />
-            {s.labels && (
-              <div className="absolute bottom-5 left-5 z-10 flex flex-col gap-1.5">
-                {s.labels.map((l) => (
-                  <span key={l} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-nexus-cyan/80" />
-                    <span className="data-label text-white/85">{l}</span>
-                  </span>
-                ))}
-              </div>
-            )}
+            <Image src={s.image} fittingType="fill" alt={s.caption} className="absolute inset-0 h-full w-full" />
+            <div className="absolute inset-0 bg-gradient-to-r from-nexus-card via-transparent to-transparent" />
           </div>
         </>
       ) : (
         <>
           <div className="relative h-40 lg:h-44">
-            <Image src={s.image} fittingType="fill" className="absolute inset-0 h-full w-full" alt="" />
+            <Image src={s.image} fittingType="fill" alt={s.caption} className="absolute inset-0 h-full w-full" />
             <div className="absolute inset-0 bg-gradient-to-t from-nexus-card via-transparent to-transparent" />
-            <Caption label={s.caption} />
           </div>
           <div className="flex flex-1 flex-col p-6">
             <CardContent s={s} />

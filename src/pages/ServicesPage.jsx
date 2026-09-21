@@ -12,7 +12,7 @@ const SERVICES = [
     title: "AI Consulting",
     icon: "Compass",
     href: "/services/ai-consulting",
-    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/8752213a8_generated_image.png",
+    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/07f5fe66f_image.png",
     caption: "STRATEGY TO IMPACT",
     description:
       "Give your AI programme a business case and a path to delivery. NexusIQ helps you identify valuable use cases, test feasibility and make the strategy, architecture and governance decisions that move implementation forward.",
@@ -22,9 +22,8 @@ const SERVICES = [
     title: "Corporate Training",
     icon: "Users",
     href: "/services/corporate-ai-training",
-    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/959a24162_generated_image.png",
+    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/6e58e0d80_image.png",
     caption: "GROW CAPABILITY",
-    labels: ["LEARN", "PRACTICE", "BUILD", "LEAD"],
     description:
       "Give your people the skills to build, use and lead with AI. NexusIQ delivers corporate training tailored to your teams' roles, experience and business priorities—from practical AI use to engineering and leadership.",
   },
@@ -33,7 +32,7 @@ const SERVICES = [
     title: "AI Talent Deployment",
     icon: "UserPlus",
     href: "/services/ai-talent-deployment",
-    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/2ed808bbe_generated_image.png",
+    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/a683e9218_image.png",
     caption: "PEOPLE POWER PROGRESS",
     description:
       "Bring AI, ML and data specialists into the work that needs them. Add focused expertise, extend your existing team or engage a dedicated or managed AI team around your delivery goals.",
@@ -43,7 +42,7 @@ const SERVICES = [
     title: "Product Development",
     icon: "Package",
     href: "/services/ai-product-development",
-    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/e60c9ee21_generated_image.png",
+    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/69683bf14_image.png",
     caption: "IDEAS INTO APPLICATIONS",
     description:
       "Turn a business idea into an application people can use. NexusIQ combines product design, software engineering and AI expertise to build intelligent products around real workflows.",
@@ -53,7 +52,7 @@ const SERVICES = [
     title: "Technology Consulting",
     icon: "Cloud",
     href: "/services/technology-consulting",
-    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/27b02d04c_generated_image.png",
+    image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/6a0aede71_image.png",
     caption: "MODERN FOUNDATIONS BIGGER POSSIBILITIES",
     description:
       "Connect your cloud, data and applications to the way your business needs to work. NexusIQ helps you modernise the foundations behind AI adoption and product delivery.",
