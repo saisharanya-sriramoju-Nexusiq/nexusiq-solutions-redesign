@@ -414,15 +414,15 @@ export default function Navbar() {
           boxShadow: scrolled ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
         }}
       >
-        <div className="mx-auto flex h-[88px] max-w-[1440px] items-center justify-between pl-4 pr-6 lg:pl-5 lg:pr-8">
+        <div className="mx-auto flex h-[88px] max-w-[1440px] flex-nowrap items-center justify-between pl-4 pr-6 lg:pl-5 lg:pr-8">
           {/* Logo */}
 
-          <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full items-center -ml-2 lg:-ml-3">
+          <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full shrink-0 items-center -ml-2 lg:-ml-3">
             <Logo variant="nav" className="h-[26px] lg:h-[29px] xl:h-[32px] 2xl:h-[34px]" />
           </Link>
 
           {/* Center nav */}
-          <nav className="hidden items-center lg:flex">
+          <nav className="hidden h-full items-center lg:flex">
             {navigation.map((item) =>
               item.type === "link" ? (
                 <NavLink key={item.label} item={item} />
@@ -433,7 +433,7 @@ export default function Navbar() {
           </nav>
 
           {/* CTAs */}
-          <div className="hidden items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
+          <div className="hidden h-full items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
             <Link to="/company/contact">
               <MagneticButton className="btn-aurora group relative overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium">
                 Let's talk
