@@ -3,8 +3,9 @@ import { ArrowRight } from "lucide-react";
 
 export default function ServicesCTABar() {
   return (
-    <section className="bg-nexus-bg px-6 pb-24 lg:px-10">
-      <div className="relative mx-auto max-w-[1600px] overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 lg:p-12">
+    <section className="bg-nexus-bg pb-24">
+      <div className="page-container">
+        <div className="relative overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 lg:p-12">
         <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
             <span className="data-label !text-nexus-cyan">YOUR NEXT STEP</span>
@@ -23,6 +24,7 @@ export default function ServicesCTABar() {
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
+      </div>
       </div>
     </section>
   );

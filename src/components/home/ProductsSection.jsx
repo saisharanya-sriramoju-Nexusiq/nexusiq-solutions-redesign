@@ -33,7 +33,7 @@ export default function ProductsSection() {
   const reduce = useReducedMotion();
   return (
     <section id="products" className="relative overflow-x-clip bg-nexus-surface py-24 lg:py-32">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+      <div className="page-container">
         <SectionHeading
           kicker="Products by NexusIQ"
           title="Products built around the work you do."

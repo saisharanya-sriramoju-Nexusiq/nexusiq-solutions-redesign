@@ -64,7 +64,7 @@ export default function ServicesPage() {
     <>
       {/* Header — left-aligned */}
       <section className="hero-bg relative overflow-hidden pt-[140px] pb-14 lg:pt-[168px] lg:pb-20">
-        <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+        <div className="page-container">
           <nav className="mb-8 flex items-center gap-1.5 text-xs text-nexus-muted">
             <Link to="/" className="transition-colors hover:text-nexus-cyan">Home</Link>
             <ChevronRight className="h-3 w-3 text-nexus-muted/60" />
@@ -95,7 +95,7 @@ export default function ServicesPage() {
 
       {/* Bento grid */}
       <section className="bg-nexus-bg pb-20">
-        <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+        <div className="page-container">
           <div className="grid gap-6 md:grid-cols-2">
             {SERVICES.slice(0, 2).map((s) => (
               <ServiceCard key={s.num} s={s} size="large" />

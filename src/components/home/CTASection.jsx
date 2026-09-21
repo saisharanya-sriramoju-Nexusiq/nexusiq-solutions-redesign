@@ -10,7 +10,7 @@ export default function CTASection() {
     <section className="relative overflow-hidden aurora-glow py-28 lg:py-36">
       <div className="absolute inset-0 grid-bg opacity-20" />
 
-      <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-10">
+      <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-8">
         <motion.div {...v.cta}>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/20 bg-nexus-cyan/5 px-4 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-nexus-highlight animate-breathe" />

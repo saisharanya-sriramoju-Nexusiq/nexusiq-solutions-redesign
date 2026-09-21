@@ -44,7 +44,7 @@ export default function ProductPage() {
 
       {/* Tab bar */}
       <div className="sticky top-[88px] z-30 border-y border-nexus-border bg-nexus-bg/90 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-[1200px] gap-1 overflow-x-auto px-6 py-3 lg:px-10 scrollbar-hide">
+        <div className="page-container flex gap-1 overflow-x-auto py-3 scrollbar-hide">
           {product.tabs.map((t) => (
             <button
               key={t.id}

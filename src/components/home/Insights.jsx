@@ -23,7 +23,7 @@ const INSIGHTS = [
 export default function Insights() {
   return (
     <section id="insights" className="relative bg-nexus-surface py-24 lg:py-32">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+      <div className="page-container">
         <SectionHeading
           kicker="04 // Insights"
           title="Thought leadership from the frontier"

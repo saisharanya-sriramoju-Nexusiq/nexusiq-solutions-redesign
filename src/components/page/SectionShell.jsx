@@ -8,7 +8,7 @@ export default function SectionShell({
 }) {
   return (
     <section id={id} className={`relative ${bg} py-20 lg:py-28`}>
-      <div className={`mx-auto max-w-[1200px] px-6 lg:px-10 ${className}`}>
+      <div className={`page-container ${className}`}>
         {(kicker || title || subtitle) && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}

@@ -23,7 +23,7 @@ export default function IndustriesSection() {
   const v = useHomeVariants();
   return (
     <section id="industries" className="relative bg-nexus-bg py-24 lg:py-32">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+      <div className="page-container">
         {/* Centered header */}
         <motion.div {...v.heading} className="mx-auto max-w-3xl text-center">
           <div className="mb-5 flex items-center justify-center gap-3">

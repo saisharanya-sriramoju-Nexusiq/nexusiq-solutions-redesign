@@ -32,7 +32,7 @@ export default function CaseStudies() {
   const reduce = useReducedMotion();
   return (
     <section id="case-studies" className="relative overflow-x-clip bg-nexus-bg pb-24 pt-12 lg:pb-32 lg:pt-16">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+      <div className="page-container">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading kicker="Selected experience" title="See the work behind the possibilities." />
           <Link

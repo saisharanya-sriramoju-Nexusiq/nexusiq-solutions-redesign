@@ -152,7 +152,7 @@ export default function ProcessHome() {
       </motion.div>
 
       {/* Content */}
-      <div className="relative z-10 mx-auto max-w-[1600px] px-6 lg:px-10">
+      <div className="page-container relative z-10">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
           <motion.p

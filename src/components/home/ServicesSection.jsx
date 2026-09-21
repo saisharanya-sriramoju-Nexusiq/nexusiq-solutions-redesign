@@ -15,7 +15,7 @@ export default function ServicesSection() {
   const v = useHomeVariants();
   return (
     <section id="services" className="relative bg-nexus-surface py-24 lg:py-32">
-      <div className="mx-auto max-w-[1600px] px-6 lg:px-10">
+      <div className="page-container">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[5fr_7fr] md:gap-[72px]">
           {/* Left column — eyebrow, headline, body, link */}
           <motion.div {...v.heading} className="md:pt-1">

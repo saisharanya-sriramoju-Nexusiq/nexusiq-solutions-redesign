@@ -19,7 +19,7 @@ export default function Hero() {
 
   return (
     <section className="hero-bg relative overflow-hidden pb-24 pt-[136px] lg:pb-32 lg:pt-[160px]">
-      <div className="relative mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pl-2 lg:pr-8">
+      <div className="page-container relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         {/* Left column */}
         <div className="lg:-translate-y-4">
           <motion.div {...fade(0)} className="mb-5">

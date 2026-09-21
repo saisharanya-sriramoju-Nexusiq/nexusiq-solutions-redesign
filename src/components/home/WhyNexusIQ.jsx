@@ -29,7 +29,7 @@ export default function WhyNexusIQ() {
   return (
     <section id="why" className="relative bg-nexus-surface py-24 lg:py-32">
       <div className="absolute inset-0 grid-bg opacity-20" />
-      <div className="relative mx-auto max-w-[1600px] px-6 lg:px-10">
+      <div className="page-container relative">
         <SectionHeading
           kicker="02 // Why NexusIQ"
           title="The enterprise AI partner of record"

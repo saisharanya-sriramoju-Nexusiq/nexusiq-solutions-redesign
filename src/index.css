@@ -86,6 +86,11 @@
 }
 
 @layer components {
+  /* Shared page container for uniform horizontal grid alignment across header and page sections */
+  .page-container {
+    @apply mx-auto w-full max-w-[1440px] px-6 lg:px-8;
+  }
+
   /* Monospaced data label */
   .data-label {
     @apply font-mono text-[11px] uppercase tracking-[0.18em] text-nexus-muted;

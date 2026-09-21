@@ -129,7 +129,7 @@ export default function CaseStudiesPage() {
 
       {/* Browse modes */}
       <section className="border-y border-nexus-border bg-nexus-surface">
-        <div className="mx-auto max-w-[1200px] px-6 py-10 lg:px-10">
+        <div className="page-container py-10">
           <div className="grid gap-4 md:grid-cols-3">
             <BrowseCard icon={Library} label="All Case Studies" desc="The full library of sample transformations." to="/case-studies" active={!activeDomain && !activeIndustry} />
             <BrowseCard icon={LayoutGrid} label="By Functional Domain" desc="Filter by AI capability and service line." to="/case-studies/functional/AI%20Consulting" active={!!activeDomain} />
@@ -141,7 +141,7 @@ export default function CaseStudiesPage() {
       {/* Filter list */}
       {(activeDomain || activeIndustry) && (
         <section className="bg-nexus-bg py-8">
-          <div className="mx-auto max-w-[1200px] px-6 lg:px-10">
+          <div className="page-container">
             <div className="mb-4 data-label">
               {activeDomain ? "Functional domains" : "Industry verticals"}
             </div>
