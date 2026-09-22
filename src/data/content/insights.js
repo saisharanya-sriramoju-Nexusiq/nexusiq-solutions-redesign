@@ -1,6 +1,9 @@
-// INSIGHTS — sample articles, reports, guides, webinars, videos, and blog posts.
+// Official Insights content from NexusIQ_Website_Content - New.docx (Page 44)
+// Single hub with six approved category filters.
+// No fabricated articles, reports, webinars, or downloads.
 
 export const insightCategories = [
+  { slug: "all", label: "All resources", icon: "Boxes", description: "All published insights, perspectives, and practical guidance." },
   { slug: "perspectives", label: "Perspectives", icon: "Lightbulb", description: "Point-of-view from our practitioners." },
   { slug: "research-reports", label: "Research & Reports", icon: "FileText", description: "Original research on enterprise AI." },
   { slug: "guides", label: "Guides", icon: "BookOpen", description: "Practical playbooks for AI leaders." },
@@ -9,20 +12,24 @@ export const insightCategories = [
   { slug: "blog", label: "Blog", icon: "Newspaper", description: "Notes from the frontier of applied AI." },
 ];
 
-export const insights = [
-  { slug: "agentic-enterprise", category: "perspectives", type: "Perspective", title: "The agentic enterprise: from copilots to autonomous workflows", excerpt: "How enterprises are moving from assistants to governed, autonomous agents that execute real work.", read: "8 min read", date: "Sample · 2026", body: ["Agentic AI marks a shift from assistance to execution. This perspective outlines how enterprises can adopt agents responsibly — choosing the right processes, designing governance tiers, and building the observability that keeps autonomous systems trustworthy.", "The content here is sample thought leadership. Replace it with your real point of view and evidence."] },
-  { slug: "governance-operating-model", category: "perspectives", type: "Perspective", title: "The AI governance operating model that actually works", excerpt: "Why governance must be an operating model, not a committee.", read: "6 min read", date: "Sample · 2026", body: ["Most governance efforts fail because they're treated as review gates instead of operating models. This perspective describes a governance operating model that embeds controls into the delivery lifecycle.", "Sample content — replace with your real point of view."] },
-  { slug: "readiness-index-2026", category: "research-reports", type: "Research Report", title: "Enterprise AI readiness index 2026", excerpt: "Benchmarking enterprise AI readiness across sectors — illustrative.", read: "Full report", date: "Sample · 2026", body: ["An illustrative research report benchmarking enterprise AI readiness across sectors. The methodology, scores, and findings are sample content designed to show report structure.", "Replace with your real research findings and data."] },
-  { slug: "adoption-benchmarks", category: "research-reports", type: "Research Report", title: "AI adoption benchmarks for regulated industries", excerpt: "Illustrative benchmarks for adoption in regulated sectors.", read: "Full report", date: "Sample · 2026", body: ["Illustrative benchmark report for adoption in regulated industries. Sample content — replace with your real research."] },
-  { slug: "governed-rag-playbook", category: "guides", type: "Guide", title: "A practical playbook for governed RAG in regulated industries", excerpt: "Step-by-step guidance for building RAG that passes compliance review.", read: "12 min read", date: "Sample · 2026", body: ["A practical playbook for building retrieval-augmented generation systems that meet compliance requirements in regulated industries. Covers source governance, access controls, citations, and evaluation.", "Sample content — replace with your real playbook."] },
-  { slug: "agent-governance-guide", category: "guides", type: "Guide", title: "Designing guardrails for autonomous agents", excerpt: "A guide to governance tiers and guardrails for agentic AI.", read: "10 min read", date: "Sample · 2026", body: ["A guide to designing guardrails and governance tiers for autonomous agents. Sample content — replace with your real guidance."] },
-  { slug: "agentic-webinar", category: "webinars", type: "Webinar", title: "Webinar: From copilots to agents", excerpt: "A panel on moving from copilots to governed agents.", read: "On demand", date: "Sample · 2026", body: ["An on-demand webinar discussing the move from copilots to governed agents. Sample content — replace with your real webinar details."] },
-  { slug: "governance-webinar", category: "webinars", type: "Webinar", title: "Webinar: Building a governance operating model", excerpt: "A session on governance that scales with adoption.", read: "On demand", date: "Sample · 2026", body: ["A webinar on building a governance operating model. Sample content — replace with your real webinar."] },
-  { slug: "copilot-explainer", category: "videos", type: "Video", title: "Explainer: What is an enterprise copilot?", excerpt: "A short explainer on grounded, governed copilots.", read: "4 min", date: "Sample · 2026", body: ["A short explainer video on enterprise copilots. Sample content — replace with your real video."] },
-  { slug: "rag-explainer", category: "videos", type: "Video", title: "Explainer: How RAG keeps AI grounded", excerpt: "A visual explainer of retrieval-augmented generation.", read: "5 min", date: "Sample · 2026", body: ["A visual explainer of retrieval-augmented generation. Sample content — replace with your real video."] },
-  { slug: "frontier-notes-1", category: "blog", type: "Blog", title: "Notes from the frontier: evaluating frontier models", excerpt: "How we evaluate frontier models for enterprise use.", read: "5 min read", date: "Sample · 2026", body: ["Notes on evaluating frontier models for enterprise use. Sample content — replace with your real posts."] },
-  { slug: "frontier-notes-2", category: "blog", type: "Blog", title: "Notes from the frontier: the case for sovereign delivery", excerpt: "Why sovereign delivery models matter for regulated enterprises.", read: "6 min read", date: "Sample · 2026", body: ["Notes on why sovereign delivery models matter. Sample content — replace with your real posts."] },
-];
+export const insightsOverview = {
+  eyebrow: "Insights",
+  title: "Make your next AI decision an informed one.",
+  subtitle: "Explore the thinking behind useful AI applications, stronger engineering teams and practical business adoption.",
+  seoTitle: "AI Transformation Insights and Guides | NexusIQ",
+  metaDescription: "Explore the thinking behind useful AI applications, stronger engineering teams and practical business adoption.",
+  primarySearchIntent: "AI transformation insights",
+  emptyState: {
+    title: "Fresh perspectives are on the way.",
+    description: "Looking for ideas you can apply today? Explore our project experience or bring your AI challenge to our team.",
+    buttonText: "Explore Our Work",
+    buttonHref: "/case-studies/",
+    secondaryText: "Discuss Your Priorities",
+    secondaryHref: "/company/contact/",
+  }
+};
 
-export const insightMap = Object.fromEntries(insights.map((i) => [i.slug, i]));
+// No fabricated articles — ready for real published resources as they are created.
+export const insights = [];
+export const insightMap = {};
 export const insightCategoryMap = Object.fromEntries(insightCategories.map((c) => [c.slug, c]));

@@ -1,10 +1,18 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, ArrowRight } from "lucide-react";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-export default function PageHero({ eyebrow, title, subtitle, breadcrumb = [] }) {
+export default function PageHero({
+  eyebrow,
+  title,
+  subtitle,
+  breadcrumb = [],
+  primaryCta,
+  secondaryCta,
+  supportingText,
+}) {
   return (
     <section className="hero-bg relative overflow-hidden pt-[140px] pb-16 lg:pt-[168px] lg:pb-24">
       <div className="page-container relative">
@@ -40,6 +48,42 @@ export default function PageHero({ eyebrow, title, subtitle, breadcrumb = [] }) 
           {subtitle && (
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-nexus-subtext">
               {subtitle}
+            </p>
+          )}
+
+          {(primaryCta || secondaryCta) && (
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              {primaryCta && (
+                <Link
+                  to={primaryCta.href}
+                  className="btn-aurora inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium"
+                >
+                  {primaryCta.text}
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              )}
+              {secondaryCta && (
+                secondaryCta.href?.startsWith("#") ? (
+                  <a
+                    href={secondaryCta.href}
+                    className="inline-flex items-center gap-2 rounded-full border border-nexus-border bg-nexus-card px-6 py-3 text-sm font-medium text-white transition-colors hover:border-nexus-cyan/30"
+                  >
+                    {secondaryCta.text}
+                  </a>
+                ) : (
+                  <Link
+                    to={secondaryCta.href}
+                    className="inline-flex items-center gap-2 rounded-full border border-nexus-border bg-nexus-card px-6 py-3 text-sm font-medium text-white transition-colors hover:border-nexus-cyan/30"
+                  >
+                    {secondaryCta.text}
+                  </Link>
+                )
+              )}
+            </div>
+          )}
+          {supportingText && (
+            <p className="mt-3 text-xs text-nexus-muted">
+              {supportingText}
             </p>
           )}
         </motion.div>

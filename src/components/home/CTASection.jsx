@@ -4,7 +4,13 @@ import { ArrowRight } from "lucide-react";
 import { useHomeVariants } from "@/lib/homeMotion";
 import MagneticButton from "@/components/ui/MagneticButton";
 
-export default function CTASection() {
+export default function CTASection({
+  eyebrow = "Your next step",
+  title = "Make your next AI move a meaningful one.",
+  subtitle = "Bring your business challenge. Explore the way forward in a free technical consultation.",
+  buttonText = "Discuss Your Priorities",
+  buttonHref = "/company/contact",
+}) {
   const v = useHomeVariants();
   return (
     <section className="relative overflow-hidden aurora-glow py-28 lg:py-36">
@@ -14,23 +20,21 @@ export default function CTASection() {
         <motion.div {...v.cta}>
           <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/20 bg-nexus-cyan/5 px-4 py-1.5">
             <span className="h-1.5 w-1.5 rounded-full bg-nexus-highlight animate-breathe" />
-            <span className="data-label !text-nexus-cyan">Your next step</span>
+            <span className="data-label !text-nexus-cyan">{eyebrow}</span>
           </div>
-          <h2 className="font-heading text-4xl font-semibold leading-tight tracking-tight text-balance md:text-6xl">
-            <span className="headline-gradient">Make your next AI move</span>
-            <br />
-            <span className="accent-gradient">a meaningful one.</span>
+          <h2 className="font-heading text-4xl font-semibold leading-tight tracking-tight text-balance md:text-5xl lg:text-6xl">
+            <span className="headline-gradient">{title}</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-nexus-subtext">
-            Bring your business challenge. Explore the way forward in a free technical consultation.
+            {subtitle}
           </p>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <MagneticButton>
               <Link
-                to="/company/contact"
+                to={buttonHref}
                 className="btn-aurora group inline-flex items-center gap-2 rounded-full px-7 py-4 text-sm font-medium"
               >
-                Discuss Your Priorities
+                {buttonText}
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
             </MagneticButton>

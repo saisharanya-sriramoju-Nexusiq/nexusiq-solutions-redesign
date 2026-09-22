@@ -50,18 +50,53 @@ function rotate(arr, start, count) {
  * Explicit `content` on the node is merged; missing fields are generated.
  */
 export function buildContent(node, ctx) {
-  const explicit = node.content || {};
+  const explicit = node.content;
   const sectionLabel = ctx.sectionLabel;
+
+  if (explicit) {
+    return {
+      eyebrow: explicit.eyebrow || sectionLabel,
+      title: explicit.title || node.title,
+      heroTitle: explicit.heroTitle || node.title,
+      heroSubtitle: explicit.heroSubtitle || node.blurb,
+      capabilities: explicit.capabilities || [],
+      capabilitiesTitle: explicit.capabilitiesTitle,
+      capabilitiesSubtitle: explicit.capabilitiesSubtitle,
+      capabilitiesKicker: explicit.capabilitiesKicker,
+      benefits: explicit.benefits || [],
+      benefitsTitle: explicit.benefitsTitle,
+      benefitsSubtitle: explicit.benefitsSubtitle,
+      benefitsKicker: explicit.benefitsKicker,
+      process: explicit.process || [],
+      processTitle: explicit.processTitle,
+      processSubtitle: explicit.processSubtitle,
+      processKicker: explicit.processKicker,
+      faqs: explicit.faqs || [],
+      features: explicit.features || [],
+      featuresTitle: explicit.featuresTitle,
+      featuresSubtitle: explicit.featuresSubtitle,
+      featuresKicker: explicit.featuresKicker,
+      stats: explicit.stats || [],
+      statsTitle: explicit.statsTitle,
+      subPages: explicit.subPages || [],
+      related: explicit.related && explicit.related.length ? explicit.related : (ctx.related.length ? ctx.related : []),
+      intro: explicit.intro || [],
+      primaryCta: explicit.primaryCta,
+      secondaryCta: explicit.secondaryCta,
+      supportingText: explicit.supportingText,
+      cta: explicit.cta,
+      seoTitle: explicit.seoTitle,
+      metaDescription: explicit.metaDescription,
+      ...explicit,
+    };
+  }
 
   const generated = {
     eyebrow: sectionLabel,
     title: node.title,
     heroTitle: node.title,
     heroSubtitle: node.blurb || `How NexusIQ helps enterprises succeed with ${node.title.toLowerCase()}.`,
-    intro: [
-      `${node.title} is a core part of how NexusIQ partners with enterprises to turn AI ambition into production-grade capability. This practice combines strategy, engineering, and governance to deliver outcomes that are measured, governed, and durable.`,
-      "The content below is illustrative sample content designed to show the structure and depth of each practice — ready to be replaced with your organisation's real information without changing the layout.",
-    ],
+    intro: [],
     capabilities: rotate(GENERIC_CAPABILITIES, ctx.index % GENERIC_CAPABILITIES.length, 4),
     capabilitiesTitle: "What we deliver",
     capabilitiesSubtitle: "An end-to-end engagement model spanning discovery, design, build, and scale.",
@@ -70,25 +105,13 @@ export function buildContent(node, ctx) {
     process: GENERIC_PROCESS,
     processTitle: "Our engagement process",
     processSubtitle: "A proven, four-phase approach that de-risks delivery and ties every step to outcomes.",
-    features: GENERIC_FEATURES,
-    featuresTitle: "Technology & architecture",
-    featuresSubtitle: "A composable stack engineered for enterprise scale and governance.",
-    stats: DEFAULT_STATS,
-    statsTitle: "Illustrative impact",
+    features: [],
+    stats: [],
     subPages: ctx.subPages,
     related: ctx.related,
   };
 
-  return {
-    ...generated,
-    ...explicit,
-    eyebrow: explicit.eyebrow || generated.eyebrow,
-    title: explicit.title || generated.title,
-    heroTitle: explicit.heroTitle || generated.heroTitle,
-    heroSubtitle: explicit.heroSubtitle || generated.heroSubtitle,
-    subPages: ctx.subPages.length ? ctx.subPages : (explicit.subPages || []),
-    related: ctx.related.length ? ctx.related : (explicit.related || []),
-  };
+  return generated;
 }
 
 /**

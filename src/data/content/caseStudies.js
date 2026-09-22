@@ -1,191 +1,241 @@
-// CASE STUDIES — sample/fictional projects, clearly labeled as dummy.
+// Official Case Studies content from NexusIQ_Website_Content - New.docx (Pages 36-43)
+// 7 documented engagements. Client identities kept confidential. No fabricated totals or metrics.
 
 export const FUNCTIONAL_DOMAINS = [
-  "AI Consulting", "Generative AI", "Agentic AI", "AI Product Development",
-  "Machine Learning & Predictive AI", "Computer Vision", "Data & Analytics",
-  "Intelligent Automation", "AI Talent Deployment", "Corporate AI Training",
-  "Skills & Assessment", "Cloud & Technology Transformation",
+  "AI Consulting",
+  "Generative AI",
+  "Agentic AI",
+  "AI Product Development",
+  "Machine Learning and Predictive AI",
+  "Computer Vision",
+  "Data and Analytics",
+  "Intelligent Automation",
+  "AI Talent Deployment",
+  "Corporate AI Training",
+  "Skills and Assessment",
+  "Cloud and Technology Transformation",
 ];
 
 export const INDUSTRY_VERTICALS = [
-  "Automotive", "Manufacturing", "Banking & Financial Services", "Technology",
-  "Healthcare & Life Sciences", "Retail & Consumer", "Oil & Gas",
-  "Enterprise Services", "Government & Public Sector",
+  "Automotive",
+  "Manufacturing",
+  "Banking and Financial Services",
+  "Technology",
+  "Healthcare and Life Sciences",
+  "Retail and Consumer",
+  "Oil and Gas",
+  "Enterprise Services",
+  "Government and Public Sector",
 ];
 
-// slugify helper used in-route keys
-export function slugify(s) {
-  return s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
-}
+export const caseStudiesOverview = {
+  eyebrow: "Case Studies",
+  title: "See where AI meets the work.",
+  subtitle:
+    "Explore delivered engagements across operations, data, knowledge and workforce development. Each story connects a business challenge to the work delivered, with client identities kept confidential.",
+  seoTitle: "AI Project Case Studies and Delivery Experience | NexusIQ",
+  metaDescription:
+    "Explore anonymised NexusIQ engagements across document AI, customer operations, knowledge systems, data quality, computer vision and corporate training.",
+  primarySearchIntent: "AI project case studies",
+  emptyState: {
+    title: "No case study matches these filters yet.",
+    description: "Tell us about your requirement to discuss relevant capabilities.",
+    buttonText: "Discuss Your Requirement",
+    buttonHref: "/company/contact/",
+  },
+};
 
 export const caseStudies = [
   {
-    slug: "generative-ai-risk-copilot",
-    title: "Generative AI risk copilot at scale",
+    slug: "invoice-processing",
+    url: "/case-studies/invoice-processing/",
+    seoTitle: "Document AI for Supplier Invoices | NexusIQ Case Study",
+    metaDescription:
+      "Explore an anonymised NexusIQ engagement in ai assisted supplier invoice processing: the business need, delivered scope and considerations for a similar application.",
+    primarySearchIntent: "AI invoice processing case study",
+    title: "Turning complex invoices into usable information.",
+    client: "Confidential",
+    domain: "Intelligent Automation; Data and Analytics",
+    domains: ["Intelligent Automation", "Data and Analytics"],
+    industry: "Enterprise Services",
+    businessNeed:
+      "Invoice extraction struggled with the complexity of incoming supplier documents. The organisation needed a way to capture the key details its finance process depended on.",
+    deliveredWork:
+      "NexusIQ introduced AI-based extraction for supplier invoices. The solution was deployed and used to process incoming documents.",
+    demonstrates:
+      "The delivered application turned an information-extraction challenge into a defined AI workflow for finance operations.",
+    applyingApproach:
+      "Start with representative invoices, the required fields and the receiving system. Establish validation rules and a review path for exceptions.",
+    cta: {
+      title: "Have a similar requirement?",
+      description: "Tell us about the challenge in your organisation. Explore what a similar approach would require.",
+      buttonText: "Discuss a Similar Project",
+      buttonHref: "/company/contact/",
+    },
+  },
+  {
+    slug: "customer-email-automation",
+    url: "/case-studies/customer-email-automation/",
+    seoTitle: "Customer Email Automation | NexusIQ Case Study",
+    metaDescription:
+      "Explore an anonymised NexusIQ engagement in customer email automation: the business need, delivered scope and considerations for a similar application.",
+    primarySearchIntent: "customer email automation case study",
+    title: "From incoming email to the next service action.",
+    client: "Confidential",
+    domain: "Intelligent Automation; Data and Analytics",
+    domains: ["Intelligent Automation", "Data and Analytics"],
+    industry: "Enterprise Services",
+    businessNeed:
+      "Customer service teams needed to interpret messages, identify requests and decide what should happen next.",
+    deliveredWork:
+      "The deployed solution reads incoming email, classifies content and sentiment, supports callback creation and prepares draft responses.",
+    demonstrates:
+      "AI was connected to the service process: interpreting the message and supporting the action it required.",
+    applyingApproach:
+      "Define your message categories, callback rules and review requirements. Connect the application to the operational system handling the request.",
+    cta: {
+      title: "Have a similar requirement?",
+      description: "Tell us about the challenge in your organisation. Explore what a similar approach would require.",
+      buttonText: "Discuss a Similar Project",
+      buttonHref: "/company/contact/",
+    },
+  },
+  {
+    slug: "material-data-harmonisation",
+    url: "/case-studies/material-data-harmonisation/",
+    seoTitle: "Material Data Harmonisation | NexusIQ Case Study",
+    metaDescription:
+      "Explore an anonymised NexusIQ engagement in material data harmonisation: the business need, delivered scope and considerations for a similar application.",
+    primarySearchIntent: "master data harmonisation case study",
+    title: "Making material records easier to trust and use.",
+    client: "Confidential",
+    domain: "Data and Analytics",
+    domains: ["Data and Analytics"],
+    industry: "Manufacturing",
+    businessNeed:
+      "Material information from multiple sources contained duplicates and inconsistent descriptions, making a consistent view difficult.",
+    deliveredWork:
+      "The project analysed records, identified duplicate entries and highlighted descriptions requiring normalisation.",
+    demonstrates:
+      "The delivered analysis gave the organisation a basis for reviewing and harmonising its material information.",
+    applyingApproach:
+      "Agree what counts as a duplicate, who approves record changes and how information will be maintained across systems.",
+    cta: {
+      title: "Have a similar requirement?",
+      description: "Tell us about the challenge in your organisation. Explore what a similar approach would require.",
+      buttonText: "Discuss a Similar Project",
+      buttonHref: "/company/contact/",
+    },
+  },
+  {
+    slug: "equipment-image-analysis",
+    url: "/case-studies/equipment-image-analysis/",
+    seoTitle: "Equipment Image Analysis with OCR | NexusIQ Case Study",
+    metaDescription:
+      "Explore an anonymised NexusIQ engagement in equipment image analysis: the business need, delivered scope and considerations for a similar application.",
+    primarySearchIntent: "equipment OCR case study",
+    title: "Finding equipment information inside field photographs.",
+    client: "Confidential",
+    domain: "Computer Vision",
+    domains: ["Computer Vision"],
+    industry: "Manufacturing",
+    businessNeed:
+      "The organisation needed to identify a specific equipment category and extract version information from field images.",
+    deliveredWork:
+      "The delivered project used OCR to extract identifying details from photographs and locate records matching the target category.",
+    demonstrates:
+      "The work applied image-based information extraction to a defined equipment-identification task.",
+    applyingApproach:
+      "Evaluate representative photographs, label visibility and equipment variation. Agree how uncertain or incomplete images should be handled.",
+    cta: {
+      title: "Have a similar requirement?",
+      description: "Tell us about the challenge in your organisation. Explore what a similar approach would require.",
+      buttonText: "Discuss a Similar Project",
+      buttonHref: "/company/contact/",
+    },
+  },
+  {
+    slug: "knowledge-assistant",
+    url: "/case-studies/knowledge-assistant/",
+    seoTitle: "Enterprise Knowledge Assistant | NexusIQ Case Study",
+    metaDescription:
+      "Explore an anonymised NexusIQ engagement in enterprise knowledge assistance: the business need, delivered scope and considerations for a similar application.",
+    primarySearchIntent: "enterprise knowledge assistant case study",
+    title: "Bringing pricing knowledge closer to the decision.",
+    client: "Confidential",
     domain: "Generative AI",
-    industry: "Banking & Financial Services",
-    client: "Example Client — Global Bank",
-    metric: "−38% analyst time",
-    summary: "A grounded, governed copilot deployed across thousands of analysts, cutting research cycles while strengthening compliance.",
-    challenge: "Risk analysts spent hours assembling context from fragmented sources, slowing decisions and creating compliance exposure when using unapproved tools.",
-    approach: "We built a grounded copilot over the bank's trusted risk knowledge, with retrieval, citations, and guardrails — integrated into the analyst workspace and governed by an AI review board.",
-    outcome: "Analyst research time dropped sharply while answer traceability gave compliance a defensible audit trail. Scaled to thousands of users with tiered governance.",
-    duration: "Sample: 6 months to scale",
-    tags: ["Generative AI", "RAG", "Governance"],
+    domains: ["Generative AI"],
+    industry: "Enterprise Services",
+    businessNeed:
+      "Pricing specialists needed more accessible information and guidance to support their work.",
+    deliveredWork:
+      "The project delivered a role-specific knowledge assistant supporting guided learning for pricing specialists. The application was deployed for the intended users.",
+    demonstrates:
+      "The application connected enterprise knowledge with a focused business role, giving specialists a new way to access relevant guidance.",
+    applyingApproach:
+      "Identify recurring questions, approved source information and review expectations. Use feedback to uncover missing content and improve usefulness.",
+    cta: {
+      title: "Have a similar requirement?",
+      description: "Tell us about the challenge in your organisation. Explore what a similar approach would require.",
+      buttonText: "Discuss a Similar Project",
+      buttonHref: "/company/contact/",
+    },
   },
   {
-    slug: "predictive-maintenance-vision",
-    title: "Predictive maintenance & computer vision",
-    domain: "Computer Vision",
-    industry: "Manufacturing",
-    client: "Example Client — Manufacturer",
-    metric: "+24% uptime",
-    summary: "Vision-based defect detection and predictive ML reduced unplanned downtime across multiple plants.",
-    challenge: "Unplanned equipment downtime and inconsistent manual inspection were eroding throughput and quality.",
-    approach: "We deployed edge vision models for defect detection and predictive ML for asset failure, integrated with the plant maintenance system.",
-    outcome: "Unplanned downtime fell meaningfully and first-pass yield improved, with vision models catching defects human inspection missed.",
-    duration: "Sample: 9 months",
-    tags: ["Computer Vision", "Predictive AI", "Edge"],
+    slug: "customer-segmentation",
+    url: "/case-studies/customer-segmentation/",
+    seoTitle: "AI Customer Segmentation | NexusIQ Case Study",
+    metaDescription:
+      "Explore an anonymised NexusIQ engagement in customer segmentation: the business need, delivered scope and considerations for a similar application.",
+    primarySearchIntent: "customer segmentation case study",
+    title: "Turning customer records into a clearer business view.",
+    client: "Confidential",
+    domain: "Machine Learning and Predictive AI; Data and Analytics",
+    domains: ["Machine Learning and Predictive AI", "Data and Analytics"],
+    industry: "Enterprise Services",
+    businessNeed:
+      "The organisation needed to group customers by business type or engagement profile so the collection could support more focused analysis.",
+    deliveredWork:
+      "The project applied AI-supported segmentation to the customer records and delivered the resulting classification.",
+    demonstrates:
+      "The output organised the customer base around meaningful characteristics, creating a structured foundation for further analysis.",
+    applyingApproach:
+      "Define the categories around how teams will use them. Review the available inputs and agree how users will assess and apply the segments.",
+    cta: {
+      title: "Have a similar requirement?",
+      description: "Tell us about the challenge in your organisation. Explore what a similar approach would require.",
+      buttonText: "Discuss a Similar Project",
+      buttonHref: "/company/contact/",
+    },
   },
   {
-    slug: "agentic-supply-chain-orchestration",
-    title: "Agentic supply-chain orchestration",
-    domain: "Agentic AI",
-    industry: "Retail & Consumer",
-    client: "Example Client — Retailer",
-    metric: "−55% cycle time",
-    summary: "Multi-agent workflows automated inventory rebalancing across stores and ERP systems.",
-    challenge: "Inventory rebalancing was manual, slow, and error-prone across a large store network and multiple ERPs.",
-    approach: "We designed multi-agent workflows that monitor stock, decide rebalancing, and execute across ERPs — with human-in-the-loop for high-value moves.",
-    outcome: "Rebalancing cycle time dropped dramatically, improving availability while reducing manual coordination.",
-    duration: "Sample: 7 months",
-    tags: ["Agentic AI", "Automation", "Supply Chain"],
-  },
-  {
-    slug: "ai-strategy-roadmap",
-    title: "Enterprise AI strategy & roadmap",
-    domain: "AI Consulting",
-    industry: "Technology",
-    client: "Example Client — Software Company",
-    metric: "Portfolio aligned",
-    summary: "A portfolio strategy and roadmap that aligned AI investment with enterprise value.",
-    challenge: "Scattered AI experiments with no clear connection to enterprise value or a path to scale.",
-    approach: "We ran a strategy engagement — opportunity mapping, value framing, and platform architecture — producing an investable roadmap and governance model.",
-    outcome: "Leadership aligned on a prioritized portfolio with a clear target architecture and governance, unlocking scaled funding.",
-    duration: "Sample: 4 months",
-    tags: ["AI Strategy", "Governance"],
-  },
-  {
-    slug: "ml-demand-forecasting",
-    title: "ML demand forecasting at scale",
-    domain: "Machine Learning & Predictive AI",
-    industry: "Retail & Consumer",
-    client: "Example Client — Retailer",
-    metric: "−18% forecast error",
-    summary: "Granular demand forecasting that improved availability and reduced waste.",
-    challenge: "Coarse forecasts led to stockouts and waste across a large assortment and store network.",
-    approach: "We built hierarchical forecasting models tuned to the operational cadence, embedded into replenishment systems.",
-    outcome: "Forecast error fell, improving availability while reducing excess inventory and waste.",
-    duration: "Sample: 5 months",
-    tags: ["Predictive AI", "Forecasting"],
-  },
-  {
-    slug: "data-foundation-lakehouse",
-    title: "Governed lakehouse data foundation",
-    domain: "Data & Analytics",
-    industry: "Banking & Financial Services",
-    client: "Example Client — Insurer",
-    metric: "1 source of truth",
-    summary: "A governed lakehouse that gave every team a single, trusted source of truth.",
-    challenge: "Conflicting numbers across teams eroded trust and slowed decisions.",
-    approach: "We stood up a governed lakehouse with catalog, lineage, and access controls, migrating core analytics workloads.",
-    outcome: "A single source of truth replaced conflicting reports, accelerating decisions and enabling AI initiatives.",
-    duration: "Sample: 8 months",
-    tags: ["Data", "Governance"],
-  },
-  {
-    slug: "talent-capability-program",
-    title: "AI workforce capability program",
+    slug: "corporate-ai-training",
+    url: "/case-studies/corporate-ai-training/",
+    seoTitle: "Corporate AI Training at Cohort Scale | NexusIQ",
+    metaDescription:
+      "Explore how NexusIQ delivers corporate AI and data training across employee batches. Discuss a customised learning programme for your organisation.",
+    primarySearchIntent: "corporate AI training case study",
+    title: "Building AI skills across repeated employee cohorts.",
+    client: "Confidential",
     domain: "Corporate AI Training",
-    industry: "Enterprise Services",
-    client: "Example Client — Services Firm",
-    metric: "3x adoption",
-    summary: "A role-based upskilling program that built durable AI fluency across a large function.",
-    challenge: "A transformation stalled because teams lacked the capability to adopt new AI tools.",
-    approach: "We ran a capability assessment and delivered role-based upskilling, paired with operating-model changes.",
-    outcome: "Adoption accelerated and capability scores rose across the function, sustaining the transformation.",
-    duration: "Sample: 12 months",
-    tags: ["Training", "Workforce"],
-  },
-  {
-    slug: "cloud-modernization-foundation",
-    title: "Cloud modernization for AI foundations",
-    domain: "Cloud & Technology Transformation",
-    industry: "Oil & Gas",
-    client: "Example Client — Energy Operator",
-    metric: "−30% run cost",
-    summary: "Cloud and data modernization that built an AI-ready foundation.",
-    challenge: "Legacy systems and fragmented data blocked AI initiatives.",
-    approach: "We migrated workloads to a modern cloud platform and stood up governed data foundations.",
-    outcome: "Run costs fell and new AI initiatives shipped faster on the modernized foundation.",
-    duration: "Sample: 10 months",
-    tags: ["Cloud", "Data Engineering"],
-  },
-  {
-    slug: "computer-vision-quality",
-    title: "Vision quality control for electronics",
-    domain: "Computer Vision",
-    industry: "Manufacturing",
-    client: "Example Client — Electronics Manufacturer",
-    metric: "+12% yield",
-    summary: "Vision-based inspection improved quality across high-volume electronics lines.",
-    challenge: "Manual inspection was inconsistent at high line speeds.",
-    approach: "We deployed edge vision models trained on defect samples, integrated with line controls.",
-    outcome: "First-pass yield improved and defect escape rates fell.",
-    duration: "Sample: 6 months",
-    tags: ["Computer Vision", "Quality"],
-  },
-  {
-    slug: "intelligent-automation-backoffice",
-    title: "Intelligent automation for back-office",
-    domain: "Intelligent Automation",
-    industry: "Enterprise Services",
-    client: "Example Client — BPO Provider",
-    metric: "−45% cycle time",
-    summary: "End-to-end automation of high-volume back-office processes.",
-    challenge: "Manual, document-heavy processes drove cost and cycle time.",
-    approach: "We orchestrated document understanding and workflow automation across client systems.",
-    outcome: "Cycle times and unit costs dropped, freeing people for higher-value work.",
-    duration: "Sample: 5 months",
-    tags: ["Automation", "Document AI"],
-  },
-  {
-    slug: "agentic-risk-research",
-    title: "Agentic research assistant for analysts",
-    domain: "Agentic AI",
-    industry: "Banking & Financial Services",
-    client: "Example Client — Asset Manager",
-    metric: "−40% research time",
-    summary: "A multi-agent research assistant that gathered and synthesized market intelligence.",
-    challenge: "Analysts spent hours gathering scattered intelligence into briefs.",
-    approach: "We built specialist agents that gather, synthesize, and cite intelligence, with human review before publishing.",
-    outcome: "Research time fell while traceability gave compliance confidence.",
-    duration: "Sample: 6 months",
-    tags: ["Agentic AI", "Research"],
-  },
-  {
-    slug: "skills-assessment-baseline",
-    title: "Workforce skills baseline at scale",
-    domain: "Skills & Assessment",
+    domains: ["Corporate AI Training"],
     industry: "Technology",
-    client: "Example Client — Software Company",
-    metric: "94% assessed",
-    summary: "An org-wide capability baseline that quantified AI readiness.",
-    challenge: "Leadership had no quantified view of AI capability across the workforce.",
-    approach: "We deployed a skills assessment across roles and functions, producing a capability heatmap and gap plan.",
-    outcome: "A baseline capability map guided targeted upskilling and proved readiness was improving.",
-    duration: "Sample: 8 weeks",
-    tags: ["Skills", "Assessment"],
+    businessNeed:
+      "A corporate client needed to develop AI and technology skills across multiple employee batches and technical topics.",
+    deliveredWork:
+      "NexusIQ delivered programmes spanning generative AI, data engineering, AI-assisted coding and practical hackathons. Delivery was organised into repeated cohorts of 30 participants.",
+    demonstrates:
+      "The engagement demonstrates delivery across repeated technical cohorts, with learning organised around a large organisation’s programme requirements.",
+    applyingApproach:
+      "Define the audience, starting knowledge and desired skills. Agree the course structure, batch schedule and assessment approach around those needs.",
+    cta: {
+      title: "Plan a programme for your teams",
+      description: "Build a programme around your people and priorities.",
+      buttonText: "Get Your Custom Training Structure",
+      buttonHref: "/company/contact/?service=corporate-training",
+      supportingText:
+        "Your consultation and customised course structure are free. Training delivery is scoped separately.",
+    },
   },
 ];
 

@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { motion } from "framer-motion";
@@ -21,7 +22,7 @@ const SERVICES = [
     num: "02",
     title: "Corporate Training",
     icon: "Users",
-    href: "/services/corporate-ai-training",
+    href: "/services/corporate-training",
     image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/6e58e0d80_image.png",
     caption: "GROW CAPABILITY",
     description:
@@ -41,7 +42,7 @@ const SERVICES = [
     num: "04",
     title: "Product Development",
     icon: "Package",
-    href: "/services/ai-product-development",
+    href: "/services/product-development",
     image: "https://media.base44.com/images/public/6a7174dcea486fa038959595/69683bf14_image.png",
     caption: "IDEAS INTO APPLICATIONS",
     description:
@@ -60,6 +61,16 @@ const SERVICES = [
 ];
 
 export default function ServicesPage() {
+  useEffect(() => {
+    document.title = "AI and Technology Services | NexusIQ Solutions";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        "content",
+        "Build the capability your business needs—from the first strategic decision to the application, team and technology behind delivery."
+      );
+    }
+  }, []);
   return (
     <>
       {/* Header — left-aligned */}

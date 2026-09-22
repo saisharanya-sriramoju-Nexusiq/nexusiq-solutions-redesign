@@ -37,6 +37,10 @@ export default function SubPageGrid({ items = [], title = "Explore this section"
               {it.description && (
                 <p className="mt-2 text-sm leading-relaxed text-nexus-muted">{it.description}</p>
               )}
+              <div className="mt-auto pt-4 flex items-center gap-1.5 text-xs font-semibold text-nexus-cyan transition-colors group-hover:text-white">
+                <span>{it.ctaText || `Explore ${it.label}`}</span>
+                <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
+              </div>
             </Link>
           </motion.div>
         ))}

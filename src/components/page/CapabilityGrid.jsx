@@ -27,7 +27,12 @@ export default function CapabilityGrid({ items = [], columns = 3 }) {
             </div>
             <h3 className="mt-5 font-heading text-lg font-semibold text-white">{it.title}</h3>
             {it.description && (
-              <p className="mt-2 text-sm leading-relaxed text-nexus-muted">{it.description}</p>
+              <p className="mt-2 text-sm leading-relaxed text-nexus-subtext">{it.description}</p>
+            )}
+            {it.deliverable && (
+              <p className="mt-4 border-t border-nexus-border/60 pt-3 text-sm leading-relaxed text-white/90">
+                {it.deliverable}
+              </p>
             )}
           </div>
         </motion.div>
