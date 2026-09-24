@@ -8,7 +8,6 @@ import {
   Filter,
   Building2,
   Layers,
-  ChevronRight,
 } from "lucide-react";
 import {
   caseStudies,
@@ -40,10 +39,10 @@ function CaseCard({ c, index }) {
             Client: {c.client}
           </span>
         </div>
-        <h3 className="mt-4 font-heading text-lg font-semibold text-white group-hover:text-nexus-cyan">
+        <h4 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan">
           {c.title}
-        </h3>
-        <p className="mt-3 flex-1 text-sm leading-relaxed text-nexus-subtext">
+        </h4>
+        <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">
           {c.businessNeed}
         </p>
         <div className="mt-6 flex items-center justify-between border-t border-nexus-border/60 pt-4">
@@ -74,6 +73,20 @@ export default function CaseStudiesPage() {
     }
   }, [splat.length]);
 
+  // Keep hooks unconditional: this calculation is harmless for detail routes
+  // and preserves the same hook order when navigating between routes.
+  const filtered = useMemo(() => {
+    return caseStudies.filter((c) => {
+      const matchDomain =
+        selectedDomain === "All" ||
+        (c.domains && c.domains.includes(selectedDomain)) ||
+        c.domain.includes(selectedDomain);
+      const matchIndustry =
+        selectedIndustry === "All" || c.industry === selectedIndustry;
+      return matchDomain && matchIndustry;
+    });
+  }, [selectedDomain, selectedIndustry]);
+
   // Detail view: /case-studies/:slug or /case-studies/:slug/
   if (splat.length === 1 && splat[0] !== "functional" && splat[0] !== "industry") {
     const study = caseStudyMap[splat[0]];
@@ -90,18 +103,6 @@ export default function CaseStudiesPage() {
     return <CaseStudyDetail study={study} />;
   }
 
-  const filtered = useMemo(() => {
-    return caseStudies.filter((c) => {
-      const matchDomain =
-        selectedDomain === "All" ||
-        (c.domains && c.domains.includes(selectedDomain)) ||
-        c.domain.includes(selectedDomain);
-      const matchIndustry =
-        selectedIndustry === "All" || c.industry === selectedIndustry;
-      return matchDomain && matchIndustry;
-    });
-  }, [selectedDomain, selectedIndustry]);
-
   const hasActiveFilters = selectedDomain !== "All" || selectedIndustry !== "All";
 
   const handleResetFilters = () => {
@@ -111,36 +112,12 @@ export default function CaseStudiesPage() {
 
   return (
     <>
-      {/* Header */}
-      <section className="hero-bg relative overflow-hidden pt-[140px] pb-14 lg:pt-[168px] lg:pb-20">
-        <div className="page-container">
-          <nav className="mb-8 flex items-center gap-1.5 text-xs text-nexus-muted">
-            <Link to="/" className="transition-colors hover:text-nexus-cyan">
-              Home
-            </Link>
-            <ChevronRight className="h-3 w-3 text-nexus-muted/60" />
-            <span className="text-nexus-subtext">Case Studies</span>
-          </nav>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-          >
-            <div className="mb-5 flex items-center gap-2.5">
-              <span className="h-px w-7 bg-nexus-cyan" />
-              <span className="data-label !text-nexus-cyan">CASE STUDIES</span>
-            </div>
-            <h1 className="font-heading text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
-              <span className="block text-white">See where AI</span>
-              <span className="headline-gradient block">meets the work.</span>
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-nexus-subtext sm:text-xl">
-              {caseStudiesOverview.subtitle}
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="CASE STUDIES"
+        title={<>See where AI <span className="headline-gradient">meets the work.</span></>}
+        subtitle={caseStudiesOverview.subtitle}
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Case Studies" }]}
+      />
 
       {/* Filter Section */}
       <section className="border-b border-nexus-border bg-nexus-surface/50 py-8">
@@ -277,45 +254,32 @@ function CaseStudyDetail({ study }) {
   return (
     <>
       {/* Hero header */}
-      <section className="hero-bg relative overflow-hidden pt-[140px] pb-12 lg:pt-[160px] lg:pb-16">
-        <div className="page-container">
-          <nav className="mb-6 flex items-center gap-1.5 text-xs text-nexus-muted">
-            <Link to="/" className="transition-colors hover:text-nexus-cyan">
-              Home
-            </Link>
-            <ChevronRight className="h-3 w-3 text-nexus-muted/60" />
-            <Link to="/case-studies/" className="transition-colors hover:text-nexus-cyan">
-              Case Studies
-            </Link>
-            <ChevronRight className="h-3 w-3 text-nexus-muted/60" />
-            <span className="max-w-[280px] truncate text-nexus-subtext sm:max-w-md">
-              {study.title}
-            </span>
-          </nav>
-
-          <h1 className="font-heading text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
-            {study.title}
-          </h1>
-
-          {/* Engagement Metadata */}
-          <div className="mt-8 flex flex-wrap items-center gap-6 border-t border-nexus-border/60 pt-6 text-sm">
-            <div>
-              <span className="text-nexus-muted">Client: </span>
-              <span className="font-medium text-white">{study.client}</span>
-            </div>
-            <div className="h-4 w-px bg-nexus-border" />
-            <div>
-              <span className="text-nexus-muted">Domain: </span>
-              <span className="font-medium text-white">{study.domain}</span>
-            </div>
-            <div className="h-4 w-px bg-nexus-border" />
-            <div>
-              <span className="text-nexus-muted">Industry: </span>
-              <span className="font-medium text-white">{study.industry}</span>
-            </div>
+      <PageHero
+        title={study.title}
+        breadcrumb={[
+          { label: "Home", href: "/" },
+          { label: "Case Studies", href: "/case-studies/" },
+          { label: study.title }
+        ]}
+      >
+        {/* Engagement Metadata */}
+        <div className="flex flex-wrap items-center gap-6 border-t border-nexus-border/60 pt-6 text-sm">
+          <div>
+            <span className="text-nexus-muted">Client: </span>
+            <span className="font-medium text-white">{study.client}</span>
+          </div>
+          <div className="h-4 w-px bg-nexus-border" />
+          <div>
+            <span className="text-nexus-muted">Domain: </span>
+            <span className="font-medium text-white">{study.domain}</span>
+          </div>
+          <div className="h-4 w-px bg-nexus-border" />
+          <div>
+            <span className="text-nexus-muted">Industry: </span>
+            <span className="font-medium text-white">{study.industry}</span>
           </div>
         </div>
-      </section>
+      </PageHero>
 
       {/* Main Content & Sidebar */}
       <section className="bg-nexus-bg py-12 lg:py-16">
@@ -324,29 +288,29 @@ function CaseStudyDetail({ study }) {
             {/* Exactly the 4 copy deck sections */}
             <div className="space-y-8">
               <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h2 className="font-heading text-lg font-semibold text-white">The business need</h2>
-                <p className="mt-3 text-base leading-relaxed text-nexus-subtext sm:text-lg">
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">The business need</h3>
+                <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
                   {study.businessNeed}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h2 className="font-heading text-lg font-semibold text-white">The delivered work</h2>
-                <p className="mt-3 text-base leading-relaxed text-nexus-subtext sm:text-lg">
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">The delivered work</h3>
+                <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
                   {study.deliveredWork}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h2 className="font-heading text-lg font-semibold text-white">What the engagement demonstrates</h2>
-                <p className="mt-3 text-base leading-relaxed text-nexus-subtext sm:text-lg">
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">What the engagement demonstrates</h3>
+                <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
                   {study.demonstrates}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h2 className="font-heading text-lg font-semibold text-white">Applying the approach to your organisation</h2>
-                <p className="mt-3 text-base leading-relaxed text-nexus-subtext sm:text-lg">
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">Applying the approach to your organisation</h3>
+                <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
                   {study.applyingApproach}
                 </p>
               </div>

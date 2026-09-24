@@ -25,12 +25,12 @@ export default function CapabilityGrid({ items = [], columns = 3 }) {
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-nexus-cyan/10 ring-1 ring-nexus-cyan/20 transition-all duration-500 group-hover:bg-nexus-cyan/15">
               <PageIcon name={it.icon} className="h-5 w-5 text-nexus-cyan" />
             </div>
-            <h3 className="mt-5 font-heading text-lg font-semibold text-white">{it.title}</h3>
+            <h4 className="mt-5 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white">{it.title}</h4>
             {it.description && (
-              <p className="mt-2 text-sm leading-relaxed text-nexus-subtext">{it.description}</p>
+              <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-subtext">{it.description}</p>
             )}
             {it.deliverable && (
-              <p className="mt-4 border-t border-nexus-border/60 pt-3 text-sm leading-relaxed text-white/90">
+              <p className="mt-4 border-t border-nexus-border/60 pt-3 text-sm md:text-base leading-relaxed text-white/90">
                 {it.deliverable}
               </p>
             )}

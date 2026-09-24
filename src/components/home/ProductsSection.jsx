@@ -58,8 +58,8 @@ export default function ProductsSection() {
                   )}
                 </div>
                 <div className="data-label mt-5">{p.label}</div>
-                <h3 className="mt-2 font-heading text-xl font-semibold text-white">{p.title}</h3>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-nexus-muted">{p.description}</p>
+                <h4 className="mt-2 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white">{p.title}</h4>
+                <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-muted">{p.description}</p>
                 <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan">
                   Explore {p.title}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />

@@ -77,7 +77,7 @@ function MegaCard({ entry }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
-          <span className="text-sm font-medium text-nexus-subtext transition-colors group-hover:text-nexus-cyan">
+          <span className="text-sm md:text-base font-bold text-nexus-subtext transition-colors group-hover:text-nexus-cyan">
             {entry.label}
           </span>
           {entry.isProduct && (
@@ -216,15 +216,15 @@ function NavTrigger({ item, active, onHover }) {
     <div onMouseEnter={() => onHover(item)}>
       <Link
         to={item.href}
-        className="group relative flex items-center gap-1 px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300"
+        className="group relative flex items-center gap-1 px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300"
         style={{ color: open ? "hsl(var(--aurora-cyan))" : "hsl(var(--navy-text))" }}
       >
         {item.label}
         <ChevronDown
-          className={`h-3.5 w-3.5 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`h-3 w-3 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
         />
         <span
-          className="absolute inset-x-3.5 bottom-0.5 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+          className="absolute inset-x-3 bottom-0 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
           style={{ background: "hsl(var(--aurora-cyan))" }}
         />
       </Link>
@@ -238,12 +238,12 @@ function NavLink({ item }) {
   return (
     <Link
       to={item.href}
-      className="group relative flex items-center px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300"
+      className="group relative flex items-center px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300"
       style={{ color: isActive ? "hsl(var(--navy-heading))" : "hsl(var(--navy-text))" }}
     >
       {item.label}
       <span
-        className="absolute inset-x-3.5 bottom-0.5 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+        className="absolute inset-x-3 bottom-0 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
         style={{ background: "hsl(var(--aurora-cyan))" }}
       />
       {isActive && (
@@ -284,7 +284,7 @@ function MobileDrawer({ open, onClose }) {
                 <MobileItem key={item.label} item={item} onClose={onClose} />
               ))}
               <div className="mt-4 space-y-2 border-t border-nexus-border pt-4">
-                <Link to="/company/contact" onClick={onClose} className="btn-aurora block w-full rounded-full px-4 py-3 text-center text-sm font-medium">
+                <Link to="/company/contact" onClick={onClose} className="btn-aurora block w-full rounded-full px-4 py-3 text-center text-sm md:text-base font-medium">
                   Let's talk
                 </Link>
               </div>
@@ -300,14 +300,14 @@ function MobileItem({ item, onClose }) {
   const [open, setOpen] = useState(false);
   if (item.type === "link") {
     return (
-      <Link to={item.href} onClick={onClose} className="block border-b border-nexus-border/60 px-2 py-3 text-sm font-medium text-nexus-subtext">
+      <Link to={item.href} onClick={onClose} className="block border-b border-nexus-border/60 px-2 py-3 text-sm md:text-base font-bold text-nexus-subtext">
         {item.label}
       </Link>
     );
   }
   return (
     <div className="border-b border-nexus-border/60">
-      <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-2 py-3 text-sm font-medium text-nexus-subtext">
+      <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-2 py-3 text-sm md:text-base font-bold text-nexus-subtext">
         {item.label}
         <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
@@ -414,11 +414,11 @@ export default function Navbar() {
           boxShadow: scrolled ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
         }}
       >
-        <div className="page-container flex h-[88px] flex-nowrap items-center justify-between">
+        <div className="page-container flex h-[64px] sm:h-[70px] flex-nowrap items-center justify-between">
           {/* Logo */}
 
           <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full shrink-0 items-center">
-            <Logo variant="nav" className="h-[26px] lg:h-[29px] xl:h-[32px] 2xl:h-[34px]" />
+            <Logo variant="nav" className="h-[22px] sm:h-[24px] lg:h-[26px]" />
           </Link>
 
           {/* Center nav */}
@@ -435,7 +435,7 @@ export default function Navbar() {
           {/* CTAs */}
           <div className="hidden h-full items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
             <Link to="/company/contact">
-              <MagneticButton className="btn-aurora group relative overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium">
+              <MagneticButton className="btn-aurora group relative overflow-hidden rounded-full px-4 py-2 text-xs sm:text-sm font-medium">
                 Let's talk
                 <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               </MagneticButton>
@@ -443,8 +443,8 @@ export default function Navbar() {
           </div>
 
           {/* Mobile toggle */}
-          <button onClick={() => setMobileOpen(true)} className="rounded-lg p-2 text-nexus-subtext lg:hidden" aria-label="Open menu">
-            <Menu className="h-6 w-6" />
+          <button onClick={() => setMobileOpen(true)} className="rounded-lg p-1.5 text-nexus-subtext lg:hidden" aria-label="Open menu">
+            <Menu className="h-5 w-5" />
           </button>
         </div>
 

@@ -164,7 +164,7 @@ export default function ProcessHome() {
 
           <motion.h2
             {...fadeUp(0.08)}
-            className="mt-6 font-heading text-4xl font-bold leading-[1.08] tracking-tight text-white md:text-5xl lg:text-6xl"
+            className="mt-6 font-heading text-5xl md:text-6xl font-bold tracking-tight text-white"
           >
             Move from possibility to
             <br />
@@ -173,7 +173,7 @@ export default function ProcessHome() {
 
           <motion.p
             {...fadeUp(0.16)}
-            className="mx-auto mt-6 max-w-[760px] text-lg leading-relaxed text-nexus-muted md:max-w-[820px]"
+            className="mx-auto mt-6 max-w-[760px] text-lg md:text-xl font-normal leading-relaxed text-gray-300 md:max-w-[820px]"
           >
             An AI initiative needs more than a compelling demo. Align the business problem, the data and
             the people who will use the solution.
@@ -217,8 +217,8 @@ export default function ProcessHome() {
                 style={{ willChange: "transform, opacity" }}
                 className="mt-6 w-full rounded-[14px] border border-nexus-border bg-nexus-card p-6"
               >
-                <h3 className="font-heading text-base font-semibold text-white">{s.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-nexus-muted">{s.description}</p>
+                <h3 className="font-heading text-lg md:text-xl font-semibold text-white">{s.title}</h3>
+                <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-muted">{s.description}</p>
               </motion.div>
             </div>
           ))}
@@ -233,7 +233,7 @@ export default function ProcessHome() {
         >
           <Link
             to="/why-nexusiq/our-approach"
-            className="group inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-6 py-3 text-sm font-medium text-nexus-cyan transition-all duration-300 hover:border-nexus-cyan hover:shadow-[0_0_24px_-4px_rgba(32,206,228,0.45)]"
+            className="group inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-8 py-4 text-lg font-medium text-nexus-cyan transition-all duration-300 hover:border-nexus-cyan hover:shadow-[0_0_24px_-4px_rgba(32,206,228,0.45)]"
           >
             Our Approach
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

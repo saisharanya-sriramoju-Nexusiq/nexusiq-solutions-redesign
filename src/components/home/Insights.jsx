@@ -46,12 +46,12 @@ export default function Insights() {
                   <span className="data-label !text-nexus-cyan">{it.type}</span>
                   <Calendar className="h-4 w-4 text-nexus-muted" />
                 </div>
-                <h3 className="font-heading text-lg font-semibold leading-snug text-white transition-colors group-hover:text-nexus-cyan">
+                <h4 className="font-heading text-lg md:text-xl lg:text-2xl font-semibold leading-snug text-white transition-colors group-hover:text-nexus-cyan">
                   {it.title}
-                </h3>
+                </h4>
               </div>
               <div className="mt-8 flex items-center justify-between border-t border-nexus-border pt-5">
-                <span className="text-xs text-nexus-muted">{it.read}</span>
+                <span className="text-xs sm:text-sm text-muted-foreground">{it.read}</span>
                 <ArrowRight className="h-4 w-4 text-nexus-cyan transition-transform group-hover:translate-x-1" />
               </div>
             </motion.a>

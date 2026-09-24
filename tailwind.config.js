@@ -77,10 +77,8 @@ module.exports = {
                 }
             },
             fontFamily: {
-                heading: ['var(--font-heading)'],
-                body: ['var(--font-body)'],
-                display: ['var(--font-display)'],
-                mono: ['var(--font-mono)']
+                gotham: ['Gotham', 'system-ui', 'sans-serif'],
+                sans: ['Gotham', 'system-ui', 'sans-serif'],
             },
             keyframes: {
                 'accordion-down': {

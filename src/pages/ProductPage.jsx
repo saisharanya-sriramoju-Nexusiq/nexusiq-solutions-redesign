@@ -7,6 +7,7 @@ import SectionShell from "@/components/page/SectionShell";
 import CapabilityGrid from "@/components/page/CapabilityGrid";
 import ProcessSection from "@/components/page/ProcessSection";
 import PageIcon from "@/components/page/PageIcon";
+import FaqSection from "@/components/page/FaqSection";
 import CTASection from "@/components/home/CTASection";
 
 export default function ProductPage() {
@@ -105,16 +106,7 @@ export default function ProductPage() {
 
       {/* Frequently Asked Questions */}
       {product.faqs && product.faqs.length > 0 && (
-        <SectionShell bg="bg-nexus-surface" kicker="FAQ" title="Frequently asked questions">
-          <div className="max-w-3xl space-y-4">
-            {product.faqs.map((f, i) => (
-              <div key={i} className="rounded-2xl border border-nexus-border bg-nexus-card p-6">
-                <h4 className="font-heading text-base font-semibold text-white">{f.q || f.question}</h4>
-                <p className="mt-3 text-sm leading-relaxed text-nexus-subtext">{f.a || f.answer}</p>
-              </div>
-            ))}
-          </div>
-        </SectionShell>
+        <FaqSection items={product.faqs} />
       )}
 
       {/* Closing CTA */}
@@ -142,10 +134,10 @@ export default function ProductPage() {
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-nexus-cyan/10 ring-1 ring-nexus-cyan/20">
                   <PageIcon name={p.icon} className="h-4 w-4 text-nexus-cyan" />
                 </div>
-                <h3 className="mt-4 font-heading text-lg font-semibold text-white group-hover:text-nexus-cyan">
+                <h3 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan">
                   {p.name}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-nexus-subtext">{p.tagline}</p>
+                <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-subtext">{p.tagline}</p>
                 <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-nexus-subtext group-hover:text-nexus-cyan">
                   Explore {p.name} <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>

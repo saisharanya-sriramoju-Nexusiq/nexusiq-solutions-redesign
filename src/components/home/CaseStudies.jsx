@@ -54,8 +54,8 @@ export default function CaseStudies() {
                 <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-nexus-cyan/10 blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="relative flex h-full flex-col">
                   <div className="data-label mb-4 text-nexus-cyan transition-colors duration-300 group-hover:text-white">{c.tag}</div>
-                  <h3 className="font-heading text-xl font-semibold leading-snug text-white">{c.title}</h3>
-                  <p className="mt-3 flex-1 text-sm leading-relaxed text-nexus-subtext">{c.description}</p>
+                  <h4 className="font-heading text-lg md:text-xl lg:text-2xl font-bold leading-snug text-white">{c.title}</h4>
+                  <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">{c.description}</p>
                   <span className="mt-6 inline-flex items-center gap-1.5 border-t border-nexus-border pt-5 text-sm font-medium text-nexus-cyan">
                     Read case study
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

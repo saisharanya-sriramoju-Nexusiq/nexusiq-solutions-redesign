@@ -25,10 +25,10 @@ export default function ServicesSection() {
                 One partner. Five capabilities.
               </span>
             </div>
-            <h2 className="font-heading text-3xl font-semibold leading-[1.08] tracking-tight text-balance text-white md:text-[42px]">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-white">
               Five ways to move your business forward.
             </h2>
-            <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-nexus-muted">
+            <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-gray-300">
               Find the right use case, strengthen your team or build what comes next. Bring together the capabilities your business needs.
             </p>
             <Link
@@ -52,7 +52,7 @@ export default function ServicesSection() {
                     <span className="font-mono text-sm tabular-nums text-nexus-muted transition-colors duration-300 group-hover:text-nexus-cyan">
                       {s.num}
                     </span>
-                    <span className="font-heading text-[21px] font-medium text-nexus-text transition-colors duration-300 group-hover:text-nexus-cyan">
+                    <span className="font-heading text-xl sm:text-2xl font-bold text-nexus-text transition-colors duration-300 group-hover:text-nexus-cyan">
                       {s.title}
                     </span>
                   </div>

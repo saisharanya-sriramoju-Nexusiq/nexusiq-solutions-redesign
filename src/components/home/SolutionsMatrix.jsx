@@ -14,15 +14,15 @@ export default function SolutionsMatrix() {
           {/* Left column — eyebrow, heading, subtitle, CTA (unchanged) */}
           <motion.div {...v.heading} className="lg:pr-4">
             <div className="data-label mb-4">Practical AI solutions</div>
-            <h2 className="font-heading text-3xl font-semibold tracking-tight text-balance md:text-5xl">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance">
               <span className="headline-gradient">Put AI to work where it matters.</span>
             </h2>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-nexus-muted">
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-gray-300">
               Find answers buried in documents. Move repetitive workflows forward. Spot patterns in business data. Start with the work you want to improve and build the AI around it.
             </p>
             <Link
               to="/solutions"
-              className="group mt-8 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-6 py-3 text-sm font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10"
+              className="group mt-8 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-8 py-4 text-lg font-medium text-nexus-cyan transition-colors hover:bg-nexus-cyan/10"
             >
               Explore all solutions
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -42,11 +42,11 @@ export function SectionHeading({ kicker, title, subtitle }) {
   return (
     <motion.div className="max-w-3xl" {...v.heading}>
       <div className="data-label mb-4">{kicker}</div>
-      <h2 className="font-heading text-3xl font-semibold tracking-tight text-balance md:text-5xl">
+      <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance">
         <span className="headline-gradient">{title}</span>
       </h2>
       {subtitle && (
-        <p className="mt-5 text-lg leading-relaxed text-nexus-muted">{subtitle}</p>
+        <p className="mt-5 text-lg leading-relaxed text-gray-300">{subtitle}</p>
       )}
     </motion.div>
   );

@@ -1,8 +1,9 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, ArrowRight, Brain, Sparkles, Bot, Workflow, LineChart, Eye, Database, Users } from "lucide-react";
+import { ArrowRight, Brain, Sparkles, Bot, Workflow, LineChart, Eye, Database, Users } from "lucide-react";
 import { motion } from "framer-motion";
 import CTASection from "@/components/home/CTASection";
+import PageHero from "@/components/page/PageHero";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -95,34 +96,12 @@ export default function SolutionsPage() {
 
   return (
     <>
-      {/* Header */}
-      <section className="hero-bg relative overflow-hidden pt-[140px] pb-14 lg:pt-[168px] lg:pb-20">
-        <div className="page-container">
-          <nav className="mb-8 flex items-center gap-1.5 text-xs text-nexus-muted">
-            <Link to="/" className="transition-colors hover:text-nexus-cyan">Home</Link>
-            <ChevronRight className="h-3 w-3 text-nexus-muted/60" />
-            <span className="text-nexus-subtext">Solutions</span>
-          </nav>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-          >
-            <div className="mb-5 flex items-center gap-2.5">
-              <span className="h-px w-7 bg-nexus-cyan" />
-              <span className="data-label !text-nexus-cyan">OUR SOLUTIONS</span>
-            </div>
-            <h1 className="font-heading text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
-              <span className="block text-white">Put AI to work on your</span>
-              <span className="headline-gradient block">business priorities.</span>
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-nexus-subtext sm:text-xl">
-              Find answers in enterprise knowledge. Connect documents to actions. Use data to support decisions. Explore AI solutions around the work you want to improve.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="OUR SOLUTIONS"
+        title={<>Put AI to work on your <span className="headline-gradient">business priorities.</span></>}
+        subtitle="Find answers in enterprise knowledge. Connect documents to actions. Use data to support decisions. Explore AI solutions around the work you want to improve."
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Solutions" }]}
+      />
 
       {/* Solutions Grid */}
       <section className="bg-nexus-bg pb-24">
@@ -149,11 +128,11 @@ export default function SolutionsPage() {
                       </span>
                     </div>
 
-                    <h2 className="font-heading text-xl font-semibold text-white group-hover:text-nexus-cyan transition-colors sm:text-2xl">
+                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan transition-colors">
                       {s.title}
-                    </h2>
+                    </h3>
 
-                    <p className="mt-4 text-sm leading-relaxed text-nexus-subtext sm:text-base">
+                    <p className="mt-4 text-sm md:text-base leading-relaxed text-nexus-subtext">
                       {s.description}
                     </p>
                   </div>
@@ -176,7 +155,7 @@ export default function SolutionsPage() {
 
       {/* Bottom CTA */}
       <CTASection
-        badge="Your next step"
+        eyebrow="Your next step"
         title="Make your next AI move a meaningful one."
         subtitle="Bring your business challenge. Explore the way forward in a free technical consultation."
         buttonText="Discuss Your Priorities"

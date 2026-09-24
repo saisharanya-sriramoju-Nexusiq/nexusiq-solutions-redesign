@@ -33,11 +33,11 @@ export default function SubPageGrid({ items = [], title = "Explore this section"
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-nexus-muted opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-nexus-cyan group-hover:opacity-100" />
               </div>
-              <h3 className="mt-4 font-heading text-base font-semibold text-white transition-colors group-hover:text-nexus-cyan">{it.label}</h3>
+              <h4 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white transition-colors group-hover:text-nexus-cyan">{it.label}</h4>
               {it.description && (
-                <p className="mt-2 text-sm leading-relaxed text-nexus-muted">{it.description}</p>
+                <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-muted">{it.description}</p>
               )}
-              <div className="mt-auto pt-4 flex items-center gap-1.5 text-xs font-semibold text-nexus-cyan transition-colors group-hover:text-white">
+              <div className="mt-auto pt-4 flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-nexus-cyan transition-colors group-hover:text-white">
                 <span>{it.ctaText || `Explore ${it.label}`}</span>
                 <span className="transition-transform group-hover:translate-x-1">&rarr;</span>
               </div>

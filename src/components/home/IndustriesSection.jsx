@@ -32,11 +32,11 @@ export default function IndustriesSection() {
               Industry understanding
             </span>
           </div>
-          <h2 className="font-heading text-3xl font-semibold leading-tight tracking-tight text-balance text-white md:text-4xl">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-white">
             Your industry.<br />
             Your <span className="text-nexus-cyan">operating reality.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-nexus-muted">
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-300">
             Make AI relevant to the decisions your teams make, the systems they depend on and the customers they serve.
           </p>
         </motion.div>
@@ -56,7 +56,7 @@ export default function IndustriesSection() {
                   <span className="flex h-[62px] w-[62px] items-center justify-center rounded-full border border-nexus-border bg-nexus-card transition-colors duration-300 group-hover:border-nexus-cyan group-hover:bg-nexus-cyan/10">
                     <Icon className="h-6 w-6 text-nexus-cyan" strokeWidth={1.5} />
                   </span>
-                  <span className="mt-4 text-sm font-medium text-nexus-text">{it.label}</span>
+                  <span className="mt-4 text-sm md:text-base font-normal text-nexus-text">{it.label}</span>
                   <span className="mt-3 flex h-8 w-8 items-center justify-center rounded-full border border-nexus-border text-nexus-muted transition-colors duration-300 group-hover:border-nexus-cyan group-hover:text-nexus-cyan">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>

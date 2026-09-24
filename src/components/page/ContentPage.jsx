@@ -3,11 +3,16 @@ import { Link } from "react-router-dom";
 import PageHero from "./PageHero";
 import SectionShell from "./SectionShell";
 import CapabilityGrid from "./CapabilityGrid";
+import InteractiveCapabilitiesSection from "./InteractiveCapabilitiesSection";
 import BenefitsSection from "./BenefitsSection";
+import EditorialSplitSection from "./EditorialSplitSection";
 import ProcessSection from "./ProcessSection";
 import StatsBand from "./StatsBand";
 import SubPageGrid from "./SubPageGrid";
+import FaqSection from "./FaqSection";
 import CTASection from "@/components/home/CTASection";
+import CinematicCTA from "@/components/ui/CinematicCTA";
+import ScrollCue from "@/components/ui/ScrollCue";
 
 export default function ContentPage({ content, breadcrumb = [] }) {
   useEffect(() => {
@@ -38,7 +43,11 @@ export default function ContentPage({ content, breadcrumb = [] }) {
     features = [], related = [], subPages = [],
   } = content;
 
-  return (
+  const isCinematic = Boolean(
+    content.cta?.useCinematicFooter || content.useCinematicFooter || content.slug === "ai-consulting"
+  );
+
+  const mainSections = (
     <>
       <PageHero
         eyebrow={eyebrow}
@@ -52,9 +61,9 @@ export default function ContentPage({ content, breadcrumb = [] }) {
 
       {intro.length > 0 && (
         <SectionShell bg="bg-nexus-bg" title={content.introTitle}>
-          <div className="max-w-3xl space-y-4">
+          <div className="max-w-3xl space-y-3">
             {intro.map((p, i) => (
-              <p key={i} className="text-lg leading-relaxed text-nexus-subtext">{p}</p>
+              <p key={i} className="text-sm sm:text-base leading-relaxed text-gray-300">{p}</p>
             ))}
           </div>
         </SectionShell>
@@ -70,7 +79,15 @@ export default function ContentPage({ content, breadcrumb = [] }) {
         </SectionShell>
       )}
 
-      {capabilities.length > 0 && (
+      {content.capabilitiesLayout === "interactive-tabs" ? (
+        <InteractiveCapabilitiesSection
+          title={capabilityTitle(content)}
+          subtitle={content.capabilitiesSubtitle}
+          kicker={content.capabilitiesKicker}
+          items={capabilities}
+          bg="bg-nexus-bg"
+        />
+      ) : capabilities.length > 0 ? (
         <SectionShell
           bg="bg-nexus-bg"
           kicker={content.capabilitiesKicker}
@@ -79,9 +96,20 @@ export default function ContentPage({ content, breadcrumb = [] }) {
         >
           <CapabilityGrid items={capabilities} columns={content.capabilityColumns || 3} />
         </SectionShell>
-      )}
+      ) : null}
 
-      {benefits.length > 0 && (
+      {content.benefitsLayout === "editorial-split" || (content.benefitsQuestions && content.benefitsQuestions.length > 0) ? (
+        <EditorialSplitSection
+          id={content.benefitsId}
+          bg="bg-nexus-surface"
+          kicker={content.benefitsKicker}
+          title={content.benefitsTitle || "Advice informed by implementation experience"}
+          description={content.benefitsDescription || content.benefitsSubtitle}
+          questionsIntro={content.benefitsQuestionsIntro}
+          questions={content.benefitsQuestions}
+          items={benefits}
+        />
+      ) : benefits.length > 0 ? (
         <SectionShell
           id={content.benefitsId}
           bg="bg-nexus-surface"
@@ -91,7 +119,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
         >
           <BenefitsSection items={benefits} />
         </SectionShell>
-      )}
+      ) : null}
 
       {process.length > 0 && (
         <SectionShell
@@ -108,7 +136,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
         <SectionShell key={i} bg={i % 2 === 0 ? "bg-nexus-bg" : "bg-nexus-surface"} title={sec.title}>
           <div className="max-w-3xl space-y-4">
             {sec.paragraphs.map((p, pIdx) => (
-              <p key={pIdx} className="text-base leading-relaxed text-nexus-subtext sm:text-lg">{p}</p>
+              <p key={pIdx} className="text-xs sm:text-sm leading-relaxed text-nexus-subtext">{p}</p>
             ))}
             {sec.button && (
               <div className="pt-2">
@@ -158,19 +186,35 @@ export default function ContentPage({ content, breadcrumb = [] }) {
       )}
 
       {content.faqs && content.faqs.length > 0 && (
-        <SectionShell bg="bg-nexus-surface" kicker="FAQ" title="Frequently asked questions">
-          <div className="max-w-3xl space-y-4">
-            {content.faqs.map((f, i) => (
-              <div key={i} className="rounded-2xl border border-nexus-border bg-nexus-card p-6">
-                <h4 className="font-heading text-base font-semibold text-white">{f.q || f.question}</h4>
-                <p className="mt-3 text-sm leading-relaxed text-nexus-subtext">{f.a || f.answer}</p>
-              </div>
-            ))}
-          </div>
-        </SectionShell>
+        <FaqSection items={content.faqs} />
       )}
+    </>
+  );
 
+  if (isCinematic) {
+    return (
+      <>
+        <div className="relative z-20 bg-nexus-bg border-b border-nexus-border/40 shadow-2xl">
+          {mainSections}
+          <ScrollCue text="Scroll to reveal" />
+        </div>
 
+        {/* Animated Cinematic CTA Section */}
+        <CinematicCTA
+          eyebrow={content.cta?.eyebrow || "YOUR NEXT STEP"}
+          title={content.cta?.title || "Give your AI initiative a clear starting point"}
+          subtitle={content.cta?.subtitle || content.cta?.description || "Make your next AI decision with a clearer view of what it will take to succeed."}
+          buttonText={content.cta?.buttonText || "Book Your Free AI Consultation"}
+          buttonHref={content.cta?.buttonHref || "/company/contact/?service=ai-consulting"}
+          giantText="NEXUSIQ"
+        />
+      </>
+    );
+  }
+
+  return (
+    <>
+      {mainSections}
 
       {content.cta ? (
         <CTASection

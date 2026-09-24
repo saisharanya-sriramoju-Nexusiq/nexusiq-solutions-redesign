@@ -49,8 +49,8 @@ export default function WhyNexusIQ() {
               <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-nexus-cyan/10 ring-1 ring-nexus-cyan/20">
                 <p.icon className="h-5 w-5 text-nexus-cyan" strokeWidth={1.75} />
               </div>
-              <h3 className="mt-6 font-heading text-lg font-semibold text-white">{p.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-nexus-muted">{p.description}</p>
+              <h4 className="mt-6 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white">{p.title}</h4>
+              <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-muted">{p.description}</p>
             </motion.div>
           ))}
         </div>

@@ -50,30 +50,12 @@ export default function CompanyPage() {
       {page === "partners" && <PartnersSection data={data} />}
       {page === "contact" && <ContactSection data={data} />}
 
-      {/* In-section nav */}
-      <SectionShell bg="bg-nexus-bg" kicker="Company" title="Explore company">
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-          {[
-            { slug: "about", label: "About NexusIQ" },
-            { slug: "leadership", label: "Leadership" },
-            { slug: "careers", label: "Careers" },
-            { slug: "partners", label: "Partners" },
-            { slug: "contact", label: "Contact" },
-          ].map((p) => (
-            <Link
-              key={p.slug}
-              to={`/company/${p.slug}`}
-              className={`group rounded-2xl border p-5 text-center transition-all ${
-                page === p.slug ? "border-nexus-cyan/50 bg-nexus-cyan/5" : "border-nexus-border bg-nexus-card hover:border-nexus-cyan/30"
-              }`}
-            >
-              <span className="text-sm font-medium text-white group-hover:text-nexus-cyan">{p.label}</span>
-            </Link>
-          ))}
-        </div>
-      </SectionShell>
-
-      <CTASection />
+      <CTASection
+        title={data.cta?.title || "Make your next AI move a meaningful one."}
+        subtitle={data.cta?.description || "Bring your business challenge. Explore the way forward in a free technical consultation."}
+        buttonText={data.cta?.buttonText || "Discuss Your Priorities"}
+        buttonHref={data.cta?.buttonHref || "/company/contact"}
+      />
     </>
   );
 }
@@ -82,41 +64,26 @@ function AboutSection({ data }) {
   return (
     <>
       <SectionShell bg="bg-nexus-bg">
-        <div className="space-y-12 max-w-4xl">
+        <div className="space-y-6 max-w-3xl">
           {data.sections.map((sec, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1, ease: EASE }}
-              className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8"
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
+              className="rounded-xl border border-nexus-border bg-nexus-card/70 p-5 sm:p-6"
             >
-              <h2 className="font-heading text-xl font-semibold text-white sm:text-2xl">{sec.title}</h2>
-              <div className="mt-4 space-y-4">
+              <h2 className="font-heading text-lg sm:text-xl font-semibold text-white">{sec.title}</h2>
+              <div className="mt-3 space-y-3">
                 {sec.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx} className="text-base leading-relaxed text-nexus-subtext sm:text-lg">
+                  <p key={pIdx} className="text-xs sm:text-sm leading-relaxed text-nexus-subtext">
                     {p}
                   </p>
                 ))}
               </div>
             </motion.div>
           ))}
-        </div>
-      </SectionShell>
-
-      <SectionShell bg="bg-nexus-surface" kicker="Get in touch" title={data.cta.title}>
-        <div className="max-w-2xl">
-          <p className="text-lg leading-relaxed text-nexus-subtext">{data.cta.description}</p>
-          <div className="mt-8">
-            <Link
-              to={data.cta.buttonHref}
-              className="btn-aurora inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium"
-            >
-              {data.cta.buttonText}
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </SectionShell>
     </>

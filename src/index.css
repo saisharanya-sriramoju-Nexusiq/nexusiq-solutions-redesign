@@ -2,6 +2,63 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ===== Gotham Font Declarations ===== */
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/Gotham-Thin.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/Gotham-ExtraLight.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/Gotham-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/Gotham-Book.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/Gotham-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/Gotham-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham';
+  src: url('/fonts/Gotham-Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     /* ===== Aurora Glow palette (accents, CTAs, hero glows) ===== */
@@ -43,10 +100,10 @@
     --input: var(--border);
     --ring: var(--aurora-cyan);
     --radius: 0.75rem;
-    --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-heading: 'Gotham', system-ui, sans-serif;
+    --font-body: 'Gotham', system-ui, sans-serif;
+    --font-display: 'Gotham', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     /* ===== Hero token set ===== */
     --navy-deep: #030B24;
@@ -67,15 +124,18 @@
 
 @layer base {
   * {
+    font-family: 'Gotham', system-ui, sans-serif;
     @apply border-border outline-ring/50;
   }
 
   html {
     scroll-behavior: smooth;
+    font-family: 'Gotham', system-ui, sans-serif;
   }
 
   body {
-    @apply bg-background text-foreground font-body antialiased;
+    font-family: 'Gotham', system-ui, sans-serif;
+    @apply bg-background text-foreground antialiased;
     background-color: hsl(var(--navy-base));
   }
 
@@ -88,12 +148,12 @@
 @layer components {
   /* Shared page container for uniform horizontal grid alignment across header and page sections */
   .page-container {
-    @apply mx-auto w-full max-w-[1440px] px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-6 lg:px-8;
   }
 
-  /* Monospaced data label */
+  /* Badge and metadata data label */
   .data-label {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-nexus-muted;
+    @apply text-xs uppercase tracking-[0.18em] text-muted-foreground;
   }
 
   /* Neural rule — thin connective line */

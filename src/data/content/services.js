@@ -22,6 +22,7 @@ export const serviceNodes = [
         href: "/case-studies/",
       },
       supportingText: "Speak with our technical team at no cost. Formal assessments and consulting deliverables are separate paid engagements.",
+      capabilitiesLayout: "interactive-tabs",
       capabilitiesTitle: "Resolve the questions that shape the investment",
       capabilitiesSubtitle: "Your teams see opportunities everywhere. The challenge is deciding which ones deserve investment. We connect each idea to a business problem, the data it needs and the change it should deliver—so you can prioritise with a clear view of value and effort.",
       capabilities: [
@@ -56,7 +57,15 @@ export const serviceNodes = [
           deliverable: "Build accountability into the operating model from the start.",
         },
       ],
+      benefitsLayout: "editorial-split",
       benefitsTitle: "Advice informed by implementation experience",
+      benefitsDescription: "Our consulting perspective comes from work on enterprise knowledge assistants, customer communications, document processing, customer segmentation and material-data quality.",
+      benefitsQuestionsIntro: "We bring the implementation questions into the strategy conversation:",
+      benefitsQuestions: [
+        "Can the application access the right information?",
+        "Will it fit the workflow?",
+        "Who will use and own it?",
+      ],
       benefits: [
         "Our consulting perspective comes from work on enterprise knowledge assistants, customer communications, document processing, customer segmentation and material-data quality.",
         "We bring the implementation questions into the strategy conversation: Can the application access the right information? Will it fit the workflow? Who will use and own it?",
@@ -83,10 +92,12 @@ export const serviceNodes = [
         }
       ],
       cta: {
+        eyebrow: "YOUR NEXT STEP",
         title: "Give your AI initiative a clear starting point",
         subtitle: "Make your next AI decision with a clearer view of what it will take to succeed.",
         buttonText: "Book Your Free AI Consultation",
         buttonHref: "/company/contact/?service=ai-consulting",
+        useCinematicFooter: true,
       },
     }
   },
@@ -110,6 +121,8 @@ export const serviceNodes = [
         href: "/solutions/ai-workforce-transformation/",
       },
       supportingText: "Your consultation and customised course structure are free. Training delivery is a paid engagement.",
+      capabilitiesLayout: "interactive-tabs",
+      capabilitiesKicker: "CORPORATE TRAINING",
       capabilitiesTitle: "Start with your requirements",
       capabilitiesSubtitle: "Your developers, business users and leaders need different skills. We start with the work each team needs to do, then build a course structure around the knowledge and practice that will help them do it. Share your learning goals and receive a customised course structure as part of your free consultation.",
       capabilities: [

@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import {
-  ChevronRight,
   ArrowRight,
   Car,
   Factory,
@@ -15,6 +14,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import CTASection from "@/components/home/CTASection";
+import PageHero from "@/components/page/PageHero";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -116,40 +116,12 @@ export default function IndustriesPage() {
 
   return (
     <>
-      {/* Header */}
-      <section className="hero-bg relative overflow-hidden pt-[140px] pb-14 lg:pt-[168px] lg:pb-20">
-        <div className="page-container">
-          <nav className="mb-8 flex items-center gap-1.5 text-xs text-nexus-muted">
-            <Link to="/" className="transition-colors hover:text-nexus-cyan">
-              Home
-            </Link>
-            <ChevronRight className="h-3 w-3 text-nexus-muted/60" />
-            <span className="text-nexus-subtext">Industries</span>
-          </nav>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: EASE }}
-          >
-            <div className="mb-5 flex items-center gap-2.5">
-              <span className="h-px w-7 bg-nexus-cyan" />
-              <span className="data-label !text-nexus-cyan">INDUSTRIES</span>
-            </div>
-            <h1 className="font-heading text-4xl font-bold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
-              <span className="block text-white">AI built around the</span>
-              <span className="headline-gradient block">
-                realities of your industry.
-              </span>
-            </h1>
-            <p className="mt-6 max-w-3xl text-lg leading-relaxed text-nexus-subtext sm:text-xl">
-              Your processes, information and people shape what AI needs to do.
-              Explore relevant applications across industries and connect them to
-              your organisation’s next priority.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="INDUSTRIES"
+        title={<>AI built around the <span className="headline-gradient">realities of your industry.</span></>}
+        subtitle="Your processes, information and people shape what AI needs to do. Explore relevant applications across industries and connect them to your organisation’s next priority."
+        breadcrumb={[{ label: "Home", href: "/" }, { label: "Industries" }]}
+      />
 
       {/* Industries Grid */}
       <section className="bg-nexus-bg pb-24">
@@ -160,13 +132,13 @@ export default function IndustriesPage() {
               return (
                 <motion.div
                   key={ind.num}
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0, y: 24 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-50px" }}
-                  transition={{ duration: 0.5, delay: i * 0.05, ease: EASE }}
-                  className="group relative flex flex-col justify-between rounded-2xl border border-nexus-border bg-nexus-card p-8 transition-all duration-300 hover:border-nexus-cyan/40 hover:bg-nexus-surface/60 hover:-translate-y-1 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.2)]"
+                  viewport={{ once: true, margin: "-60px" }}
+                  transition={{ duration: 0.5, delay: i * 0.06, ease: EASE }}
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.25)]"
                 >
-                  <div>
+                  <div className="relative">
                     <div className="mb-6 flex items-center justify-between">
                       <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-nexus-border bg-nexus-surface text-nexus-cyan transition-colors group-hover:border-nexus-cyan/40 group-hover:bg-nexus-cyan/10">
                         <IconComponent className="h-6 w-6" />
@@ -176,11 +148,11 @@ export default function IndustriesPage() {
                       </span>
                     </div>
 
-                    <h2 className="font-heading text-xl font-semibold text-white group-hover:text-nexus-cyan transition-colors sm:text-2xl">
+                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan transition-colors">
                       {ind.title}
-                    </h2>
+                    </h3>
 
-                    <p className="mt-4 text-sm leading-relaxed text-nexus-subtext sm:text-base">
+                    <p className="mt-4 text-sm md:text-base leading-relaxed text-nexus-subtext">
                       {ind.description}
                     </p>
                   </div>
