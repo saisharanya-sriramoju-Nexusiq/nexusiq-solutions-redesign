@@ -151,6 +151,12 @@
     @apply mx-auto w-full max-w-[1240px] px-5 sm:px-6 lg:px-8;
   }
 
+  /* Unified section vertical spacing — desktop 64px / tablet 48px / mobile 40px.
+     Apply to every page section so spacing stays uniform site-wide. */
+  .section-pad {
+    @apply py-10 md:py-12 lg:py-16;
+  }
+
   /* Badge and metadata data label */
   .data-label {
     @apply text-xs uppercase tracking-[0.18em] text-muted-foreground;
