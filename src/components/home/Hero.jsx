@@ -18,7 +18,7 @@ export default function Hero() {
       : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay } };
 
   return (
-    <section className="hero-bg relative overflow-hidden pb-20 pt-[104px] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:pt-[60px] lg:pb-0">
+    <section className="hero-bg relative overflow-hidden pb-20 pt-[80px] sm:pt-[84px] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:pb-0">
       <div className="page-container relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
         {/* Left column */}
         <div>
