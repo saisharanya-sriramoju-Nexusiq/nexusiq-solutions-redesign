@@ -7,8 +7,6 @@ const HERO_VIDEO_URL = "https://media.base44.com/videos/public/6a7174dcea486fa03
 const HERO_POSTER_URL = "https://media.base44.com/images/public/6a7174dcea486fa038959595/084a3bc48_download.jpg";
 
 const EASE = [0.16, 1, 0.3, 1];
-const AUDIENCE_TAGS = ["Enterprises", "GCCs", "Mid-sized companies", "Startups"];
-
 export default function Hero() {
   const reduce = useReducedMotion();
 
@@ -18,7 +16,7 @@ export default function Hero() {
       : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay } };
 
   return (
-    <section className="hero-bg relative overflow-hidden pb-20 pt-[80px] sm:pt-[84px] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:pb-8">
+    <section className="hero-bg relative overflow-hidden pb-20 pt-[80px] sm:pt-[84px] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:pb-0">
       <div className="page-container relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
         {/* Left column */}
         <div>
@@ -68,16 +66,6 @@ export default function Hero() {
             Your priorities. Our technical expertise. Start with a free consultation.
           </motion.p>
 
-          <motion.div {...fade(0.65)} className="mt-4 border-t border-nexus-border pt-4">
-            <p className="text-sm md:text-base font-normal leading-relaxed text-nexus-muted">Ambitious startups. Established enterprises. Your next stage.</p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {AUDIENCE_TAGS.map((t) => (
-                <span key={t} className="rounded-full border border-nexus-border bg-nexus-card px-3 py-1 text-xs text-nexus-subtext">
-                  {t}
-                </span>
-              ))}
-            </div>
-          </motion.div>
         </div>
 
         {/* Right column — glass panel with hero video */}

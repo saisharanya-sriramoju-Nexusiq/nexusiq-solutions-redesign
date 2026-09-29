@@ -1,4 +1,5 @@
 import Hero from "@/components/home/Hero";
+import AudienceStrip from "@/components/home/AudienceStrip";
 import ServicesSection from "@/components/home/ServicesSection";
 import SolutionsMatrix from "@/components/home/SolutionsMatrix";
 import CaseStudies from "@/components/home/CaseStudies";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <AudienceStrip />
       <ServicesSection />
       <SolutionsMatrix />
       <CaseStudies />
