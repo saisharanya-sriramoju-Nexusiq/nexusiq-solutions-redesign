@@ -8,9 +8,9 @@ export default function SolutionsMatrix() {
   const v = useHomeVariants();
 
   return (
-    <section id="solutions" className="relative overflow-hidden bg-nexus-bg pb-12 pt-24 lg:pb-16 lg:pt-32">
+    <section id="solutions" className="relative overflow-hidden bg-nexus-bg section-pad">
       <div className="page-container relative z-10">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-20">
+        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-20">
           {/* Left column — eyebrow, heading, subtitle, CTA (unchanged) */}
           <motion.div {...v.heading} className="lg:pr-4">
             <div className="data-label mb-4">Practical AI solutions</div>

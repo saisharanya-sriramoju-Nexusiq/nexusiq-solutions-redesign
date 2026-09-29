@@ -14,7 +14,7 @@ const SERVICES = [
 export default function ServicesSection() {
   const v = useHomeVariants();
   return (
-    <section id="services" className="relative bg-nexus-surface py-24 lg:py-32">
+    <section id="services" className="relative bg-nexus-surface section-pad">
       <div className="page-container">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[5fr_7fr] md:gap-[72px]">
           {/* Left column — eyebrow, headline, body, link */}
