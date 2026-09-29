@@ -13,7 +13,7 @@ export default function SectionShell({
   centered = false,
 }) {
   return (
-    <section id={id} className={`relative ${bg} py-12 sm:py-16 lg:py-20`}>
+    <section id={id} className={`relative ${bg} section-pad`}>
       <div className={`page-container ${className}`}>
         {(kicker || title || subtitle) && (
           <motion.div

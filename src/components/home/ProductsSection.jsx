@@ -32,7 +32,7 @@ const PRODUCTS = [
 export default function ProductsSection() {
   const reduce = useReducedMotion();
   return (
-    <section id="products" className="relative overflow-x-clip bg-nexus-surface py-24 lg:py-32">
+    <section id="products" className="relative overflow-x-clip bg-nexus-surface section-pad">
       <div className="page-container">
         <SectionHeading
           kicker="Products by NexusIQ"

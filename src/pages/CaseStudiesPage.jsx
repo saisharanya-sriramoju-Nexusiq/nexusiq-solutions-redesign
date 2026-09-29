@@ -282,7 +282,7 @@ function CaseStudyDetail({ study }) {
       </PageHero>
 
       {/* Main Content & Sidebar */}
-      <section className="bg-nexus-bg py-12 lg:py-16">
+      <section className="bg-nexus-bg section-pad">
         <div className="page-container">
           <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
             {/* Exactly the 4 copy deck sections */}

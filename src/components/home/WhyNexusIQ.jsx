@@ -27,7 +27,7 @@ const PILLARS = [
 
 export default function WhyNexusIQ() {
   return (
-    <section id="why" className="relative bg-nexus-surface py-24 lg:py-32">
+    <section id="why" className="relative bg-nexus-surface section-pad">
       <div className="absolute inset-0 grid-bg opacity-20" />
       <div className="page-container relative">
         <SectionHeading

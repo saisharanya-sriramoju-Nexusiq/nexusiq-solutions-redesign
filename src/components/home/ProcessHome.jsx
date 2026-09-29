@@ -132,7 +132,7 @@ export default function ProcessHome() {
     <section
       ref={ref}
       id="process"
-      className="relative overflow-hidden bg-[#03152D] py-28 lg:py-36"
+      className="relative overflow-hidden bg-[#03152D] section-pad"
     >
       {/* Abstract organic blob — upper right, behind content, subtle parallax float */}
       <motion.div

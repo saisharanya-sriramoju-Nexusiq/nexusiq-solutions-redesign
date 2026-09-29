@@ -13,7 +13,7 @@ export default function CTASection({
 }) {
   const v = useHomeVariants();
   return (
-    <section className="relative overflow-hidden aurora-glow py-28 lg:py-36">
+    <section className="relative overflow-hidden aurora-glow section-pad">
       <div className="absolute inset-0 grid-bg opacity-20" />
 
       <div className="relative mx-auto max-w-3xl px-6 text-center lg:px-8">

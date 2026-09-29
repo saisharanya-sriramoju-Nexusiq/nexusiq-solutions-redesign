@@ -124,7 +124,7 @@ export default function IndustriesPage() {
       />
 
       {/* Industries Grid */}
-      <section className="bg-nexus-bg pb-24">
+      <section className="bg-nexus-bg section-pad">
         <div className="page-container">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {INDUSTRIES.map((ind, i) => {

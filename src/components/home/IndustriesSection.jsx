@@ -22,7 +22,7 @@ const INDUSTRIES = [
 export default function IndustriesSection() {
   const v = useHomeVariants();
   return (
-    <section id="industries" className="relative bg-nexus-bg py-24 lg:py-32">
+    <section id="industries" className="relative bg-nexus-bg section-pad">
       <div className="page-container">
         {/* Centered header */}
         <motion.div {...v.heading} className="mx-auto max-w-3xl text-center">

@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 export default function ServicesCTABar() {
   return (
-    <section className="bg-nexus-bg pb-24">
+    <section className="bg-nexus-bg section-pad">
       <div className="page-container">
         <div className="relative overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 lg:p-12">
         <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">

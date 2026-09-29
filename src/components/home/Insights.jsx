@@ -22,7 +22,7 @@ const INSIGHTS = [
 
 export default function Insights() {
   return (
-    <section id="insights" className="relative bg-nexus-surface py-24 lg:py-32">
+    <section id="insights" className="relative bg-nexus-surface section-pad">
       <div className="page-container">
         <SectionHeading
           kicker="04 // Insights"

@@ -77,7 +77,7 @@ export default function ServicesPage() {
       />
 
       {/* Bento grid */}
-      <section className="bg-nexus-bg pb-20">
+      <section className="bg-nexus-bg section-pad">
         <div className="page-container">
           <div className="grid gap-6 md:grid-cols-2">
             {SERVICES.slice(0, 2).map((s) => (

@@ -93,7 +93,7 @@ export default function InteractiveCapabilitiesSection({
   return (
     <section
       id={id}
-      className={`relative ${bg} py-16 sm:py-20 lg:py-24 border-t border-nexus-border/40 overflow-hidden select-none`}
+      className={`relative ${bg} section-pad border-t border-nexus-border/40 overflow-hidden select-none`}
     >
       {/* 1. Earth Orbital Horizon Background Graphic (Top-Right) */}
       <div className="pointer-events-none absolute -top-10 -right-8 w-[72%] max-w-[920px] h-[580px] overflow-hidden -z-0">
@@ -231,4 +231,3 @@ export default function InteractiveCapabilitiesSection({
     </section>
   );
 }
-

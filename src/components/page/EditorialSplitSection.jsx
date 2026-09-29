@@ -38,7 +38,7 @@ export default function EditorialSplitSection({
   }
 
   return (
-    <section id={id} className={`relative ${bg} py-12 sm:py-16 lg:py-20 border-t border-nexus-border/50`}>
+    <section id={id} className={`relative ${bg} section-pad border-t border-nexus-border/50`}>
       <div className="page-container">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start">
           {/* Left Column: Title & Description */}
