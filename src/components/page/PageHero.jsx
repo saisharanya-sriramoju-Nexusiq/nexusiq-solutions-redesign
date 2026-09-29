@@ -56,7 +56,7 @@ export default function PageHero({
             </div>
           )}
 
-          <h1 className="max-w-3xl lg:max-w-4xl font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[46px] font-bold leading-[1.12] tracking-tight text-white text-balance">
+          <h1 className="max-w-3xl lg:max-w-4xl font-heading text-page-title font-bold leading-[1.12] tracking-tight text-white text-balance">
             {typeof title === "string" ? (
               <span className="headline-gradient">{title}</span>
             ) : (
@@ -139,4 +139,4 @@ export default function PageHero({
       )}
     </section>
   );
-}
+}

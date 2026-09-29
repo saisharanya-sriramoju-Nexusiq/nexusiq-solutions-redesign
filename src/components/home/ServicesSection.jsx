@@ -46,7 +46,7 @@ export default function ServicesSection() {
               <motion.div key={s.title} {...v.item} className="border-t border-nexus-border last:border-b">
                 <Link
                   to={s.href}
-                  className="group flex items-center justify-between gap-6 py-[26px] transition-colors"
+                  className="group flex items-center justify-between gap-6 py-[14px] transition-colors"
                 >
                   <div className="flex items-baseline gap-5">
                     <span className="font-mono text-sm tabular-nums text-nexus-muted transition-colors duration-300 group-hover:text-nexus-cyan">

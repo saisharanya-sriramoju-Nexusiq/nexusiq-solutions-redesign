@@ -414,7 +414,7 @@ export default function Navbar() {
           boxShadow: scrolled ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
         }}
       >
-        <div className="page-container flex h-[64px] sm:h-[70px] flex-nowrap items-center justify-between">
+        <div className="page-container flex h-[56px] sm:h-[60px] flex-nowrap items-center justify-between">
           {/* Logo */}
 
           <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full shrink-0 items-center">

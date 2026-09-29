@@ -219,7 +219,7 @@ export default function CinematicCTA({
             {/* Headline with Metallic Text Glow */}
             <h2
               ref={headingRef}
-              className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-[50px] font-black tracking-tight leading-[1.12] text-balance mb-4 footer-text-glow max-w-2xl"
+              className="font-heading text-section-title font-black tracking-tight leading-[1.12] text-balance mb-4 footer-text-glow max-w-2xl"
             >
               {title}
             </h2>

@@ -164,7 +164,7 @@ export default function ProcessHome() {
 
           <motion.h2
             {...fadeUp(0.08)}
-            className="mt-6 font-heading text-5xl md:text-6xl font-bold tracking-tight text-white"
+            className="mt-6 font-heading text-section-title font-bold tracking-tight text-white"
           >
             Move from possibility to
             <br />
@@ -173,7 +173,7 @@ export default function ProcessHome() {
 
           <motion.p
             {...fadeUp(0.16)}
-            className="mx-auto mt-6 max-w-[760px] text-lg md:text-xl font-normal leading-relaxed text-gray-300 md:max-w-[820px]"
+            className="mx-auto mt-6 max-w-[760px] text-body font-normal leading-relaxed text-gray-300 md:max-w-[820px]"
           >
             An AI initiative needs more than a compelling demo. Align the business problem, the data and
             the people who will use the solution.
