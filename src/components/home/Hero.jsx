@@ -18,7 +18,7 @@ export default function Hero() {
       : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, ease: EASE, delay } };
 
   return (
-    <section className="hero-bg relative overflow-hidden pb-20 pt-[80px] sm:pt-[84px] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:pb-0">
+    <section className="hero-bg relative overflow-hidden pb-20 pt-[80px] sm:pt-[84px] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:pb-8">
       <div className="page-container relative grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
         {/* Left column */}
         <div>
@@ -40,12 +40,12 @@ export default function Hero() {
 
           <motion.p
             {...fade(0.3)}
-            className="mt-4 max-w-[580px] lg:max-w-[640px] text-[15px] md:text-base font-normal leading-[1.55] text-gray-300"
+            className="mt-3 max-w-[580px] lg:max-w-[640px] text-[15px] md:text-base font-normal leading-[1.55] text-gray-300"
           >
             Automate information-heavy work. Build intelligent products. Equip your people to deliver. Connect the strategy, skills and technology to make AI work for your business.
           </motion.p>
 
-          <motion.div {...fade(0.45)} className="mt-5 flex flex-wrap items-center gap-4">
+          <motion.div {...fade(0.45)} className="mt-4 flex flex-wrap items-center gap-4">
             <MagneticButton>
               <Link
                 to="/company/contact"
@@ -68,9 +68,9 @@ export default function Hero() {
             Your priorities. Our technical expertise. Start with a free consultation.
           </motion.p>
 
-          <motion.div {...fade(0.65)} className="mt-5 border-t border-nexus-border pt-4">
+          <motion.div {...fade(0.65)} className="mt-4 border-t border-nexus-border pt-4">
             <p className="text-sm md:text-base font-normal leading-relaxed text-nexus-muted">Ambitious startups. Established enterprises. Your next stage.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3 flex flex-wrap gap-2">
               {AUDIENCE_TAGS.map((t) => (
                 <span key={t} className="rounded-full border border-nexus-border bg-nexus-card px-3 py-1 text-xs text-nexus-subtext">
                   {t}
