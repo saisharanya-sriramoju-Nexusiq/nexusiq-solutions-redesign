@@ -5,7 +5,7 @@ const AUDIENCE_TAGS = ["Enterprises", "GCCs", "Mid-sized companies", "Startups"]
 
 export default function AudienceStrip() {
   return (
-    <section className="border-t border-nexus-border bg-nexus-bg py-8">
+    <section className="pt-4 pb-10" style={{ backgroundColor: "#01061B" }}>
       <div className="page-container">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
