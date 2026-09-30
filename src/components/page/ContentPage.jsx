@@ -12,7 +12,6 @@ import SubPageGrid from "./SubPageGrid";
 import FaqSection from "./FaqSection";
 import CTASection from "@/components/home/CTASection";
 import CinematicCTA from "@/components/ui/CinematicCTA";
-import ScrollCue from "@/components/ui/ScrollCue";
 
 export default function ContentPage({ content, breadcrumb = [] }) {
   useEffect(() => {
@@ -196,7 +195,6 @@ export default function ContentPage({ content, breadcrumb = [] }) {
       <>
         <div className="relative z-20 bg-nexus-bg border-b border-nexus-border/40 shadow-2xl">
           {mainSections}
-          <ScrollCue text="Scroll to reveal" />
         </div>
 
         {/* Animated Cinematic CTA Section */}

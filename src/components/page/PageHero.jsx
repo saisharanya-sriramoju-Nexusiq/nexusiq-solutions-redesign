@@ -13,15 +13,7 @@ export default function PageHero({
   secondaryCta,
   supportingText,
   children,
-  showScrollIndicator = true,
 }) {
-  const handleScrollDown = () => {
-    window.scrollBy({
-      top: window.innerHeight * 0.88,
-      behavior: "smooth",
-    });
-  };
-
   return (
     <section className="hero-bg relative flex min-h-[100dvh] flex-col justify-between overflow-hidden pt-[72px] sm:pt-[80px] lg:pt-[88px]">
       {/* Ambient background glow accents */}
@@ -115,28 +107,6 @@ export default function PageHero({
         </motion.div>
       </div>
 
-      {/* Deliberate 100vh Scroll Indicator */}
-      {showScrollIndicator && (
-        <div className="relative z-10 flex justify-center pb-6 pt-2 select-none">
-          <button
-            onClick={handleScrollDown}
-            type="button"
-            className="group inline-flex flex-col items-center gap-2 text-nexus-muted transition-colors hover:text-nexus-cyan focus:outline-none"
-            aria-label="Scroll to explore page content"
-          >
-            <span className="text-[10px] font-semibold uppercase tracking-[0.25em] text-nexus-muted/80 transition-colors group-hover:text-nexus-cyan">
-              Scroll to explore
-            </span>
-            <div className="relative flex h-8 w-5 items-start justify-center rounded-full border border-nexus-border/80 bg-nexus-card/60 p-1 backdrop-blur-sm transition-all duration-300 group-hover:border-nexus-cyan/60 group-hover:shadow-[0_0_15px_rgba(31,202,227,0.25)]">
-              <motion.div
-                animate={{ y: [0, 8, 0] }}
-                transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                className="h-1.5 w-1 rounded-full bg-nexus-cyan shadow-[0_0_6px_rgba(31,202,227,0.8)]"
-              />
-            </div>
-          </button>
-        </div>
-      )}
     </section>
   );
 }
