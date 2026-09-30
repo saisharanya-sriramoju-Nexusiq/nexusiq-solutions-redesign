@@ -15,7 +15,7 @@ export default function PageHero({
   children,
 }) {
   return (
-    <section className="hero-bg relative overflow-hidden pt-[104px] sm:pt-[112px] lg:pt-[120px] pb-16">
+    <section className="hero-bg relative overflow-hidden pt-[80px] sm:pt-[84px] pb-16">
       {/* Ambient background glow accents */}
       <div className="pointer-events-none absolute -right-24 top-1/3 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[110px] -z-10" />
       <div className="pointer-events-none absolute left-1/4 -top-20 h-[300px] w-[300px] rounded-full bg-blue-600/10 blur-[100px] -z-10" />
