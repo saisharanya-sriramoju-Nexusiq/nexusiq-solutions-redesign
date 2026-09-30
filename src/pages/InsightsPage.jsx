@@ -7,7 +7,6 @@ import {
 } from "@/data/content/insights";
 import PageHero from "@/components/page/PageHero";
 import SectionShell from "@/components/page/SectionShell";
-import CTASection from "@/components/home/CTASection";
 
 export default function InsightsPage() {
   const [selectedCategory, setSelectedCategory] = useState("all");
@@ -78,8 +77,6 @@ export default function InsightsPage() {
           </div>
         </div>
       </SectionShell>
-
-      <CTASection />
     </>
   );
 }
