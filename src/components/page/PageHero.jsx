@@ -15,15 +15,15 @@ export default function PageHero({
   children,
 }) {
   return (
-    <section className="hero-bg relative flex min-h-[100dvh] flex-col justify-between overflow-hidden pt-[72px] sm:pt-[80px] lg:pt-[88px]">
+    <section className="hero-bg relative overflow-hidden pt-[104px] sm:pt-[112px] lg:pt-[120px] pb-16">
       {/* Ambient background glow accents */}
       <div className="pointer-events-none absolute -right-24 top-1/3 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[110px] -z-10" />
       <div className="pointer-events-none absolute left-1/4 -top-20 h-[300px] w-[300px] rounded-full bg-blue-600/10 blur-[100px] -z-10" />
 
-      {/* Main content centered vertically in available viewport height */}
-      <div className="page-container relative z-10 my-auto w-full py-5 sm:py-7 lg:py-9 text-center">
-        {breadcrumb.length > 0 && (
-          <nav className="mb-4 sm:mb-5 mx-auto flex flex-wrap items-center justify-center gap-1.5 text-xs text-nexus-muted">
+      {/* Breadcrumb — left-aligned, sits just below the navbar */}
+      {breadcrumb.length > 0 && (
+        <div className="page-container relative z-10 mb-6 sm:mb-8">
+          <nav className="flex flex-wrap items-center gap-1.5 text-xs text-nexus-muted">
             {breadcrumb.map((b, i) => (
               <span key={i} className="flex items-center gap-1.5">
                 {i > 0 && <ChevronRight className="h-3 w-3 text-nexus-muted/60" />}
@@ -35,8 +35,11 @@ export default function PageHero({
               </span>
             ))}
           </nav>
-        )}
+        </div>
+      )}
 
+      {/* Main content — sized to content, horizontally centered */}
+      <div className="page-container relative z-10 w-full text-center">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
