@@ -1,5 +1,5 @@
 /** @type {import('tailwindcss').Config} */
-// NexusIQ design system — all colors come from the CSS tokens in src/index.css
+// NexusIQ design system — Aurora Glow + Deep Navy palettes (see src/index.css)
 module.exports = {
     darkMode: ["class"],
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
@@ -9,13 +9,6 @@ module.exports = {
                 lg: 'var(--radius)',
                 md: 'calc(var(--radius) - 2px)',
                 sm: 'calc(var(--radius) - 4px)'
-            },
-            boxShadow: {
-                glow: '0 0 24px -2px hsl(var(--brand-accent) / 0.4)',
-                'glow-sm': '0 0 16px -2px hsl(var(--brand-accent) / 0.3)',
-                'glow-lg': '0 20px 60px -20px hsl(var(--brand-accent) / 0.35)',
-                mega: '0 24px 80px -12px hsl(var(--bg-base) / 0.9), 0 -10px 30px -8px hsl(var(--brand-accent) / 0.2)',
-                nav: '0 8px 30px hsl(var(--bg-base) / 0.5)',
             },
             colors: {
                 background: 'hsl(var(--background))',
@@ -48,33 +41,22 @@ module.exports = {
                     DEFAULT: 'hsl(var(--destructive))',
                     foreground: 'hsl(var(--destructive-foreground))'
                 },
-                success: 'hsl(var(--success))',
-                warning: 'hsl(var(--warning))',
                 border: 'var(--border)',
                 input: 'var(--input)',
                 ring: 'hsl(var(--ring))',
-                brand: {
-                    DEFAULT: 'hsl(var(--brand-accent))',
-                    hover: 'hsl(var(--brand-accent-hover))',
-                    deep: 'hsl(var(--brand-accent-deep))',
-                    navy: 'hsl(var(--brand-navy))',
-                },
                 nexus: {
-                    bg: 'hsl(var(--bg-base))',
-                    surface: 'hsl(var(--bg-alt))',
-                    card: 'hsl(var(--surface))',
-                    elevated: 'hsl(var(--surface-elevated))',
-                    border: 'hsl(var(--brand-accent) / calc(0.16 * <alpha-value>))',
-                    'border-strong': 'hsl(var(--brand-accent) / calc(0.4 * <alpha-value>))',
-                    brand: 'hsl(var(--brand-accent-deep))',
-                    brand2: 'hsl(var(--brand-accent))',
-                    cyan: 'hsl(var(--brand-accent))',
-                    highlight: 'hsl(var(--brand-accent-hover))',
-                    text: 'hsl(var(--text-primary))',
-                    heading: 'hsl(var(--text-primary))',
-                    subtext: 'hsl(var(--text-primary) / calc(0.88 * <alpha-value>))',
-                    muted: 'hsl(var(--text-secondary))',
-                    faint: 'hsl(var(--text-muted))',
+                    bg: 'hsl(var(--navy-base))',
+                    surface: 'hsl(var(--navy-surface))',
+                    card: 'hsl(var(--navy-card))',
+                    elevated: 'hsl(var(--navy-elevated))',
+                    border: 'hsl(var(--navy-border))',
+                    brand: 'hsl(var(--aurora-blue))',
+                    brand2: 'hsl(var(--aurora-blue))',
+                    cyan: 'hsl(var(--aurora-cyan))',
+                    highlight: 'hsl(var(--aurora-cyan))',
+                    text: 'hsl(var(--navy-heading))',
+                    subtext: 'hsl(var(--navy-text))',
+                    muted: 'hsl(var(--navy-muted))',
                 },
                 chart: {
                     '1': 'hsl(var(--chart-1))',
@@ -90,7 +72,7 @@ module.exports = {
                     'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
                     accent: 'hsl(var(--sidebar-accent))',
                     'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
-                    border: 'hsl(var(--sidebar-border) / 0.16)',
+                    border: 'hsl(var(--sidebar-border))',
                     ring: 'hsl(var(--sidebar-ring))'
                 }
             },

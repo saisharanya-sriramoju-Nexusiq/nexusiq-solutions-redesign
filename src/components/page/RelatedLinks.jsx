@@ -26,7 +26,7 @@ export default function RelatedLinks({ items = [], title = "Related" }) {
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-nexus-cyan/10 ring-1 ring-nexus-cyan/20">
                   <PageIcon name={it.icon || "Lightbulb"} className="h-3.5 w-3.5 text-nexus-cyan" />
                 </div>
-                <h4 className="mt-3 font-heading text-base sm:text-lg font-semibold text-nexus-text transition-colors group-hover:text-nexus-cyan">{it.label}</h4>
+                <h4 className="mt-3 font-heading text-base sm:text-lg font-bold text-white transition-colors group-hover:text-nexus-cyan">{it.label}</h4>
                 {it.description && (
                   <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-nexus-muted">{it.description}</p>
                 )}

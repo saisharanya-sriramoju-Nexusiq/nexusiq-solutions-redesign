@@ -26,13 +26,6 @@ function NavIcon({ name }) {
   return <Cmp className="h-[18px] w-[18px]" strokeWidth={1.75} />;
 }
 
-/* A nav item is "active" when the current route is inside its top-level section. */
-const sectionOf = (href) => "/" + (href.split("/").filter(Boolean)[0] || "");
-const inSection = (pathname, href) => {
-  const base = sectionOf(href);
-  return pathname === base || pathname.startsWith(base + "/");
-};
-
 /* ---------- Magnetic primary CTA ---------- */
 function MagneticButton({ children, className, ...props }) {
   const ref = useRef(null);
@@ -77,9 +70,9 @@ function MegaCard({ entry }) {
   return (
     <Link
       to={entry.href || "#"}
-      className="group relative flex items-start gap-3.5 overflow-hidden rounded-2xl border border-transparent p-3.5 transition-all duration-300 hover:border-nexus-cyan/50 hover:bg-nexus-cyan/5"
+      className="group relative flex items-start gap-3.5 overflow-hidden rounded-2xl border border-transparent p-3.5 transition-all duration-300 hover:border-nexus-cyan/50 hover:bg-white/[0.04]"
     >
-      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-nexus-cyan/15 group-hover:shadow-glow-sm">
+      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-nexus-cyan/15 group-hover:shadow-[0_0_20px_rgba(31,202,227,0.25)]">
         <NavIcon name={entry.icon} />
       </span>
       <span className="min-w-0 flex-1">
@@ -110,12 +103,12 @@ function FeaturedCard({ featured }) {
   return (
     <Link
       to={featured.href || "#"}
-      className="group relative block h-full overflow-hidden rounded-2xl border border-nexus-cyan/20 bg-gradient-to-br from-nexus-brand/40 to-nexus-card p-5 transition-all duration-300 hover:border-nexus-cyan/45 hover:shadow-glow"
+      className="group relative block h-full overflow-hidden rounded-2xl border border-nexus-cyan/20 bg-gradient-to-br from-nexus-brand/40 to-nexus-card p-5 transition-all duration-300 hover:border-nexus-cyan/45 hover:shadow-[0_0_40px_rgba(31,202,227,0.18)]"
     >
       <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-nexus-cyan/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80" />
       <div className="relative flex h-full flex-col">
         <div className="data-label mb-2 text-nexus-highlight">{featured.tag}</div>
-        <div className="text-base font-semibold leading-snug text-nexus-text">{featured.title}</div>
+        <div className="text-base font-semibold leading-snug text-nexus-heading">{featured.title}</div>
         <p className="mt-2 flex-1 text-xs leading-relaxed text-nexus-subtext">{featured.description}</p>
         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan">
           {featured.cta}
@@ -126,14 +119,14 @@ function FeaturedCard({ featured }) {
   );
 }
 
-/* ---------- Menu link — small cyan icon + label ---------- */
+/* ---------- Menu link — small cyan icon + label, glass hover ---------- */
 function MenuLink({ entry, overview = false }) {
   return (
     <Link
       to={entry.href}
-      className="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all duration-200 hover:border-nexus-cyan/20 hover:bg-nexus-cyan/5"
+      className="group flex items-center gap-3 rounded-xl border border-transparent px-3 py-2.5 transition-all duration-200 hover:border-nexus-cyan/15 hover:bg-white/[0.05]"
     >
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-nexus-cyan/[0.08] text-nexus-cyan/75 ring-1 ring-inset ring-nexus-cyan/15 transition-all duration-200 group-hover:bg-nexus-cyan/15 group-hover:text-nexus-cyan group-hover:ring-nexus-cyan/35 group-hover:shadow-glow-sm">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-nexus-cyan/[0.08] text-nexus-cyan/75 ring-1 ring-inset ring-nexus-cyan/15 transition-all duration-200 group-hover:bg-nexus-cyan/15 group-hover:text-nexus-cyan group-hover:ring-nexus-cyan/35 group-hover:shadow-[0_0_14px_rgba(31,202,227,0.22)]">
         <NavIcon name={entry.icon} />
       </span>
       <span
@@ -148,7 +141,7 @@ function MenuLink({ entry, overview = false }) {
   );
 }
 
-/* ---------- Mega menu grid ---------- */
+/* ---------- Mega menu grid — plain links with subtle icon chips ---------- */
 function MenuGrid({ active }) {
   const items = active.sections.flatMap((s) => s.items);
   const twoCol = items.length > 6;
@@ -166,10 +159,11 @@ function MenuGrid({ active }) {
           </motion.div>
           {i === 0 && (
             <div
-              className={
-                (twoCol ? "md:col-span-2 " : "") +
-                "mb-1 h-px w-full bg-gradient-to-r from-transparent via-nexus-cyan/20 to-transparent"
-              }
+              className={(twoCol ? "md:col-span-2 " : "") + "mb-1 h-px w-full"}
+              style={{
+                background:
+                  "linear-gradient(90deg, transparent, hsl(var(--aurora-line) / 0.20) 20%, hsl(var(--aurora-line) / 0.20) 80%, transparent)",
+              }}
             />
           )}
         </Fragment>
@@ -192,9 +186,18 @@ function SharedMegaPanel({ active, instantClose, onEnter, onClose }) {
       transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
       className="px-6 pt-3 lg:px-8"
     >
-      <div className="relative mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border border-nexus-border bg-background/95 p-6 pt-5 shadow-mega backdrop-blur-2xl">
+      <div
+        className="relative mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-2xl border p-6 pt-5 shadow-[0_24px_80px_-12px_rgba(0,0,0,0.7),0_-10px_30px_-8px_rgba(31,202,227,0.22)] backdrop-blur-2xl"
+        style={{ background: "hsl(var(--navy-base) / 0.97)", borderColor: "hsl(var(--aurora-line) / 0.12)" }}
+      >
         {/* Top accent line — connects the panel to the active nav item above */}
-        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-nexus-cyan/70 to-transparent shadow-glow-sm" />
+        <div
+          className="absolute inset-x-0 top-0 h-px"
+          style={{
+            background: "linear-gradient(90deg, transparent, hsl(var(--aurora-cyan) / 0.7) 50%, transparent)",
+            boxShadow: "0 0 12px hsl(var(--aurora-cyan) / 0.45)",
+          }}
+        />
         <MenuGrid active={active} />
       </div>
     </motion.div>
@@ -206,55 +209,46 @@ function SharedMegaPanel({ active, instantClose, onEnter, onClose }) {
   );
 }
 
-/* ---------- Nav triggers ---------- */
-const NAV_TEXT =
-  "group relative flex items-center gap-1 px-3 py-2 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-200";
-
-function Underline({ on }) {
-  return (
-    <span
-      className={
-        "absolute inset-x-3 -bottom-px h-0.5 origin-center rounded-full bg-nexus-cyan transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] " +
-        (on ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100")
-      }
-    />
-  );
-}
-
+/* ---------- Nav trigger ---------- */
 function NavTrigger({ item, active, onHover }) {
-  const { pathname } = useLocation();
-  const routeActive = inSection(pathname, item.href);
+  const open = active;
   return (
     <div onMouseEnter={() => onHover(item)}>
       <Link
         to={item.href}
-        aria-current={routeActive ? "page" : undefined}
-        className={
-          NAV_TEXT +
-          (active ? " text-nexus-cyan" : routeActive ? " text-nexus-text" : " text-nexus-muted hover:text-nexus-text")
-        }
+        className="group relative flex items-center gap-1 px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300"
+        style={{ color: open ? "hsl(var(--aurora-cyan))" : "hsl(var(--navy-text))" }}
       >
         {item.label}
         <ChevronDown
-          className={`h-3 w-3 transition-transform duration-300 ${active ? "rotate-180" : ""}`}
+          className={`h-3 w-3 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
         />
-        <Underline on={routeActive || active} />
+        <span
+          className="absolute inset-x-3 bottom-0 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+          style={{ background: "hsl(var(--aurora-cyan))" }}
+        />
       </Link>
     </div>
   );
 }
 
 function NavLink({ item }) {
-  const { pathname } = useLocation();
-  const isActive = inSection(pathname, item.href);
+  const location = useLocation();
+  const isActive = location.pathname === item.href;
   return (
     <Link
       to={item.href}
-      aria-current={isActive ? "page" : undefined}
-      className={NAV_TEXT + (isActive ? " text-nexus-text" : " text-nexus-muted hover:text-nexus-text")}
+      className="group relative flex items-center px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300"
+      style={{ color: isActive ? "hsl(var(--navy-heading))" : "hsl(var(--navy-text))" }}
     >
       {item.label}
-      <Underline on={isActive} />
+      <span
+        className="absolute inset-x-3 bottom-0 h-px origin-center scale-x-0 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-x-100"
+        style={{ background: "hsl(var(--aurora-cyan))" }}
+      />
+      {isActive && (
+        <span className="absolute -bottom-0 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-nexus-highlight animate-breathe" />
+      )}
     </Link>
   );
 }
@@ -270,25 +264,18 @@ function MobileDrawer({ open, onClose }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 z-[60] bg-background/80 backdrop-blur-sm lg:hidden"
+            className="fixed inset-0 z-[60] bg-black/70 backdrop-blur-sm lg:hidden"
           />
           <motion.aside
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Site menu"
-            className="fixed right-0 top-0 z-[70] h-full w-[88%] max-w-sm overflow-y-auto border-l border-nexus-border bg-background lg:hidden"
+            className="fixed right-0 top-0 z-[70] h-full w-[88%] max-w-sm overflow-y-auto bg-nexus-bg lg:hidden"
           >
             <div className="flex items-center justify-between border-b border-nexus-border p-5">
               <Logo variant="nav" className="h-[40px]" />
-              <button
-                onClick={onClose}
-                aria-label="Close menu"
-                className="rounded-lg p-2 text-nexus-subtext transition-colors hover:bg-nexus-cyan/10 hover:text-nexus-cyan"
-              >
+              <button onClick={onClose} className="rounded-lg p-2 text-nexus-subtext hover:bg-white/5">
                 <X className="h-5 w-5" />
               </button>
             </div>
@@ -297,7 +284,7 @@ function MobileDrawer({ open, onClose }) {
                 <MobileItem key={item.label} item={item} onClose={onClose} />
               ))}
               <div className="mt-4 space-y-2 border-t border-nexus-border pt-4">
-                <Link to="/company/contact" onClick={onClose} className="btn-primary block w-full px-4 py-3 text-center text-sm md:text-base">
+                <Link to="/company/contact" onClick={onClose} className="btn-aurora block w-full rounded-full px-4 py-3 text-center text-sm md:text-base font-medium">
                   Let's talk
                 </Link>
               </div>
@@ -320,11 +307,7 @@ function MobileItem({ item, onClose }) {
   }
   return (
     <div className="border-b border-nexus-border/60">
-      <button
-        onClick={() => setOpen(!open)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between px-2 py-3 text-sm md:text-base font-bold text-nexus-subtext"
-      >
+      <button onClick={() => setOpen(!open)} className="flex w-full items-center justify-between px-2 py-3 text-sm md:text-base font-bold text-nexus-subtext">
         {item.label}
         <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
@@ -334,7 +317,7 @@ function MobileItem({ item, onClose }) {
             <div className="space-y-1 pb-3 pl-4">
               {item.sections.map((s) =>
                 s.items.map((entry) => (
-                  <Link key={entry.label} to={entry.href} onClick={onClose} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-nexus-muted hover:bg-nexus-cyan/10 hover:text-nexus-cyan">
+                  <Link key={entry.label} to={entry.href} onClick={onClose} className="flex items-center gap-2 rounded-lg px-2 py-2 text-sm text-nexus-muted hover:bg-white/5 hover:text-nexus-cyan">
                     <NavIcon name={entry.icon} />
                     {entry.label}
                   </Link>
@@ -365,6 +348,9 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  // Close any open mega menu immediately on route change (no exit animation,
+  // so it never lingers over the newly navigated page). Hover-open/close still
+  // use the normal animated transition via the instantClose flag below.
   // Close any open mega menu immediately on route change (no exit animation,
   // so it never lingers over the newly navigated page). Hover-open/close still
   // use the normal animated transition via the instantClose flag below.
@@ -417,23 +403,26 @@ export default function Navbar() {
     <>
       <header
         ref={headerRef}
+        className="fixed inset-x-0 top-0 z-50 transition-all duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
         onMouseEnter={cancelClose}
         onMouseLeave={scheduleClose}
-        className={
-          "fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] " +
-          (scrolled || activeMenu
-            ? "border-nexus-border bg-background/75 shadow-nav backdrop-blur-xl"
-            : "border-transparent bg-transparent")
-        }
+        style={{
+          backgroundColor: scrolled ? "rgba(255,255,255,0.07)" : "transparent",
+          backdropFilter: scrolled ? "blur(18px)" : "none",
+          WebkitBackdropFilter: scrolled ? "blur(18px)" : "none",
+          borderBottom: scrolled ? "1px solid var(--border)" : "1px solid transparent",
+          boxShadow: scrolled ? "0 8px 30px rgba(0,0,0,0.25)" : "none",
+        }}
       >
         <div className="page-container flex h-[56px] sm:h-[60px] flex-nowrap items-center justify-between">
           {/* Logo */}
+
           <Link to="/" aria-label="NexusIQ Solutions home" className="flex h-full shrink-0 items-center">
             <Logo variant="nav" className="h-[22px] sm:h-[24px] lg:h-[26px]" />
           </Link>
 
           {/* Center nav */}
-          <nav aria-label="Primary" className="hidden h-full items-center lg:flex">
+          <nav className="hidden h-full items-center lg:flex">
             {navigation.map((item) =>
               item.type === "link" ? (
                 <NavLink key={item.label} item={item} />
@@ -446,19 +435,15 @@ export default function Navbar() {
           {/* CTAs */}
           <div className="hidden h-full items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
             <Link to="/company/contact">
-              <MagneticButton className="btn-primary group relative overflow-hidden px-5 py-2.5 text-sm">
+              <MagneticButton className="btn-aurora group relative overflow-hidden rounded-full px-4 py-2 text-xs sm:text-sm font-medium">
                 Let's talk
-                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-foreground/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
               </MagneticButton>
             </Link>
           </div>
 
           {/* Mobile toggle */}
-          <button
-            onClick={() => setMobileOpen(true)}
-            className="rounded-lg p-1.5 text-nexus-subtext transition-colors hover:text-nexus-cyan lg:hidden"
-            aria-label="Open menu"
-          >
+          <button onClick={() => setMobileOpen(true)} className="rounded-lg p-1.5 text-nexus-subtext lg:hidden" aria-label="Open menu">
             <Menu className="h-5 w-5" />
           </button>
         </div>

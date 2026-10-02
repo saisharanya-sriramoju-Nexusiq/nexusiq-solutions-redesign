@@ -19,7 +19,7 @@ export default function FaqSection({
   if (!items || items.length === 0) return null;
 
   return (
-    <section id={id} className={`relative ${bg} section-pad`}>
+    <section id={id} className={`relative ${bg} section-pad border-t border-nexus-border/50`}>
       <div className="page-container">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start">
           {/* Left Column: Kicker & Title */}
@@ -29,7 +29,7 @@ export default function FaqSection({
                 {kicker}
               </div>
             )}
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-semibold text-nexus-text">
+            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-white leading-[1.16]">
               <span className="headline-gradient">{title}</span>
             </h2>
             {subtitle && (
@@ -54,13 +54,13 @@ export default function FaqSection({
                     className="group flex w-full items-center justify-between gap-4 py-4 sm:py-4.5 text-left transition-colors"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-heading text-sm sm:text-base font-semibold text-nexus-text transition-colors group-hover:text-nexus-cyan">
+                    <span className="font-heading text-sm sm:text-base font-semibold text-white transition-colors group-hover:text-nexus-cyan">
                       {question}
                     </span>
                     <span
                       className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                         isOpen
-                          ? "bg-nexus-cyan text-primary-foreground rotate-180 shadow-glow-sm"
+                          ? "bg-nexus-cyan text-[#040C22] rotate-180 shadow-[0_0_12px_rgba(31,202,227,0.35)]"
                           : "bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 group-hover:bg-nexus-cyan/20"
                       }`}
                     >
