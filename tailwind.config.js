@@ -44,6 +44,19 @@ module.exports = {
                 border: 'var(--border)',
                 input: 'var(--input)',
                 ring: 'hsl(var(--ring))',
+                nx: {
+                    base: 'hsl(var(--nx-base) / <alpha-value>)',
+                    alt: 'hsl(var(--nx-alt) / <alpha-value>)',
+                    surface: 'hsl(var(--nx-surface) / <alpha-value>)',
+                    elevated: 'hsl(var(--nx-elevated) / <alpha-value>)',
+                    brand: 'hsl(var(--nx-brand) / <alpha-value>)',
+                    accent: 'hsl(var(--nx-accent) / <alpha-value>)',
+                    'accent-hover': 'hsl(var(--nx-accent-hover) / <alpha-value>)',
+                    'accent-deep': 'hsl(var(--nx-accent-deep) / <alpha-value>)',
+                    text: 'hsl(var(--nx-text) / <alpha-value>)',
+                    text2: 'hsl(var(--nx-text-2) / <alpha-value>)',
+                    muted: 'hsl(var(--nx-muted) / <alpha-value>)',
+                },
                 nexus: {
                     bg: 'hsl(var(--navy-base))',
                     surface: 'hsl(var(--navy-surface))',
@@ -75,6 +88,12 @@ module.exports = {
                     border: 'hsl(var(--sidebar-border))',
                     ring: 'hsl(var(--sidebar-ring))'
                 }
+            },
+            boxShadow: {
+                'nx-glow': '0 0 0 1px hsl(var(--nx-accent) / 0.3), 0 18px 44px -20px hsl(var(--nx-accent) / 0.45)',
+                'nx-focus': '0 0 40px hsl(var(--nx-accent) / 0.5), 0 0 80px hsl(var(--nx-accent) / 0.18)',
+                'nx-card': '0 8px 30px -12px hsl(var(--nx-base) / 0.9)',
+                'nx-line': '0 0 12px hsl(var(--nx-accent) / 0.8)',
             },
             fontFamily: {
                 gotham: ['Gotham', 'system-ui', 'sans-serif'],

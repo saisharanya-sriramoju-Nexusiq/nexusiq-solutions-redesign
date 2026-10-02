@@ -22,21 +22,21 @@ const INDUSTRIES = [
 export default function IndustriesSection() {
   const v = useHomeVariants();
   return (
-    <section id="industries" className="relative bg-nexus-bg section-pad">
+    <section id="industries" className="relative bg-nx-alt section-pad">
       <div className="page-container">
         {/* Centered header */}
         <motion.div {...v.heading} className="mx-auto max-w-3xl text-center">
           <div className="mb-5 flex items-center justify-center gap-3">
-            <span className="h-px w-[26px] bg-nexus-cyan" />
-            <span className="text-xs font-medium uppercase tracking-[0.2em] text-nexus-cyan">
+            <span className="h-px w-[26px] bg-nx-accent" />
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-nx-text2">
               Industry understanding
             </span>
           </div>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-white">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-nx-text">
             Your industry.<br />
-            Your <span className="text-nexus-cyan">operating reality.</span>
+            Your <span className="nx-gradient-text">operating reality.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-300">
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-nx-text2">
             Make AI relevant to the decisions your teams make, the systems they depend on and the customers they serve.
           </p>
         </motion.div>
@@ -51,13 +51,13 @@ export default function IndustriesSection() {
             return (
               <motion.div key={idx} {...v.item} className="w-[150px] shrink-0">
                 <Link to={it.href} className="group flex w-full flex-col items-center text-center">
-                  <span className="h-[5px] w-[5px] rounded-full bg-nexus-cyan" />
-                  <span className="h-[14px] w-px bg-nexus-border" />
-                  <span className="flex h-[62px] w-[62px] items-center justify-center rounded-full border border-nexus-border bg-nexus-card transition-colors duration-300 group-hover:border-nexus-cyan group-hover:bg-nexus-cyan/10">
-                    <Icon className="h-6 w-6 text-nexus-cyan" strokeWidth={1.5} />
+                  <span className="h-[5px] w-[5px] rounded-full bg-nx-accent" />
+                  <span className="h-[14px] w-px bg-nx-accent/[0.16]" />
+                  <span className="nx-tile h-[62px] w-[62px] !rounded-full !bg-nx-surface">
+                    <Icon className="h-6 w-6" strokeWidth={1.5} />
                   </span>
-                  <span className="mt-4 text-sm md:text-base font-normal text-nexus-text">{it.label}</span>
-                  <span className="mt-3 flex h-8 w-8 items-center justify-center rounded-full border border-nexus-border text-nexus-muted transition-colors duration-300 group-hover:border-nexus-cyan group-hover:text-nexus-cyan">
+                  <span className="mt-4 text-sm md:text-base font-normal text-nx-text">{it.label}</span>
+                  <span className="mt-3 flex h-8 w-8 items-center justify-center rounded-full border border-nx-accent/[0.16] text-nx-text2 transition-colors duration-250 group-hover:border-nx-accent group-hover:text-nx-accent">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>

@@ -10,34 +10,31 @@ const CASES = [
     title: "Turning complex invoices into usable information.",
     description: "Turn varied supplier invoices into structured information for downstream processing.",
     href: "/case-studies/invoice-processing",
-    gradient: "from-nexus-brand/50 to-nexus-card",
   },
   {
     tag: "Data Quality",
     title: "Making material records easier to trust and use.",
     description: "Find duplicate records and reconcile inconsistent material descriptions across business data.",
     href: "/case-studies/material-data-harmonisation",
-    gradient: "from-nexus-cyan/20 to-nexus-card",
   },
   {
     tag: "Computer Vision",
     title: "Finding equipment information inside field photographs.",
     description: "Read equipment identifiers from field photographs using vision-assisted analysis.",
     href: "/case-studies/equipment-image-analysis",
-    gradient: "from-nexus-brand2/30 to-nexus-card",
   },
 ];
 
 export default function CaseStudies() {
   const reduce = useReducedMotion();
   return (
-    <section id="case-studies" className="relative overflow-x-clip bg-nexus-bg section-pad">
+    <section id="case-studies" className="relative overflow-x-clip bg-nx-alt section-pad">
       <div className="page-container">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading kicker="Selected experience" title="See the work behind the possibilities." />
           <Link
             to="/case-studies"
-            className="group hidden items-center gap-2 rounded-lg border border-nexus-border px-5 py-3 text-sm font-medium text-nexus-subtext transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan md:inline-flex"
+            className="nx-btn-secondary group hidden items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium md:inline-flex"
           >
             Explore our work
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -49,14 +46,14 @@ export default function CaseStudies() {
             <motion.div key={c.title} {...cardEntrance(idx, reduce)}>
               <Link
                 to={c.href}
-                className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-gradient-to-br ${c.gradient} p-7 transition-all duration-[280ms] ease-out hover:-translate-y-1.5 hover:scale-[1.01] hover:border-nexus-cyan/50 hover:shadow-[0_10px_40px_-12px_rgba(31,202,227,0.22)]`}
+                className="nx-card group flex h-full flex-col p-7"
               >
-                <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-nexus-cyan/10 blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-nx-accent/10 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="relative flex h-full flex-col">
-                  <div className="data-label mb-4 text-nexus-cyan transition-colors duration-300 group-hover:text-white">{c.tag}</div>
-                  <h4 className="font-heading text-lg md:text-xl lg:text-2xl font-bold leading-snug text-white">{c.title}</h4>
-                  <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">{c.description}</p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 border-t border-nexus-border pt-5 text-sm font-medium text-nexus-cyan">
+                  <div className="mb-4 text-xs uppercase tracking-[0.18em] text-nx-accent">{c.tag}</div>
+                  <h4 className="font-heading text-lg md:text-xl lg:text-2xl font-bold leading-snug text-nx-text">{c.title}</h4>
+                  <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nx-text2">{c.description}</p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 border-t border-nx-accent/[0.16] pt-5 text-sm font-medium text-nx-accent">
                     Read case study
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
@@ -66,7 +63,7 @@ export default function CaseStudies() {
           ))}
         </div>
 
-        <p className="mt-8 text-sm text-nexus-muted">
+        <p className="mt-8 text-sm text-nx-text2">
           Explore the challenge, the solution and the delivered scope. Client identities remain confidential.
         </p>
       </div>
