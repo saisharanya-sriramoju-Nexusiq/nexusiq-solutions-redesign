@@ -60,33 +60,101 @@ export default function CompanyPage() {
   );
 }
 
-function AboutSection({ data }) {
+// Venn layout (xl+): 1000x790 canvas, 470px circles. Below xl the circles become stacked cards.
+const VENN_ITEMS = [
+  { rgb: "34, 145, 226", accent: "text-[#5AB4F2]", position: "xl:left-[265px] xl:top-0 xl:z-30" },
+  { rgb: "0, 174, 239", accent: "text-[#00AEEF]", position: "xl:left-[50px] xl:top-[320px] xl:z-20" },
+  { rgb: "31, 202, 227", accent: "text-nexus-cyan", position: "xl:left-[480px] xl:top-[320px] xl:z-10" },
+];
+
+// Dots sitting on the dashed orbit ring (centre 500,448 / radius 430)
+const VENN_DOTS = [
+  { left: 196, top: 144, size: 12, rgb: "34, 145, 226" },
+  { left: 804, top: 144, size: 8, rgb: "31, 202, 227" },
+  { left: 285, top: 820, size: 10, rgb: "0, 174, 239" },
+  { left: 715, top: 820, size: 12, rgb: "31, 202, 227" },
+];
+
+function VennTitle({ title, highlight, accent }) {
+  const idx = highlight ? title.lastIndexOf(highlight) : -1;
+  if (idx === -1) return title;
   return (
     <>
-      <SectionShell bg="bg-nexus-bg">
-        <div className="space-y-6 max-w-3xl">
-          {data.sections.map((sec, i) => (
+      {title.slice(0, idx)}
+      <span className={accent}>{highlight}</span>
+      {title.slice(idx + highlight.length)}
+    </>
+  );
+}
+
+function AboutSection({ data }) {
+  return (
+    <SectionShell bg="bg-nexus-bg">
+      <div className="relative grid gap-5 md:grid-cols-3 xl:mx-auto xl:mb-24 xl:block xl:h-[790px] xl:w-[1000px]">
+        {/* Decorative orbit, inner rings and glow (xl only) */}
+        <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
+          <div className="absolute left-[200px] top-[150px] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(34,145,226,0.14)_0%,rgba(0,174,239,0.08)_45%,transparent_70%)] blur-2xl" />
+          <div className="absolute left-[70px] top-[18px] h-[860px] w-[860px] rounded-full border border-dashed border-white/10" />
+          <div className="absolute left-[340px] top-[288px] h-[320px] w-[320px] rounded-full border border-white/[0.06]" />
+          <div className="absolute left-[400px] top-[348px] h-[200px] w-[200px] rounded-full border border-white/[0.05]" />
+          {VENN_DOTS.map((d, i) => (
+            <span
+              key={i}
+              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
+              style={{
+                left: d.left,
+                top: d.top,
+                width: d.size,
+                height: d.size,
+                background: `rgb(${d.rgb})`,
+                boxShadow: `0 0 14px rgba(${d.rgb}, 0.8)`,
+              }}
+            />
+          ))}
+        </div>
+
+        {data.sections.map((sec, i) => {
+          const item = VENN_ITEMS[i % VENN_ITEMS.length];
+          return (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
-              className="rounded-xl border border-nexus-border bg-nexus-card/70 p-5 sm:p-6"
+              transition={{ duration: 0.6, delay: i * 0.12, ease: EASE }}
+              className={`relative flex flex-col items-center rounded-3xl p-6 text-center backdrop-blur-md sm:p-8 xl:absolute xl:h-[470px] xl:w-[470px] xl:justify-center xl:rounded-full xl:px-[70px] xl:py-12 ${item.position}`}
+              style={{
+                background: `radial-gradient(circle at 50% 18%, rgba(${item.rgb}, 0.2) 0%, rgba(8, 20, 52, 0.72) 62%)`,
+                border: `1px solid rgba(${item.rgb}, 0.45)`,
+                boxShadow: `0 0 60px -10px rgba(${item.rgb}, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 0 40px rgba(${item.rgb}, 0.08)`,
+              }}
             >
-              <h2 className="font-heading text-lg sm:text-xl font-semibold text-white">{sec.title}</h2>
-              <div className="mt-3 space-y-3">
+              <div
+                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-heading text-xl font-bold ${item.accent}`}
+                style={{
+                  background: `rgba(${item.rgb}, 0.12)`,
+                  border: `1px solid rgba(${item.rgb}, 0.4)`,
+                  boxShadow: `0 0 20px rgba(${item.rgb}, 0.25)`,
+                }}
+              >
+                {String(i + 1).padStart(2, "0")}
+              </div>
+              <h2 className="mt-4 font-heading text-lg font-bold leading-snug text-white text-balance sm:text-xl xl:text-2xl">
+                <VennTitle title={sec.title} highlight={sec.highlight} accent={item.accent} />
+              </h2>
+              <span className="mt-3 h-0.5 w-10 rounded-full" style={{ background: `rgb(${item.rgb})` }} />
+              <div className="mt-4 space-y-3 text-left">
                 {sec.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx} className="text-xs sm:text-sm leading-relaxed text-nexus-subtext">
+                  <p key={pIdx} className="text-xs leading-relaxed text-nexus-subtext sm:text-sm">
                     {p}
                   </p>
                 ))}
               </div>
             </motion.div>
-          ))}
-        </div>
-      </SectionShell>
-    </>
+          );
+        })}
+      </div>
+    </SectionShell>
   );
 }
 

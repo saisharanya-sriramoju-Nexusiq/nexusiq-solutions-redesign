@@ -178,34 +178,30 @@ export default function CinematicCTA({
     <>
       <style dangerouslySetInnerHTML={{ __html: STYLES }} />
 
-      {/* 
-        The "Curtain Reveal" Wrapper for CTA:
-        Sits in standard flow. Because it has clip-path, its contents
-        are ONLY visible within its bounding box, revealing as the user scrolls.
-      */}
-      <div
+      {/* Cinematic CTA section: sits in normal flow, content centered vertically */}
+      <section
         ref={wrapperRef}
-        className="relative min-h-[75vh] sm:min-h-[82vh] w-full z-10"
-        style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
+        className="relative z-10 w-full"
       >
-        {/* Fixed cinematic container inside curtain wrapper */}
-        <div className="fixed bottom-0 left-0 flex min-h-[75vh] sm:min-h-[82vh] w-full flex-col justify-center items-center overflow-hidden bg-[#030B24] text-white cinematic-footer-wrapper">
+        <div className="relative flex min-h-[75vh] sm:min-h-[82vh] w-full flex-col justify-center items-center overflow-hidden bg-[#030B24] text-white cinematic-footer-wrapper">
           {/* Ambient Breathing Aurora Light & Grid */}
           <div className="footer-aurora absolute left-1/2 top-1/2 h-[55vh] w-[75vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0" />
           <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none opacity-80" />
 
           {/* Giant Parallax Background Text */}
-          <div
-            ref={giantTextRef}
-            className="footer-giant-bg-text absolute -bottom-[3vh] left-1/2 -translate-x-1/2 whitespace-nowrap z-0 pointer-events-none select-none tracking-widest font-black uppercase text-center"
-          >
-            {giantText}
+          <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none select-none">
+            <div
+              ref={giantTextRef}
+              className="footer-giant-bg-text whitespace-nowrap tracking-widest font-black uppercase text-center"
+            >
+              {giantText}
+            </div>
           </div>
 
 
 
           {/* Main CTA Content Area */}
-          <div className="relative z-10 mx-auto max-w-3xl px-6 pt-8 sm:pt-10 text-center flex flex-col items-center">
+          <div className="relative z-10 mx-auto max-w-3xl px-6 py-16 sm:py-20 text-center flex flex-col items-center">
             {/* Eyebrow Pill Badge */}
             {eyebrow && (
               <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/30 bg-nexus-cyan/10 px-3.5 py-1 shadow-[0_0_14px_rgba(31,202,227,0.2)]">
@@ -247,7 +243,7 @@ export default function CinematicCTA({
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </>
   );
 }
