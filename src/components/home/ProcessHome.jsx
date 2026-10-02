@@ -164,7 +164,7 @@ export default function ProcessHome() {
 
           <motion.h2
             {...fadeUp(0.08)}
-            className="mt-6 font-heading text-section-title font-bold tracking-tight text-nx-text"
+            className="nx-title-line mt-6 font-heading text-section-title font-bold tracking-tight text-nx-text"
           >
             Move from possibility to
             <br />

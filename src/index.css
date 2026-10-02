@@ -281,11 +281,25 @@
 @layer components {
   /* ===== NexusIQ dark theme — Home (Stage 2) ===== */
   .nx-hero-bg {
-    background:
-      radial-gradient(110% 95% at 18% 0%, hsl(var(--nx-brand)) 0%, transparent 65%),
-      radial-gradient(80% 70% at 95% 35%, hsl(var(--nx-brand) / 0.6) 0%, transparent 65%),
-      hsl(var(--nx-base));
+    background: radial-gradient(ellipse 120% 100% at 25% 0%, #00165A 0%, #030A22 70%);
   }
+  .nx-dot-grid {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+  /* Small cyan accent line under section titles (pseudo-element, no text) */
+  .nx-title-line::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 3px;
+    margin-top: 16px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #00B4F5, #4CCBFF);
+    box-shadow: 0 0 12px rgba(0, 180, 245, 0.5);
+  }
+  .text-center .nx-title-line::after,
+  .nx-title-line.text-center::after { margin-inline: auto; }
   .nx-cta-bg {
     background: linear-gradient(135deg, hsl(var(--nx-brand)) 0%, hsl(var(--nx-alt)) 55%, hsl(var(--nx-base)) 100%);
   }
@@ -310,14 +324,15 @@
     position: relative;
     overflow: hidden;
     border-radius: 1rem;
-    border: 1px solid hsl(var(--nx-accent) / 0.16);
-    background: hsl(var(--nx-surface));
+    border: 1px solid rgba(0, 180, 245, 0.25);
+    background: #0A1745;
+    box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
     transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
   }
   .nx-card:hover {
     transform: translateY(-4px) !important; /* beats framer-motion's inline transform at rest */
-    border-color: hsl(var(--nx-accent) / 0.5);
-    box-shadow: 0 0 0 1px hsl(var(--nx-accent) / 0.25), 0 18px 44px -20px hsl(var(--nx-accent) / 0.45);
+    border-color: rgba(0, 180, 245, 0.6);
+    box-shadow: 0 0 30px rgba(0, 180, 245, 0.25), 0 10px 30px -12px rgba(0, 0, 0, 0.55);
   }
   .nx-card-still:hover { transform: none !important; }
   .nx-card:focus-visible,
@@ -333,9 +348,9 @@
     align-items: center;
     justify-content: center;
     border-radius: 0.75rem;
-    border: 1px solid hsl(var(--nx-accent) / 0.16);
-    background: hsl(var(--nx-elevated));
-    color: hsl(var(--nx-accent));
+    border: 1px solid rgba(0, 180, 245, 0.25);
+    background: #0F2160;
+    color: #00B4F5;
     transition: border-color 250ms ease, box-shadow 250ms ease;
   }
   .group:hover .nx-tile {
@@ -345,9 +360,10 @@
 
   /* Buttons */
   .nx-btn-primary {
-    background: hsl(var(--nx-accent));
-    color: hsl(var(--nx-base));
+    background: #00B4F5;
+    color: #00165A;
     font-weight: 600;
+    box-shadow: 0 0 24px rgba(0, 180, 245, 0.4);
     transition: background-color 250ms ease, box-shadow 250ms ease;
   }
   .nx-btn-primary:hover {
@@ -355,8 +371,8 @@
     box-shadow: 0 0 0 1px hsl(var(--nx-accent) / 0.5), 0 10px 36px -8px hsl(var(--nx-accent) / 0.65);
   }
   .nx-btn-secondary {
-    border: 1px solid hsl(var(--nx-accent));
-    color: hsl(var(--nx-accent));
+    border: 1px solid #00B4F5;
+    color: #00B4F5;
     background: transparent;
     transition: background-color 250ms ease, box-shadow 250ms ease, color 250ms ease;
   }

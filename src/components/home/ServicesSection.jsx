@@ -25,7 +25,7 @@ export default function ServicesSection() {
                 One partner. Five capabilities.
               </span>
             </div>
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-nx-text">
+            <h2 className="nx-title-line font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-nx-text">
               Five ways to move your business forward.
             </h2>
             <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-nx-text2">

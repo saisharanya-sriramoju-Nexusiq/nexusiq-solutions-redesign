@@ -32,7 +32,7 @@ export default function IndustriesSection() {
               Industry understanding
             </span>
           </div>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-nx-text">
+          <h2 className="nx-title-line font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-nx-text">
             Your industry.<br />
             Your <span className="nx-gradient-text">operating reality.</span>
           </h2>

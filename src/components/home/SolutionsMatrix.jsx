@@ -15,7 +15,7 @@ export default function SolutionsMatrix() {
           {/* Left column — eyebrow, heading, subtitle, CTA */}
           <motion.div {...v.heading} className="lg:pr-4">
             <div className="mb-4 text-xs uppercase tracking-[0.18em] text-nx-text2">Practical AI solutions</div>
-            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance">
+            <h2 className="nx-title-line font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance">
               <span className="text-nx-text">Put AI to work where it matters.</span>
             </h2>
             <p className="mt-5 max-w-md text-lg leading-relaxed text-nx-text2">
@@ -43,7 +43,7 @@ export function SectionHeading({ kicker, title, subtitle }) {
   return (
     <motion.div className="max-w-3xl" {...v.heading}>
       <div className="mb-4 text-xs uppercase tracking-[0.18em] text-nx-text2">{kicker}</div>
-      <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance">
+      <h2 className="nx-title-line font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance">
         <span className="text-nx-text">{title}</span>
       </h2>
       {subtitle && (

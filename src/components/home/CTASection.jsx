@@ -23,7 +23,7 @@ export default function CTASection({
             <span className="h-1.5 w-1.5 rounded-full bg-nx-accent animate-breathe" />
             <span className="text-xs uppercase tracking-[0.18em] text-nx-accent">{eyebrow}</span>
           </div>
-          <h2 className="font-heading text-section-title font-bold leading-tight tracking-tight text-balance">
+          <h2 className="nx-title-line font-heading text-section-title font-bold leading-tight tracking-tight text-balance">
             <span className="text-nx-text">{title}</span>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-body font-normal leading-relaxed text-nx-text2">

@@ -18,7 +18,7 @@ export default function Hero() {
 
   return (
     <section className="nx-hero-bg relative overflow-hidden pb-20 pt-[80px] sm:pt-[84px] lg:flex lg:min-h-[100svh] lg:flex-col lg:justify-center lg:overflow-hidden lg:pb-0">
-      <div aria-hidden className="nx-grid-texture pointer-events-none absolute inset-0" />
+      <div aria-hidden className="nx-dot-grid pointer-events-none absolute inset-0" />
       <HeroDataFlow />
 
       <div className="page-container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
@@ -75,7 +75,7 @@ export default function Hero() {
         <motion.div {...fade(0.35)} className="relative">
           <div
             aria-hidden
-            className="nx-glow-breathe pointer-events-none absolute left-1/2 top-1/2 h-[85%] w-[85%] rounded-full bg-nx-accent/25 blur-[90px]"
+            className="nx-glow-breathe pointer-events-none absolute left-1/2 top-1/2 h-[110%] w-[110%] rounded-full bg-nx-accent/25 blur-[600px]"
           />
           <div className="relative mx-auto aspect-square w-full max-w-[400px] rounded-2xl border border-nx-accent/[0.16] bg-nx-surface/60 p-3 shadow-nx-glow lg:max-h-[70svh] lg:max-w-[70svh]">
             <div className="relative h-full w-full overflow-hidden rounded-xl bg-nx-base">
