@@ -12,17 +12,19 @@ if (typeof window !== "undefined") {
 }
 
 const STYLES = `
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
+
 .cinematic-footer-wrapper {
-  font-family: 'Gotham', system-ui, sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 
-  --foreground: hsl(var(--nx-text));
-  --background: hsl(var(--nx-base));
-  --primary: hsl(var(--nx-accent));
-  --secondary: hsl(var(--nx-accent-deep));
+  --foreground: rgb(var(--nx-text));
+  --background: rgb(var(--nx-base));
+  --primary: rgb(var(--nx-accent));
+  --secondary: rgb(var(--nx-accent-deep));
   --destructive: hsl(var(--destructive));
-  --border: hsl(var(--nx-accent) / 0.16);
-  --muted-foreground: hsl(var(--nx-text-2));
+  --border: rgb(var(--nx-accent) / 0.16);
+  --muted-foreground: rgb(var(--nx-text-2));
   
   --pill-bg-1: color-mix(in oklch, var(--foreground) 5%, transparent);
   --pill-bg-2: color-mix(in oklch, var(--foreground) 2%, transparent);

@@ -31,26 +31,25 @@ const INSIGHTS_LINKS = [
 
 export default function Footer() {
   return (
-    <footer className="relative z-20 border-t border-nexus-border bg-nexus-bg">
-      <div className="neural-rule neural-rule-glow" />
-      <div className="page-container py-10 sm:py-12">
-        <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-10">
+    <footer className="relative z-20 border-t border-nx-accent/30 bg-nx-base">
+      <div className="page-container py-12 sm:py-14">
+        <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
           {/* Brand */}
           <div className="flex h-full min-w-0 flex-col">
             <Logo variant="footer" className="w-[165px] sm:w-[180px]" />
-            <p className="mt-2.5 max-w-[280px] text-xs sm:text-sm font-normal leading-relaxed text-gray-300">
+            <p className="mt-3 max-w-[300px] text-xs sm:text-sm font-normal leading-relaxed text-nx-text2">
               The strategy, skills and technology to make AI part of how your business works.
             </p>
-            <p className="mt-3 text-xs sm:text-sm font-normal text-gray-300">India · United States · Middle East</p>
-            <div className="mt-5 flex gap-2.5">
+            <p className="mt-3 text-xs sm:text-sm font-normal text-nx-text2">India · United States · Middle East</p>
+            <div className="mt-6 flex gap-3">
               {[Linkedin, Twitter, Github].map((Icon, i) => (
                 <a
                   key={i}
                   href="#"
-                  className="flex h-8 w-8 items-center justify-center rounded-lg border border-nexus-border text-nexus-muted transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan"
+                  className="nx-tile h-9 w-9 transition-all duration-250 hover:-translate-y-0.5 hover:border-nx-accent/60 hover:text-nx-accent-hover hover:shadow-glow-sm"
                   aria-label="social link"
                 >
-                  <Icon className="h-3.5 w-3.5" />
+                  <Icon className="h-4 w-4" />
                 </a>
               ))}
             </div>
@@ -66,13 +65,13 @@ export default function Footer() {
           <FooterCol title="Insights" links={INSIGHTS_LINKS} />
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-nexus-border pt-6 md:flex-row md:items-center">
-          <p className="text-[11px] sm:text-xs text-muted-foreground">
+        <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-nx-accent/[0.16] pt-6 md:flex-row md:items-center">
+          <p className="text-[11px] sm:text-xs text-nx-muted">
             © 2023-{new Date().getFullYear()} NexusIQ Solutions. All rights reserved.
           </p>
-          <div className="flex gap-5 text-[11px] sm:text-xs text-muted-foreground">
-            <Link to="#" className="transition-colors hover:text-nexus-cyan">Privacy Policy</Link>
-            <Link to="#" className="transition-colors hover:text-nexus-cyan">Terms of Service</Link>
+          <div className="flex gap-5 text-[11px] sm:text-xs text-nx-muted">
+            <Link to="#" className="transition-colors hover:text-nx-accent">Privacy Policy</Link>
+            <Link to="#" className="transition-colors hover:text-nx-accent">Terms of Service</Link>
           </div>
         </div>
       </div>
@@ -83,13 +82,15 @@ export default function Footer() {
 function FooterCol({ title, links }) {
   return (
     <div>
-      <h4 className="mb-3 text-xs sm:text-sm font-semibold text-white uppercase tracking-wider">{title}</h4>
-      <ul className="space-y-2">
+      <h4 className="mb-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-nx-text after:mt-2 after:block after:h-0.5 after:w-6 after:rounded-full after:bg-nx-accent">
+        {title}
+      </h4>
+      <ul className="space-y-2.5">
         {links.map((l) => (
           <li key={l.label}>
             <Link
               to={l.href}
-              className="group inline-flex items-center gap-1 text-xs sm:text-sm font-normal text-gray-300 transition-colors hover:text-nexus-cyan"
+              className="group inline-flex items-center gap-1 text-xs sm:text-sm font-normal text-nx-text2 transition-colors duration-200 hover:text-nx-accent"
             >
               {l.label}
               <ArrowUpRight className="h-3 w-3 opacity-0 transition-opacity group-hover:opacity-100" />

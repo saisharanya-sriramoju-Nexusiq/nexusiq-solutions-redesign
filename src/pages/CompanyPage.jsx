@@ -75,7 +75,7 @@ const VENN_DOTS = [
   { left: 285, top: 820, size: 10, c: "--nx-accent" },
   { left: 715, top: 820, size: 12, c: "--nx-accent-hover" },
 ];
-const tone = (c, a) => `hsl(var(${c}) / ${a})`;
+const tone = (c, a) => `rgb(var(${c}) / ${a})`;
 
 function VennTitle({ title, highlight, accent }) {
   const idx = highlight ? title.lastIndexOf(highlight) : -1;
@@ -126,7 +126,7 @@ function AboutSection({ data }) {
               transition={{ duration: 0.6, delay: i * 0.12, ease: EASE }}
               className={`relative flex flex-col items-center rounded-3xl p-6 text-center sm:p-8 xl:absolute xl:h-[470px] xl:w-[470px] xl:justify-center xl:rounded-full xl:px-[70px] xl:py-12 ${item.position}`}
               style={{
-                background: `radial-gradient(circle at 50% 18%, ${tone(item.c, 0.18)} 0%, hsl(var(--nx-surface) / 0.92) 62%)`,
+                background: `radial-gradient(circle at 50% 18%, ${tone(item.c, 0.18)} 0%, rgb(var(--nx-surface) / 0.92) 62%)`,
                 border: `1px solid ${tone(item.c, 0.4)}`,
                 boxShadow: `0 0 60px -10px ${tone(item.c, 0.3)}, inset 0 0 40px ${tone(item.c, 0.06)}`,
               }}
