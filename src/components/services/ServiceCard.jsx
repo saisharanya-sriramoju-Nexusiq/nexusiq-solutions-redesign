@@ -11,16 +11,16 @@ function CardContent({ s }) {
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex items-start justify-between">
-        <span className="font-mono text-sm font-semibold text-nexus-cyan">{s.num}</span>
-        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-nexus-brand to-nexus-card ring-1 ring-nexus-cyan/25">
-          <Icon className="h-5 w-5 text-white" strokeWidth={1.6} />
+        <span className="font-mono text-sm font-semibold text-nx-accent">{s.num}</span>
+        <span className="nx-tile h-12 w-12">
+          <Icon className="h-5 w-5" strokeWidth={1.6} />
         </span>
       </div>
-      <h3 className="mt-5 font-heading text-xl font-semibold text-white md:text-2xl">{s.title}</h3>
-      <p className="mt-3 text-sm leading-relaxed text-nexus-muted">{s.description}</p>
+      <h3 className="mt-5 font-heading text-xl font-semibold text-nx-text md:text-2xl">{s.title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-nx-text2">{s.description}</p>
       <Link
         to={s.href}
-        className="group/link mt-6 inline-flex items-center gap-1.5 self-start text-sm font-medium text-nexus-cyan"
+        className="group/link mt-6 inline-flex items-center gap-1.5 self-start text-sm font-medium text-nx-accent transition-colors duration-250 hover:text-nx-accent-hover"
       >
         Explore {s.title}
         <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />
@@ -37,7 +37,7 @@ export default function ServiceCard({ s, size = "small" }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.6, ease: EASE }}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card transition-colors duration-300 hover:border-nexus-cyan/40 md:flex-row"
+      className="nx-card group flex flex-col md:flex-row"
     >
       {large ? (
         <>
@@ -46,14 +46,14 @@ export default function ServiceCard({ s, size = "small" }) {
           </div>
           <div className="relative min-h-[240px] md:w-[42%] md:shrink-0">
             <Image src={s.image} fittingType="fill" alt={s.caption} className="absolute inset-0 h-full w-full" />
-            <div className="absolute inset-0 bg-gradient-to-r from-nexus-card via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-r from-nx-surface via-nx-base/20 to-nx-base/30" />
           </div>
         </>
       ) : (
         <>
           <div className="relative h-40 lg:h-44">
             <Image src={s.image} fittingType="fill" alt={s.caption} className="absolute inset-0 h-full w-full" />
-            <div className="absolute inset-0 bg-gradient-to-t from-nexus-card via-transparent to-transparent" />
+            <div className="absolute inset-0 bg-gradient-to-t from-nx-surface via-nx-base/20 to-nx-base/30" />
           </div>
           <div className="flex flex-1 flex-col p-6">
             <CardContent s={s} />

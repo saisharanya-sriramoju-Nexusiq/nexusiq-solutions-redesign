@@ -118,13 +118,13 @@ export default function IndustriesPage() {
     <>
       <PageHero
         eyebrow="INDUSTRIES"
-        title={<>AI built around the <span className="headline-gradient">realities of your industry.</span></>}
+        title={<>AI built around the <span className="nx-gradient-text">realities of your industry.</span></>}
         subtitle="Your processes, information and people shape what AI needs to do. Explore relevant applications across industries and connect them to your organisation’s next priority."
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Industries" }]}
       />
 
       {/* Industries Grid */}
-      <section className="bg-nexus-bg section-pad">
+      <section className="bg-nx-base section-pad">
         <div className="page-container">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {INDUSTRIES.map((ind, i) => {
@@ -136,31 +136,31 @@ export default function IndustriesPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.5, delay: i * 0.06, ease: EASE }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.25)]"
+                  className="nx-card group flex flex-col justify-between p-8"
                 >
                   <div className="relative">
                     <div className="mb-6 flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-nexus-border bg-nexus-surface text-nexus-cyan transition-colors group-hover:border-nexus-cyan/40 group-hover:bg-nexus-cyan/10">
+                      <div className="nx-tile h-12 w-12">
                         <IconComponent className="h-6 w-6" />
                       </div>
-                      <span className="font-mono text-xs font-semibold text-nexus-muted/60 tracking-wider">
+                      <span className="font-mono text-xs font-semibold text-nx-muted tracking-wider">
                         {ind.num}
                       </span>
                     </div>
 
-                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan transition-colors">
+                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-nx-text">
                       {ind.title}
                     </h3>
 
-                    <p className="mt-4 text-sm md:text-base leading-relaxed text-nexus-subtext">
+                    <p className="mt-4 text-sm md:text-base leading-relaxed text-nx-text2">
                       {ind.description}
                     </p>
                   </div>
 
-                  <div className="mt-8 pt-4 border-t border-nexus-border/60">
+                  <div className="mt-8 pt-4 border-t border-nx-accent/[0.16]">
                     <Link
                       to={ind.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-nexus-cyan transition-transform group-hover:translate-x-1"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-nx-accent transition-transform group-hover:translate-x-1"
                     >
                       {ind.cta}
                       <ArrowRight className="h-4 w-4" />

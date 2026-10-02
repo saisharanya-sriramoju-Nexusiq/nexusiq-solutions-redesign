@@ -315,11 +315,11 @@
     transition: transform 250ms ease, border-color 250ms ease, box-shadow 250ms ease;
   }
   .nx-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-4px) !important; /* beats framer-motion's inline transform at rest */
     border-color: hsl(var(--nx-accent) / 0.5);
     box-shadow: 0 0 0 1px hsl(var(--nx-accent) / 0.25), 0 18px 44px -20px hsl(var(--nx-accent) / 0.45);
   }
-  .nx-card-still:hover { transform: none; }
+  .nx-card-still:hover { transform: none !important; }
   .nx-card:focus-visible,
   .nx-btn-primary:focus-visible,
   .nx-btn-secondary:focus-visible {
@@ -400,7 +400,7 @@
   @media (prefers-reduced-motion: reduce) {
     .nx-particle, .nx-flow-line { display: none; }
     .nx-glow-breathe { animation: none; transform: translate(-50%, -50%); }
-    .nx-card, .nx-card:hover { transition: none; transform: none; }
+    .nx-card, .nx-card:hover { transition: none; transform: none !important; }
   }
 }
 
