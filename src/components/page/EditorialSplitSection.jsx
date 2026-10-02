@@ -4,7 +4,7 @@ const EASE = [0.16, 1, 0.3, 1];
 
 export default function EditorialSplitSection({
   id,
-  bg = "bg-nexus-surface",
+  bg = "bg-nx-alt",
   kicker = "",
   title = "Advice informed by implementation experience",
   description = "",
@@ -38,13 +38,13 @@ export default function EditorialSplitSection({
   }
 
   return (
-    <section id={id} className={`relative ${bg} section-pad border-t border-nexus-border/50`}>
+    <section id={id} className={`relative ${bg} section-pad border-t border-nx-accent/[0.16]`}>
       <div className="page-container">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start">
           {/* Left Column: Title & Description */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             {kicker && (
-              <div className="data-label mb-2 !text-nexus-muted uppercase tracking-widest text-[11px] font-semibold">
+              <div className="mb-2 uppercase tracking-widest text-[11px] font-semibold text-nx-text2">
                 {kicker}
               </div>
             )}
@@ -53,7 +53,7 @@ export default function EditorialSplitSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, ease: EASE }}
-              className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-white leading-[1.15]"
+              className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-nx-text leading-[1.15]"
             >
               {title}
             </motion.h2>
@@ -64,7 +64,7 @@ export default function EditorialSplitSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.1, ease: EASE }}
-                className="mt-4 text-xs sm:text-sm md:text-base leading-relaxed text-nexus-subtext max-w-md"
+                className="mt-4 text-xs sm:text-sm md:text-base leading-relaxed text-nx-text2 max-w-md"
               >
                 {resolvedDescription}
               </motion.p>
@@ -79,13 +79,13 @@ export default function EditorialSplitSection({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, ease: EASE }}
-                className="text-xs sm:text-sm text-nexus-muted mb-4 leading-relaxed"
+                className="text-xs sm:text-sm text-nx-text2 mb-4 leading-relaxed"
               >
                 {resolvedIntro}
               </motion.p>
             )}
 
-            <div className="divide-y divide-nexus-border/80 border-y border-nexus-border/80">
+            <div className="divide-y divide-nx-accent/[0.16] border-y border-nx-accent/[0.16]">
               {resolvedQuestions.map((q, idx) => (
                 <motion.div
                   key={idx}
@@ -95,7 +95,7 @@ export default function EditorialSplitSection({
                   transition={{ duration: 0.45, delay: 0.08 * idx, ease: EASE }}
                   className="py-4 sm:py-5"
                 >
-                  <h3 className="font-heading text-lg sm:text-xl md:text-2xl font-medium tracking-tight text-white leading-snug">
+                  <h3 className="font-heading text-lg sm:text-xl md:text-2xl font-medium tracking-tight text-nx-text leading-snug">
                     {q}
                   </h3>
                 </motion.div>
