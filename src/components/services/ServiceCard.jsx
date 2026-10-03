@@ -11,16 +11,16 @@ function CardContent({ s }) {
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex items-start justify-between">
-        <span className="font-mono text-sm font-semibold text-nexus-cyan">{s.num}</span>
-        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-nexus-brand to-nexus-card ring-1 ring-nexus-cyan/25">
-          <Icon className="h-5 w-5 text-white" strokeWidth={1.6} />
+        <span className="font-mono text-sm font-semibold text-nexus-blue">{s.num}</span>
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-nexus-tint">
+          <Icon className="h-5 w-5 text-nexus-blue" strokeWidth={1.6} />
         </span>
       </div>
-      <h3 className="mt-5 font-heading text-xl font-semibold text-white md:text-2xl">{s.title}</h3>
+      <h3 className="mt-5 font-heading text-xl font-semibold text-nexus-navy md:text-2xl">{s.title}</h3>
       <p className="mt-3 text-sm leading-relaxed text-nexus-muted">{s.description}</p>
       <Link
         to={s.href}
-        className="group/link mt-6 inline-flex items-center gap-1.5 self-start text-sm font-medium text-nexus-cyan"
+        className="group/link mt-6 inline-flex items-center gap-1.5 self-start text-sm font-medium text-nexus-blue"
       >
         Explore {s.title}
         <ArrowRight className="h-4 w-4 transition-transform group-hover/link:translate-x-1" />

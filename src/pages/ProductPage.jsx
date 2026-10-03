@@ -34,8 +34,8 @@ export default function ProductPage() {
   if (!product) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 pt-40 text-center">
-        <h1 className="font-heading text-3xl font-semibold text-white">Product not found</h1>
-        <Link to="/products" className="text-nexus-cyan hover:underline">
+        <h1 className="font-heading text-3xl font-semibold text-nexus-navy">Product not found</h1>
+        <Link to="/products" className="text-nexus-blue hover:underline">
           Return to Products
         </Link>
       </div>
@@ -132,13 +132,13 @@ export default function ProductPage() {
                 className="group flex flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all hover:-translate-y-1 hover:border-nexus-cyan/40"
               >
                 <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-nexus-cyan/10 ring-1 ring-nexus-cyan/20">
-                  <PageIcon name={p.icon} className="h-4 w-4 text-nexus-cyan" />
+                  <PageIcon name={p.icon} className="h-4 w-4 text-nexus-blue" />
                 </div>
-                <h3 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan">
+                <h3 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-nexus-navy group-hover:text-nexus-blue">
                   {p.name}
                 </h3>
                 <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-subtext">{p.tagline}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-nexus-subtext group-hover:text-nexus-cyan">
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-nexus-subtext group-hover:text-nexus-blue">
                   Explore {p.name} <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </Link>

@@ -136,11 +136,11 @@ export default function IndustriesPage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-60px" }}
                   transition={{ duration: 0.5, delay: i * 0.06, ease: EASE }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.25)]"
+                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
                 >
                   <div className="relative">
                     <div className="mb-6 flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-nexus-border bg-nexus-surface text-nexus-cyan transition-colors group-hover:border-nexus-cyan/40 group-hover:bg-nexus-cyan/10">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-nexus-border bg-nexus-surface text-nexus-blue transition-colors group-hover:border-nexus-cyan/40 group-hover:bg-nexus-cyan/10">
                         <IconComponent className="h-6 w-6" />
                       </div>
                       <span className="font-mono text-xs font-semibold text-nexus-muted/60 tracking-wider">
@@ -148,7 +148,7 @@ export default function IndustriesPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan transition-colors">
+                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-nexus-navy group-hover:text-nexus-blue transition-colors">
                       {ind.title}
                     </h3>
 
@@ -160,7 +160,7 @@ export default function IndustriesPage() {
                   <div className="mt-8 pt-4 border-t border-nexus-border/60">
                     <Link
                       to={ind.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-nexus-cyan transition-transform group-hover:translate-x-1"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-nexus-blue transition-transform group-hover:translate-x-1"
                     >
                       {ind.cta}
                       <ArrowRight className="h-4 w-4" />

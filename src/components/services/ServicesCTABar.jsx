@@ -8,8 +8,8 @@ export default function ServicesCTABar() {
         <div className="relative overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 lg:p-12">
         <div className="relative flex flex-col items-start gap-8 md:flex-row md:items-center md:justify-between">
           <div className="max-w-xl">
-            <span className="data-label !text-nexus-cyan">YOUR NEXT STEP</span>
-            <h2 className="mt-3 font-heading text-2xl font-bold leading-tight text-white md:text-3xl">
+            <span className="data-label !text-nexus-blue">YOUR NEXT STEP</span>
+            <h2 className="mt-3 font-heading text-2xl font-bold leading-tight text-nexus-navy md:text-3xl">
               Make your next AI move a meaningful one.
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-nexus-muted md:text-base">

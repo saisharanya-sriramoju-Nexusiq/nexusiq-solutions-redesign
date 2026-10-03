@@ -31,15 +31,15 @@ function CaseCard({ c, index }) {
     >
       <Link
         to={`/case-studies/${c.slug}/`}
-        className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_20px_60px_-20px_rgba(31,202,227,0.3)]"
+        className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="data-label !text-nexus-cyan">{c.domain}</span>
+          <span className="data-label !text-nexus-blue">{c.domain}</span>
           <span className="rounded-md border border-nexus-border bg-nexus-bg/60 px-2 py-0.5 text-xs text-nexus-muted">
             Client: {c.client}
           </span>
         </div>
-        <h4 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan">
+        <h4 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-nexus-navy group-hover:text-nexus-blue">
           {c.title}
         </h4>
         <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">
@@ -47,7 +47,7 @@ function CaseCard({ c, index }) {
         </p>
         <div className="mt-6 flex items-center justify-between border-t border-nexus-border/60 pt-4">
           <span className="text-xs font-medium text-nexus-muted">{c.industry}</span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-nexus-subtext group-hover:text-nexus-cyan">
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-nexus-subtext group-hover:text-nexus-blue">
             Read case study <ArrowUpRight className="h-3.5 w-3.5" />
           </span>
         </div>
@@ -93,8 +93,8 @@ export default function CaseStudiesPage() {
     if (!study) {
       return (
         <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 pt-40 text-center">
-          <h1 className="font-heading text-3xl font-semibold text-white">Case study not found</h1>
-          <Link to="/case-studies/" className="text-nexus-cyan hover:underline">
+          <h1 className="font-heading text-3xl font-semibold text-nexus-navy">Case study not found</h1>
+          <Link to="/case-studies/" className="text-nexus-blue hover:underline">
             Return to all case studies
           </Link>
         </div>
@@ -124,15 +124,15 @@ export default function CaseStudiesPage() {
         <div className="page-container space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <Filter className="h-4 w-4 text-nexus-cyan" />
-              <span className="font-heading text-sm font-semibold uppercase tracking-wider text-white">
+              <Filter className="h-4 w-4 text-nexus-blue" />
+              <span className="font-heading text-sm font-semibold uppercase tracking-wider text-nexus-navy">
                 Explore by domain and industry
               </span>
             </div>
             {hasActiveFilters && (
               <button
                 onClick={handleResetFilters}
-                className="inline-flex items-center gap-1.5 rounded-full border border-nexus-border bg-nexus-card px-3 py-1.5 text-xs text-nexus-muted transition-colors hover:border-nexus-cyan/40 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-full border border-nexus-border bg-nexus-card px-3 py-1.5 text-xs text-nexus-muted transition-colors hover:border-nexus-cyan/40 hover:text-nexus-navy"
               >
                 <RotateCcw className="h-3 w-3" />
                 Reset filters
@@ -144,7 +144,7 @@ export default function CaseStudiesPage() {
             {/* Functional Domain Filter */}
             <div>
               <div className="mb-2 flex items-center gap-2 text-xs font-medium text-nexus-muted">
-                <Layers className="h-3.5 w-3.5 text-nexus-cyan" />
+                <Layers className="h-3.5 w-3.5 text-nexus-blue" />
                 <span>Functional domain:</span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -152,8 +152,8 @@ export default function CaseStudiesPage() {
                   onClick={() => setSelectedDomain("All")}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     selectedDomain === "All"
-                      ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-cyan"
-                      : "border border-nexus-border bg-nexus-card text-nexus-muted hover:text-white"
+                      ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-blue"
+                      : "border border-nexus-border bg-nexus-card text-nexus-muted hover:text-nexus-navy"
                   }`}
                 >
                   All domains
@@ -164,8 +164,8 @@ export default function CaseStudiesPage() {
                     onClick={() => setSelectedDomain(domain)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       selectedDomain === domain
-                        ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-cyan"
-                        : "border border-nexus-border bg-nexus-card text-nexus-muted hover:text-white"
+                        ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-blue"
+                        : "border border-nexus-border bg-nexus-card text-nexus-muted hover:text-nexus-navy"
                     }`}
                   >
                     {domain}
@@ -177,7 +177,7 @@ export default function CaseStudiesPage() {
             {/* Industry Filter */}
             <div>
               <div className="mb-2 flex items-center gap-2 text-xs font-medium text-nexus-muted">
-                <Building2 className="h-3.5 w-3.5 text-nexus-cyan" />
+                <Building2 className="h-3.5 w-3.5 text-nexus-blue" />
                 <span>Industry:</span>
               </div>
               <div className="flex flex-wrap gap-2">
@@ -185,8 +185,8 @@ export default function CaseStudiesPage() {
                   onClick={() => setSelectedIndustry("All")}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                     selectedIndustry === "All"
-                      ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-cyan"
-                      : "border border-nexus-border bg-nexus-card text-nexus-muted hover:text-white"
+                      ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-blue"
+                      : "border border-nexus-border bg-nexus-card text-nexus-muted hover:text-nexus-navy"
                   }`}
                 >
                   All industries
@@ -197,8 +197,8 @@ export default function CaseStudiesPage() {
                     onClick={() => setSelectedIndustry(industry)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                       selectedIndustry === industry
-                        ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-cyan"
-                        : "border border-nexus-border bg-nexus-card text-nexus-muted hover:text-white"
+                        ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-blue"
+                        : "border border-nexus-border bg-nexus-card text-nexus-muted hover:text-nexus-navy"
                     }`}
                   >
                     {industry}
@@ -220,7 +220,7 @@ export default function CaseStudiesPage() {
           </div>
         ) : (
           <div className="mx-auto max-w-xl space-y-4 rounded-2xl border border-nexus-border bg-nexus-card p-10 text-center">
-            <h3 className="font-heading text-lg font-semibold text-white">
+            <h3 className="font-heading text-lg font-semibold text-nexus-navy">
               {caseStudiesOverview.emptyState.title}
             </h3>
             <p className="text-sm text-nexus-subtext">
@@ -266,17 +266,17 @@ function CaseStudyDetail({ study }) {
         <div className="flex flex-wrap items-center gap-6 border-t border-nexus-border/60 pt-6 text-sm">
           <div>
             <span className="text-nexus-muted">Client: </span>
-            <span className="font-medium text-white">{study.client}</span>
+            <span className="font-medium text-nexus-navy">{study.client}</span>
           </div>
           <div className="h-4 w-px bg-nexus-border" />
           <div>
             <span className="text-nexus-muted">Domain: </span>
-            <span className="font-medium text-white">{study.domain}</span>
+            <span className="font-medium text-nexus-navy">{study.domain}</span>
           </div>
           <div className="h-4 w-px bg-nexus-border" />
           <div>
             <span className="text-nexus-muted">Industry: </span>
-            <span className="font-medium text-white">{study.industry}</span>
+            <span className="font-medium text-nexus-navy">{study.industry}</span>
           </div>
         </div>
       </PageHero>
@@ -288,28 +288,28 @@ function CaseStudyDetail({ study }) {
             {/* Exactly the 4 copy deck sections */}
             <div className="space-y-8">
               <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">The business need</h3>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">The business need</h3>
                 <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
                   {study.businessNeed}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">The delivered work</h3>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">The delivered work</h3>
                 <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
                   {study.deliveredWork}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">What the engagement demonstrates</h3>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">What the engagement demonstrates</h3>
                 <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
                   {study.demonstrates}
                 </p>
               </div>
 
               <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-white">Applying the approach to your organisation</h3>
+                <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">Applying the approach to your organisation</h3>
                 <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
                   {study.applyingApproach}
                 </p>
@@ -320,7 +320,7 @@ function CaseStudyDetail({ study }) {
             <aside className="space-y-6">
               {study.cta && (
                 <div className="space-y-4 rounded-2xl border border-nexus-cyan/30 bg-nexus-cyan/5 p-6">
-                  <h3 className="font-heading text-base font-semibold text-white">
+                  <h3 className="font-heading text-base font-semibold text-nexus-navy">
                     {study.cta.title}
                   </h3>
                   <p className="text-xs leading-relaxed text-nexus-subtext">

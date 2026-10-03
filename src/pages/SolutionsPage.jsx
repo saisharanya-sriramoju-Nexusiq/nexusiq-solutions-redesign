@@ -120,7 +120,7 @@ export default function SolutionsPage() {
                 >
                   <div>
                     <div className="mb-6 flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-nexus-border bg-nexus-surface text-nexus-cyan transition-colors group-hover:border-nexus-cyan/40 group-hover:bg-nexus-cyan/10">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-nexus-border bg-nexus-surface text-nexus-blue transition-colors group-hover:border-nexus-cyan/40 group-hover:bg-nexus-cyan/10">
                         <IconComponent className="h-6 w-6" />
                       </div>
                       <span className="font-mono text-xs font-semibold text-nexus-muted/60 tracking-wider">
@@ -128,7 +128,7 @@ export default function SolutionsPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan transition-colors">
+                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-nexus-navy group-hover:text-nexus-blue transition-colors">
                       {s.title}
                     </h3>
 
@@ -140,7 +140,7 @@ export default function SolutionsPage() {
                   <div className="mt-8 pt-4 border-t border-nexus-border/60">
                     <Link
                       to={s.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-nexus-cyan transition-transform group-hover:translate-x-1"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-nexus-blue transition-transform group-hover:translate-x-1"
                     >
                       {s.cta}
                       <ArrowRight className="h-4 w-4" />

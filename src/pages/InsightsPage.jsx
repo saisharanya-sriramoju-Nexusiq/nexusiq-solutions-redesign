@@ -42,8 +42,8 @@ export default function InsightsPage() {
                   onClick={() => setSelectedCategory(cat.slug)}
                   className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                     selectedCategory === cat.slug
-                      ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-cyan shadow-[0_0_15px_-3px_rgba(31,202,227,0.3)]"
-                      : "border border-nexus-border bg-nexus-card text-nexus-muted hover:border-nexus-cyan/30 hover:text-white"
+                      ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-blue"
+                      : "border border-nexus-border bg-nexus-card text-nexus-muted hover:border-nexus-cyan/30 hover:text-nexus-navy"
                   }`}
                 >
                   {cat.label}
@@ -57,10 +57,10 @@ export default function InsightsPage() {
       {/* Content Area - Fresh perspectives are on the way */}
       <SectionShell bg="bg-nexus-bg">
         <div className="mx-auto max-w-2xl rounded-2xl border border-nexus-border bg-nexus-card/80 p-8 text-center sm:p-12">
-          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20">
+          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-nexus-cyan/10 text-nexus-blue ring-1 ring-nexus-cyan/20">
             <Sparkles className="h-6 w-6" />
           </div>
-          <h2 className="font-heading text-2xl font-semibold text-white sm:text-3xl">
+          <h2 className="font-heading text-2xl font-semibold text-nexus-navy sm:text-3xl">
             {insightsOverview.emptyState.title}
           </h2>
           <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-nexus-subtext">
