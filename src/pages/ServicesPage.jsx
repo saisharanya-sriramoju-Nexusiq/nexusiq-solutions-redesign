@@ -71,13 +71,13 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="OUR SERVICES"
-        title={<>Five services. One direction for your <span className="nx-gradient-text">AI transformation.</span></>}
+        title={<>Five services. One direction for your <span className="headline-gradient">AI transformation.</span></>}
         subtitle="Build the capability your business needs—from the first strategic decision to the application, team and technology behind delivery."
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Services" }]}
       />
 
       {/* Bento grid */}
-      <section className="bg-nx-base section-pad">
+      <section className="bg-nexus-bg section-pad">
         <div className="page-container">
           <div className="grid gap-6 md:grid-cols-2">
             {SERVICES.slice(0, 2).map((s) => (

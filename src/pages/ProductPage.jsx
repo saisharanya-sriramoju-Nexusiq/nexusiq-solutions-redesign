@@ -34,8 +34,8 @@ export default function ProductPage() {
   if (!product) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 pt-40 text-center">
-        <h1 className="font-heading text-3xl font-semibold text-nx-text">Product not found</h1>
-        <Link to="/products" className="text-nx-accent hover:underline">
+        <h1 className="font-heading text-3xl font-semibold text-white">Product not found</h1>
+        <Link to="/products" className="text-nexus-cyan hover:underline">
           Return to Products
         </Link>
       </div>
@@ -60,10 +60,10 @@ export default function ProductPage() {
 
       {/* Intro text sections if present (e.g. FlowGenAI regression testing) */}
       {product.introSections && product.introSections.map((sec, i) => (
-        <SectionShell key={i} bg="bg-nx-base" title={sec.title}>
+        <SectionShell key={i} bg="bg-nexus-bg" title={sec.title}>
           <div className="max-w-3xl space-y-4">
             {sec.paragraphs.map((p, pIdx) => (
-              <p key={pIdx} className="text-base leading-relaxed text-nx-text2 sm:text-lg">
+              <p key={pIdx} className="text-base leading-relaxed text-nexus-subtext sm:text-lg">
                 {p}
               </p>
             ))}
@@ -74,7 +74,7 @@ export default function ProductPage() {
       {/* Capabilities */}
       {product.capabilities && product.capabilities.length > 0 && (
         <SectionShell
-          bg={product.introSections ? "bg-nx-alt" : "bg-nx-base"}
+          bg={product.introSections ? "bg-nexus-surface" : "bg-nexus-bg"}
           title={product.capabilitiesTitle || "Capabilities"}
         >
           <CapabilityGrid items={product.capabilities} columns={product.capabilities.length > 3 ? 2 : 3} />
@@ -84,7 +84,7 @@ export default function ProductPage() {
       {/* Process / Workflow */}
       {product.process && product.process.length > 0 && (
         <SectionShell
-          bg="bg-nx-alt"
+          bg="bg-nexus-surface"
           title={product.processTitle || "Workflow"}
         >
           <ProcessSection items={product.process} />
@@ -93,10 +93,10 @@ export default function ProductPage() {
 
       {/* Additional Text Sections */}
       {product.textSections && product.textSections.map((sec, i) => (
-        <SectionShell key={i} bg={i % 2 === 0 ? "bg-nx-base" : "bg-nx-alt"} title={sec.title}>
+        <SectionShell key={i} bg={i % 2 === 0 ? "bg-nexus-bg" : "bg-nexus-surface"} title={sec.title}>
           <div className="max-w-3xl space-y-4">
             {sec.paragraphs.map((p, pIdx) => (
-              <p key={pIdx} className="text-base leading-relaxed text-nx-text2 sm:text-lg">
+              <p key={pIdx} className="text-base leading-relaxed text-nexus-subtext sm:text-lg">
                 {p}
               </p>
             ))}
@@ -121,7 +121,7 @@ export default function ProductPage() {
       )}
 
       {/* Other Products */}
-      <SectionShell bg="bg-nx-base" kicker="Products" title="Other NexusIQ platforms">
+      <SectionShell bg="bg-nexus-bg" kicker="Products" title="Other NexusIQ platforms">
         <div className="grid gap-6 md:grid-cols-2">
           {products
             .filter((p) => p.slug !== product.slug)
@@ -129,16 +129,16 @@ export default function ProductPage() {
               <Link
                 key={p.slug}
                 to={`/products/${p.slug}`}
-                className="nx-card group flex flex-col p-6"
+                className="group flex flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all hover:-translate-y-1 hover:border-nexus-cyan/40"
               >
-                <div className="nx-tile h-10 w-10">
-                  <PageIcon name={p.icon} className="h-4 w-4" />
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-nexus-cyan/10 ring-1 ring-nexus-cyan/20">
+                  <PageIcon name={p.icon} className="h-4 w-4 text-nexus-cyan" />
                 </div>
-                <h3 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-nx-text">
+                <h3 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white group-hover:text-nexus-cyan">
                   {p.name}
                 </h3>
-                <p className="mt-2 text-sm md:text-base leading-relaxed text-nx-text2">{p.tagline}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-nx-accent">
+                <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-subtext">{p.tagline}</p>
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-nexus-subtext group-hover:text-nexus-cyan">
                   Explore {p.name} <ArrowUpRight className="h-3.5 w-3.5" />
                 </span>
               </Link>

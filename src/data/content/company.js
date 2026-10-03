@@ -22,7 +22,6 @@ export const company = {
       },
       {
         title: "Experience that connects advice and implementation",
-        highlight: "connects",
         paragraphs: [
           "Our work spans enterprise knowledge, document automation, customer workflows, predictive applications, data quality and computer vision. We build our own products and deliver corporate technology programmes.",
           "That combination connects the technology you implement with the people who will build and use it.",
@@ -30,7 +29,6 @@ export const company = {
       },
       {
         title: "How we work",
-        highlight: "work",
         paragraphs: [
           "We work with startups, mid-sized companies, enterprises and GCCs, with a market focus on India, the United States and the Middle East.",
           "Start with the business goal, then define a scope and delivery approach that fits your organisation.",

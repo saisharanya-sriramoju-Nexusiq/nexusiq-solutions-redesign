@@ -44,19 +44,6 @@ module.exports = {
                 border: 'var(--border)',
                 input: 'var(--input)',
                 ring: 'hsl(var(--ring))',
-                nx: {
-                    base: 'rgb(var(--nx-base) / <alpha-value>)',
-                    alt: 'rgb(var(--nx-alt) / <alpha-value>)',
-                    surface: 'rgb(var(--nx-surface) / <alpha-value>)',
-                    elevated: 'rgb(var(--nx-elevated) / <alpha-value>)',
-                    brand: 'rgb(var(--nx-brand) / <alpha-value>)',
-                    accent: 'rgb(var(--nx-accent) / <alpha-value>)',
-                    'accent-hover': 'rgb(var(--nx-accent-hover) / <alpha-value>)',
-                    'accent-deep': 'rgb(var(--nx-accent-deep) / <alpha-value>)',
-                    text: 'rgb(var(--nx-text) / <alpha-value>)',
-                    text2: 'rgb(var(--nx-text-2) / <alpha-value>)',
-                    muted: 'rgb(var(--nx-muted) / <alpha-value>)',
-                },
                 nexus: {
                     bg: 'hsl(var(--navy-base))',
                     surface: 'hsl(var(--navy-surface))',
@@ -88,17 +75,6 @@ module.exports = {
                     border: 'hsl(var(--sidebar-border))',
                     ring: 'hsl(var(--sidebar-ring))'
                 }
-            },
-            boxShadow: {
-                'nx-glow': '0 0 0 1px rgb(var(--nx-accent) / 0.3), 0 18px 44px -20px rgb(var(--nx-accent) / 0.45)',
-                'nx-focus': '0 0 40px rgb(var(--nx-accent) / 0.5), 0 0 80px rgb(var(--nx-accent) / 0.18)',
-                'nx-card': '0 8px 30px -12px rgb(var(--nx-base) / 0.9)',
-                'nx-line': '0 0 12px rgb(var(--nx-accent) / 0.8)',
-                glow: '0 0 24px -2px rgb(var(--nx-accent) / 0.4)',
-                'glow-sm': '0 0 16px -2px rgb(var(--nx-accent) / 0.3)',
-                'glow-lg': '0 20px 60px -20px rgb(var(--nx-accent) / 0.35)',
-                mega: '0 24px 80px -12px rgb(var(--nx-base) / 0.9), 0 -10px 30px -8px rgb(var(--nx-accent) / 0.2)',
-                nav: '0 8px 30px rgb(var(--nx-base) / 0.5)',
             },
             fontFamily: {
                 gotham: ['Gotham', 'system-ui', 'sans-serif'],

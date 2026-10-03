@@ -21,13 +21,13 @@ const STYLES = `
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 
-  --foreground: rgb(var(--nx-text));
-  --background: rgb(var(--nx-base));
-  --primary: rgb(var(--nx-accent));
-  --secondary: rgb(var(--nx-accent-deep));
+  --foreground: #F8FAFC;
+  --background: #030B24;
+  --primary: #1FCAE3;
+  --secondary: #2291E2;
   --destructive: #EF4444;
-  --border: rgb(var(--nx-accent) / 0.16);
-  --muted-foreground: rgb(var(--nx-text-2));
+  --border: rgba(255, 255, 255, 0.12);
+  --muted-foreground: #94A3B8;
   
   /* Dynamic Variables using standard shadcn/tailwind v4 tokens */
   --pill-bg-1: color-mix(in oklch, var(--foreground) 5%, transparent);
@@ -78,8 +78,8 @@ const STYLES = `
   background-image: 
     linear-gradient(to right, color-mix(in oklch, var(--foreground) 3%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklch, var(--foreground) 3%, transparent) 1px, transparent 1px);
-  mask-image: linear-gradient(to bottom, transparent, rgb(var(--nx-base)) 30%, rgb(var(--nx-base)) 70%, transparent);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, rgb(var(--nx-base)) 30%, rgb(var(--nx-base)) 70%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 30%, black 70%, transparent);
 }
 
 /* Theme-adaptive Aurora Glow */
@@ -234,7 +234,7 @@ const MarqueeRow = ({ items = DefaultMarqueeItems }: { items?: string[] }) => (
     {items.map((item, idx) => (
       <React.Fragment key={idx}>
         <span>{item}</span>
-        <span className={idx % 2 === 0 ? "text-nx-accent" : "text-nx-accent-deep"}>✦</span>
+        <span className={idx % 2 === 0 ? "text-primary/70 text-cyan-400" : "text-secondary/70 text-blue-400"}>✦</span>
       </React.Fragment>
     ))}
   </div>
@@ -371,9 +371,9 @@ export function CinematicFooter({
           <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 mt-16 sm:mt-20 w-full max-w-5xl mx-auto text-center">
             {/* Optional Eyebrow / Pill Badge */}
             {eyebrow && (
-              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 shadow-glow-sm">
-                <span className="h-2 w-2 rounded-full bg-nx-accent animate-pulse" />
-                <span className="text-xs font-bold uppercase tracking-widest text-nx-accent-hover">
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 shadow-[0_0_16px_rgba(31,202,227,0.2)]">
+                <span className="h-2 w-2 rounded-full bg-cyan-400 animate-pulse" />
+                <span className="text-xs font-bold uppercase tracking-widest text-cyan-300">
                   {eyebrow}
                 </span>
               </div>
@@ -416,10 +416,10 @@ export function CinematicFooter({
                   <MagneticButton
                     as="a"
                     href={buttonHref}
-                    className="footer-glass-pill px-8 sm:px-12 py-4 sm:py-5 rounded-full text-foreground font-bold text-base md:text-lg flex items-center gap-3 group bg-gradient-to-r from-nx-accent/20 to-nx-accent-deep/20 border-nx-accent/40 hover:border-nx-accent shadow-glow transition-all"
+                    className="footer-glass-pill px-8 sm:px-12 py-4 sm:py-5 rounded-full text-foreground font-bold text-base md:text-lg flex items-center gap-3 group bg-gradient-to-r from-cyan-500/20 to-blue-500/20 border-cyan-400/40 hover:border-cyan-400 shadow-[0_0_30px_rgba(31,202,227,0.3)] transition-all"
                   >
                     <span>{buttonText}</span>
-                    <svg className="w-5 h-5 text-nx-accent-hover group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 text-cyan-300 group-hover:translate-x-1.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                   </MagneticButton>

@@ -29,10 +29,10 @@ export default function InsightsPage() {
       />
 
       {/* Resource Categories Filter Bar */}
-      <section className="border-b border-nx-accent/[0.16] bg-nx-alt py-6">
+      <section className="border-b border-nexus-border bg-nexus-surface/50 py-6">
         <div className="page-container">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <span className="font-heading text-xs font-semibold uppercase tracking-wider text-nx-text2 shrink-0">
+            <span className="font-heading text-xs font-semibold uppercase tracking-wider text-nexus-muted shrink-0">
               Resource categories:
             </span>
             <div className="flex flex-wrap gap-2">
@@ -40,10 +40,10 @@ export default function InsightsPage() {
                 <button
                   key={cat.slug}
                   onClick={() => setSelectedCategory(cat.slug)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all duration-250 ${
+                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                     selectedCategory === cat.slug
-                      ? "border border-nx-accent bg-nx-accent text-nx-base shadow-nx-glow"
-                      : "border border-nx-accent/[0.16] bg-nx-surface text-nx-text2 hover:border-nx-accent/50 hover:text-nx-text"
+                      ? "border border-nexus-cyan/60 bg-nexus-cyan/15 text-nexus-cyan shadow-[0_0_15px_-3px_rgba(31,202,227,0.3)]"
+                      : "border border-nexus-border bg-nexus-card text-nexus-muted hover:border-nexus-cyan/30 hover:text-white"
                   }`}
                 >
                   {cat.label}
@@ -55,21 +55,21 @@ export default function InsightsPage() {
       </section>
 
       {/* Content Area - Fresh perspectives are on the way */}
-      <SectionShell bg="bg-nx-base">
-        <div className="mx-auto max-w-2xl rounded-2xl border border-nx-accent/[0.16] bg-nx-surface p-8 text-center sm:p-12">
-          <div className="nx-tile mx-auto mb-5 h-12 w-12 !rounded-2xl">
+      <SectionShell bg="bg-nexus-bg">
+        <div className="mx-auto max-w-2xl rounded-2xl border border-nexus-border bg-nexus-card/80 p-8 text-center sm:p-12">
+          <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20">
             <Sparkles className="h-6 w-6" />
           </div>
-          <h2 className="font-heading text-2xl font-semibold text-nx-text sm:text-3xl">
+          <h2 className="font-heading text-2xl font-semibold text-white sm:text-3xl">
             {insightsOverview.emptyState.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-nx-text2">
+          <p className="mx-auto mt-4 max-w-lg text-base leading-relaxed text-nexus-subtext">
             {insightsOverview.emptyState.description}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link
               to={insightsOverview.emptyState.buttonHref}
-              className="nx-btn-primary inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm"
+              className="btn-aurora inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium"
             >
               {insightsOverview.emptyState.buttonText}
               <ArrowRight className="h-4 w-4" />

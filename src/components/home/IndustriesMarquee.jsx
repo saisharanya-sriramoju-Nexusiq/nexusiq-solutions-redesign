@@ -91,9 +91,9 @@ export default function IndustriesMarquee({
       className={`relative ${className}`}
       style={{
         maskImage:
-          "linear-gradient(to right, transparent 0, rgb(var(--nx-base)) 56px, rgb(var(--nx-base)) calc(100% - 56px), transparent 100%)",
+          "linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%)",
         WebkitMaskImage:
-          "linear-gradient(to right, transparent 0, rgb(var(--nx-base)) 56px, rgb(var(--nx-base)) calc(100% - 56px), transparent 100%)",
+          "linear-gradient(to right, transparent 0, #000 56px, #000 calc(100% - 56px), transparent 100%)",
       }}
     >
       <motion.div

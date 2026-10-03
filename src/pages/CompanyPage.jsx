@@ -60,118 +60,48 @@ export default function CompanyPage() {
   );
 }
 
-// Venn layout (xl+): 1000x790 canvas, 470px circles. Below xl the circles become stacked cards.
-// `c` is a theme-token HSL variable, so every circle colour comes from the palette.
-const VENN_ITEMS = [
-  { c: "--nx-accent", accent: "text-nx-accent", position: "xl:left-[265px] xl:top-0 xl:z-30" },
-  { c: "--nx-accent-hover", accent: "text-nx-accent-hover", position: "xl:left-[50px] xl:top-[320px] xl:z-20" },
-  { c: "--nx-accent", accent: "text-nx-accent", position: "xl:left-[480px] xl:top-[320px] xl:z-10" },
-];
-
-// Dots sitting on the dashed orbit ring (centre 500,448 / radius 430)
-const VENN_DOTS = [
-  { left: 196, top: 144, size: 12, c: "--nx-accent" },
-  { left: 804, top: 144, size: 8, c: "--nx-accent-hover" },
-  { left: 285, top: 820, size: 10, c: "--nx-accent" },
-  { left: 715, top: 820, size: 12, c: "--nx-accent-hover" },
-];
-const tone = (c, a) => `rgb(var(${c}) / ${a})`;
-
-function VennTitle({ title, highlight, accent }) {
-  const idx = highlight ? title.lastIndexOf(highlight) : -1;
-  if (idx === -1) return title;
-  return (
-    <>
-      {title.slice(0, idx)}
-      <span className={accent}>{highlight}</span>
-      {title.slice(idx + highlight.length)}
-    </>
-  );
-}
-
 function AboutSection({ data }) {
   return (
-    <SectionShell bg="bg-nx-base">
-      <div className="relative grid gap-5 md:grid-cols-3 xl:mx-auto xl:mb-24 xl:block xl:h-[790px] xl:w-[1000px]">
-        {/* Decorative orbit, inner rings and glow (xl only) */}
-        <div className="pointer-events-none absolute inset-0 hidden xl:block" aria-hidden="true">
-          <div className="absolute left-[200px] top-[150px] h-[600px] w-[600px] rounded-full bg-nx-accent/10 blur-3xl" />
-          <div className="absolute left-[70px] top-[18px] h-[860px] w-[860px] rounded-full border border-dashed border-nx-accent/20" />
-          <div className="absolute left-[340px] top-[288px] h-[320px] w-[320px] rounded-full border border-nx-accent/10" />
-          <div className="absolute left-[400px] top-[348px] h-[200px] w-[200px] rounded-full border border-nx-accent/10" />
-          {VENN_DOTS.map((d, i) => (
-            <span
-              key={i}
-              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full"
-              style={{
-                left: d.left,
-                top: d.top,
-                width: d.size,
-                height: d.size,
-                background: tone(d.c, 1),
-                boxShadow: `0 0 14px ${tone(d.c, 0.8)}`,
-              }}
-            />
-          ))}
-        </div>
-
-        {data.sections.map((sec, i) => {
-          const item = VENN_ITEMS[i % VENN_ITEMS.length];
-          return (
+    <>
+      <SectionShell bg="bg-nexus-bg">
+        <div className="space-y-6 max-w-3xl">
+          {data.sections.map((sec, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, scale: 0.92 }}
-              whileInView={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.6, delay: i * 0.12, ease: EASE }}
-              className={`relative flex flex-col items-center rounded-3xl p-6 text-center sm:p-8 xl:absolute xl:h-[470px] xl:w-[470px] xl:justify-center xl:rounded-full xl:px-[70px] xl:py-12 ${item.position}`}
-              style={{
-                background: `radial-gradient(circle at 50% 18%, ${tone(item.c, 0.18)} 0%, rgb(var(--nx-surface) / 0.92) 62%)`,
-                border: `1px solid ${tone(item.c, 0.4)}`,
-                boxShadow: `0 0 60px -10px ${tone(item.c, 0.3)}, inset 0 0 40px ${tone(item.c, 0.06)}`,
-              }}
+              transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
+              className="rounded-xl border border-nexus-border bg-nexus-card/70 p-5 sm:p-6"
             >
-              <div
-                className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full font-heading text-xl font-bold ${item.accent}`}
-                style={{
-                  background: tone(item.c, 0.12),
-                  border: `1px solid ${tone(item.c, 0.4)}`,
-                  boxShadow: `0 0 20px ${tone(item.c, 0.25)}`,
-                }}
-              >
-                {String(i + 1).padStart(2, "0")}
-              </div>
-              <h2 className="mt-4 font-heading text-lg font-bold leading-snug text-nx-text text-balance sm:text-xl xl:text-2xl">
-                <VennTitle title={sec.title} highlight={sec.highlight} accent={item.accent} />
-              </h2>
-              <span className="mt-3 h-0.5 w-10 rounded-full" style={{ background: tone(item.c, 1) }} />
-              <div className="mt-4 space-y-3 text-left">
+              <h2 className="font-heading text-lg sm:text-xl font-semibold text-white">{sec.title}</h2>
+              <div className="mt-3 space-y-3">
                 {sec.paragraphs.map((p, pIdx) => (
-                  <p key={pIdx} className="text-xs leading-relaxed text-nx-text2 sm:text-sm">
+                  <p key={pIdx} className="text-xs sm:text-sm leading-relaxed text-nexus-subtext">
                     {p}
                   </p>
                 ))}
               </div>
             </motion.div>
-          );
-        })}
-      </div>
-    </SectionShell>
+          ))}
+        </div>
+      </SectionShell>
+    </>
   );
 }
 
 function LeadershipSection({ data }) {
   return (
-    <SectionShell bg="bg-nx-base">
-      <div className="max-w-3xl rounded-2xl border border-nx-accent/[0.16] bg-nx-surface p-8 sm:p-10">
-        <h2 className="font-heading text-xl font-semibold text-nx-text sm:text-2xl">{data.content.title}</h2>
-        <p className="mt-4 text-base leading-relaxed text-nx-text2 sm:text-lg">
+    <SectionShell bg="bg-nexus-bg">
+      <div className="max-w-3xl rounded-2xl border border-nexus-border bg-nexus-card/80 p-8 sm:p-10">
+        <h2 className="font-heading text-xl font-semibold text-white sm:text-2xl">{data.content.title}</h2>
+        <p className="mt-4 text-base leading-relaxed text-nexus-subtext sm:text-lg">
           {data.content.description}
         </p>
         <div className="mt-8">
           <Link
             to={data.content.ctaHref}
-            className="nx-btn-primary inline-flex items-center gap-2 rounded-xl px-7 py-3 text-sm"
+            className="btn-aurora inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium"
           >
             {data.content.ctaText}
             <ArrowRight className="h-4 w-4" />
@@ -185,26 +115,26 @@ function LeadershipSection({ data }) {
 function CareersSection({ data }) {
   return (
     <>
-      <SectionShell bg="bg-nx-base" kicker="Openings" title={data.emptyNotice.title}>
-        <div className="rounded-2xl border border-nx-accent/[0.16] bg-nx-surface p-8 max-w-3xl">
-          <h3 className="font-heading text-lg font-medium text-nx-text">{data.emptyNotice.subtitle}</h3>
-          <p className="mt-3 text-base text-nx-text2">{data.emptyNotice.message}</p>
+      <SectionShell bg="bg-nexus-bg" kicker="Openings" title={data.emptyNotice.title}>
+        <div className="rounded-2xl border border-nexus-border bg-nexus-card/60 p-8 max-w-3xl">
+          <h3 className="font-heading text-lg font-medium text-white">{data.emptyNotice.subtitle}</h3>
+          <p className="mt-3 text-base text-nexus-subtext">{data.emptyNotice.message}</p>
         </div>
       </SectionShell>
 
-      <SectionShell bg="bg-nx-alt" kicker="Opportunities" title={data.submission.title}>
+      <SectionShell bg="bg-nexus-surface" kicker="Opportunities" title={data.submission.title}>
         <div className="max-w-2xl">
-          <p className="text-lg leading-relaxed text-nx-text2">{data.submission.description}</p>
+          <p className="text-lg leading-relaxed text-nexus-subtext">{data.submission.description}</p>
           <div className="mt-8">
             <Link
               to={data.submission.buttonHref}
-              className="nx-btn-primary inline-flex items-center gap-2 rounded-xl px-7 py-3 text-sm"
+              className="btn-aurora inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium"
             >
               {data.submission.buttonText}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <p className="mt-3 text-xs text-nx-text2">{data.submission.supportingText}</p>
+          <p className="mt-3 text-xs text-nexus-muted">{data.submission.supportingText}</p>
         </div>
       </SectionShell>
     </>
@@ -214,7 +144,7 @@ function CareersSection({ data }) {
 function PartnersSection({ data }) {
   return (
     <>
-      <SectionShell bg="bg-nx-base" kicker="Collaboration" title="Areas of partnership">
+      <SectionShell bg="bg-nexus-bg" kicker="Collaboration" title="Areas of partnership">
         <div className="grid gap-6 md:grid-cols-3">
           {data.collaborations.map((c, i) => (
             <motion.div
@@ -223,25 +153,25 @@ function PartnersSection({ data }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1, ease: EASE }}
-              className="nx-card group p-6"
+              className="rounded-2xl border border-nexus-border bg-nexus-card p-6"
             >
-              <div className="nx-tile h-12 w-12">
-                <PageIcon name={c.icon} className="h-5 w-5 text-nx-accent" />
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-nexus-cyan/10 ring-1 ring-nexus-cyan/20">
+                <PageIcon name={c.icon} className="h-5 w-5 text-nexus-cyan" />
               </div>
-              <h3 className="mt-5 font-heading text-lg font-semibold text-nx-text">{c.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-nx-text2">{c.description}</p>
+              <h3 className="mt-5 font-heading text-lg font-semibold text-white">{c.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-nexus-subtext">{c.description}</p>
             </motion.div>
           ))}
         </div>
       </SectionShell>
 
-      <SectionShell bg="bg-nx-alt" kicker="Connect" title={data.cta.title}>
+      <SectionShell bg="bg-nexus-surface" kicker="Connect" title={data.cta.title}>
         <div className="max-w-2xl">
-          <p className="text-lg leading-relaxed text-nx-text2">{data.cta.description}</p>
+          <p className="text-lg leading-relaxed text-nexus-subtext">{data.cta.description}</p>
           <div className="mt-8">
             <Link
               to={data.cta.buttonHref}
-              className="nx-btn-primary inline-flex items-center gap-2 rounded-xl px-7 py-3 text-sm"
+              className="btn-aurora inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium"
             >
               {data.cta.buttonText}
               <ArrowRight className="h-4 w-4" />
@@ -314,12 +244,12 @@ function ContactSection({ data }) {
   };
 
   return (
-    <SectionShell bg="bg-nx-base">
+    <SectionShell bg="bg-nexus-bg">
       <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
         {/* Form */}
-        <div className="rounded-2xl border border-nx-accent/[0.16] bg-nx-surface p-6 sm:p-8">
-          <div className="mb-2 text-xs uppercase tracking-[0.18em] text-nx-text2">Let&apos;s talk</div>
-          <h2 className="font-heading text-xl font-semibold text-nx-text sm:text-2xl mb-6">
+        <div className="rounded-2xl border border-nexus-border bg-nexus-card p-6 sm:p-8">
+          <div className="data-label mb-2">Let&apos;s talk</div>
+          <h2 className="font-heading text-xl font-semibold text-white sm:text-2xl mb-6">
             Give your next step a clear direction.
           </h2>
 
@@ -329,9 +259,9 @@ function ContactSection({ data }) {
               animate={{ opacity: 1, scale: 1 }}
               className="py-8 text-center space-y-4"
             >
-              <CheckCircle2 className="mx-auto h-12 w-12 text-nx-accent" />
-              <h3 className="font-heading text-xl font-semibold text-nx-text">Your enquiry has been saved.</h3>
-              <p className="text-nx-text2 max-w-md mx-auto text-sm leading-relaxed">
+              <CheckCircle2 className="mx-auto h-12 w-12 text-nexus-cyan" />
+              <h3 className="font-heading text-xl font-semibold text-white">Your enquiry has been saved.</h3>
+              <p className="text-nexus-subtext max-w-md mx-auto text-sm leading-relaxed">
                 Thank you for sharing your requirements. Your details are ready for the NexusIQ team to review.
               </p>
               <button
@@ -350,7 +280,7 @@ function ContactSection({ data }) {
                     goal: ""
                   });
                 }}
-                className="mt-4 inline-flex items-center gap-2 nx-btn-secondary rounded-xl px-6 py-2.5 text-sm font-medium"
+                className="mt-4 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/40 bg-nexus-cyan/10 px-6 py-2.5 text-sm font-medium text-nexus-cyan hover:bg-nexus-cyan/20"
               >
                 Send another enquiry
               </button>
@@ -358,16 +288,16 @@ function ContactSection({ data }) {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-text2">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-muted">
                   What would you like to discuss? *
                 </label>
                 <select
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-3 text-sm text-nx-text focus:border-nx-accent focus:outline-none"
+                  className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-3 text-sm text-white focus:border-nexus-cyan/50 focus:outline-none"
                 >
                   {data.formOptions.map((opt) => (
-                    <option key={opt} value={opt} className="bg-nx-surface text-nx-text">
+                    <option key={opt} value={opt} className="bg-nexus-card text-white">
                       {opt}
                     </option>
                   ))}
@@ -376,7 +306,7 @@ function ContactSection({ data }) {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-text2">
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-muted">
                     Full name *
                   </label>
                   <input
@@ -385,11 +315,11 @@ function ContactSection({ data }) {
                     placeholder="Your name"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-3 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                    className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-3 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-text2">
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-muted">
                     {isCareers ? "Email *" : "Work email *"}
                   </label>
                   <input
@@ -398,14 +328,14 @@ function ContactSection({ data }) {
                     placeholder={isCareers ? "you@email.com" : "you@company.com"}
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-3 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                    className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-3 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-text2">
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-muted">
                     {isCareers ? "Area of expertise / role interest *" : "Company or organisation *"}
                   </label>
                   <input
@@ -414,11 +344,11 @@ function ContactSection({ data }) {
                     placeholder={isCareers ? "e.g. AI Engineering, ML, Data" : "Company name"}
                     value={formData.org}
                     onChange={(e) => setFormData({ ...formData, org: e.target.value })}
-                    className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-3 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                    className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-3 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-text2">
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-muted">
                     Country or region
                   </label>
                   <input
@@ -426,13 +356,13 @@ function ContactSection({ data }) {
                     placeholder="e.g. India, United States, UAE"
                     value={formData.country}
                     onChange={(e) => setFormData({ ...formData, country: e.target.value })}
-                    className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-3 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                    className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-3 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-text2">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-muted">
                   Phone number (optional)
                 </label>
                 <input
@@ -440,15 +370,15 @@ function ContactSection({ data }) {
                   placeholder="+1 (555) 000-0000"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-3 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                  className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-3 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                 />
               </div>
 
               {/* Training fields */}
               {isTraining && (
-                <div className="grid gap-4 sm:grid-cols-2 rounded-xl border border-nx-accent/[0.16] bg-nx-elevated/40 p-4">
+                <div className="grid gap-4 sm:grid-cols-2 rounded-xl border border-nexus-cyan/20 bg-nexus-cyan/5 p-4">
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-accent">
+                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-cyan">
                       Number of participants
                     </label>
                     <input
@@ -456,11 +386,11 @@ function ContactSection({ data }) {
                       placeholder="e.g. 30, 60, 200"
                       value={formData.participants}
                       onChange={(e) => setFormData({ ...formData, participants: e.target.value })}
-                      className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-2.5 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                      className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-2.5 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-accent">
+                    <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-cyan">
                       Training topic
                     </label>
                     <input
@@ -468,7 +398,7 @@ function ContactSection({ data }) {
                       placeholder="e.g. Generative AI, MLOps, PySpark"
                       value={formData.trainingTopic}
                       onChange={(e) => setFormData({ ...formData, trainingTopic: e.target.value })}
-                      className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-2.5 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                      className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-2.5 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                     />
                   </div>
                 </div>
@@ -476,8 +406,8 @@ function ContactSection({ data }) {
 
               {/* Careers field */}
               {isCareers && (
-                <div className="rounded-xl border border-nx-accent/[0.16] bg-nx-elevated/40 p-4">
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-accent">
+                <div className="rounded-xl border border-nexus-cyan/20 bg-nexus-cyan/5 p-4">
+                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-cyan">
                     CV or portfolio link
                   </label>
                   <input
@@ -485,13 +415,13 @@ function ContactSection({ data }) {
                     placeholder="https://linkedin.com/in/... or portfolio URL"
                     value={formData.cvLink}
                     onChange={(e) => setFormData({ ...formData, cvLink: e.target.value })}
-                    className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-2.5 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                    className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-2.5 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                   />
                 </div>
               )}
 
               <div>
-                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nx-text2">
+                <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-nexus-muted">
                   {isCareers ? "Tell us about your experience *" : "What would you like to achieve? *"}
                 </label>
                 <textarea
@@ -506,7 +436,7 @@ function ContactSection({ data }) {
                       ? "Share your background, recent projects and the type of role you are seeking…"
                       : "Briefly describe your goal, current challenge and any important timeline…"
                   }
-                  className="w-full rounded-xl border border-nx-accent/[0.16] bg-nx-base px-4 py-3 text-sm text-nx-text placeholder:text-nx-muted focus:border-nx-accent focus:outline-none"
+                  className="w-full rounded-xl border border-nexus-border bg-nexus-bg px-4 py-3 text-sm text-white placeholder:text-nexus-muted/60 focus:border-nexus-cyan/50 focus:outline-none"
                 />
               </div>
 
@@ -514,19 +444,19 @@ function ContactSection({ data }) {
                 <button
                   type="submit"
                   disabled={status === "submitting"}
-                  className="nx-btn-primary group inline-flex w-full items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm disabled:opacity-50 sm:w-auto"
+                  className="btn-aurora group inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium disabled:opacity-50 sm:w-auto"
                 >
                   {status === "submitting" ? "Saving your enquiry…" : getButtonText()}
                   <Send className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
                 {topic === "FlowGenAI MVP Demo" && (
-                  <p className="mt-2 text-xs text-nx-text2">
+                  <p className="mt-2 text-xs text-nexus-muted">
                     FlowGenAI is an MVP in development. Demo covers currently supported workflows.
                   </p>
                 )}
               </div>
 
-              <p className="text-xs text-nx-text2 leading-relaxed pt-2 border-t border-nx-accent/[0.16]">
+              <p className="text-xs text-nexus-muted leading-relaxed pt-2 border-t border-nexus-border/40">
                 We store the information you provide to respond to your enquiry. Please do not include passwords or confidential business data. Read the enquiry privacy notice.
               </p>
             </form>
@@ -535,49 +465,49 @@ function ContactSection({ data }) {
 
         {/* Informational sidebar from document */}
         <div className="space-y-6">
-          <div className="rounded-2xl border border-nx-accent/[0.16] bg-nx-surface p-6">
-            <div className="flex items-center gap-2 text-nx-accent mb-3">
+          <div className="rounded-2xl border border-nexus-border bg-nexus-card p-6">
+            <div className="flex items-center gap-2 text-nexus-cyan mb-3">
               <Globe2 className="h-5 w-5" />
               <div className="text-xs font-semibold uppercase tracking-wider">Markets and audiences</div>
             </div>
-            <div className="text-base font-medium text-nx-text">{data.marketFocus.regions}</div>
-            <p className="mt-2 text-sm text-nx-text2">{data.marketFocus.audience}</p>
+            <div className="text-base font-medium text-white">{data.marketFocus.regions}</div>
+            <p className="mt-2 text-sm text-nexus-subtext">{data.marketFocus.audience}</p>
           </div>
 
-          <div className="rounded-2xl border border-nx-accent/[0.16] bg-nx-surface p-6 space-y-4">
-            <div className="text-xs font-semibold uppercase tracking-wider text-nx-text2">What is included?</div>
+          <div className="rounded-2xl border border-nexus-border bg-nexus-card p-6 space-y-4">
+            <div className="text-xs font-semibold uppercase tracking-wider text-nexus-muted">What is included?</div>
             {isTraining ? (
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-nx-text">Customised Course Structure</h4>
-                <p className="text-xs text-nx-text2 leading-relaxed">
+                <h4 className="text-sm font-medium text-white">Customised Course Structure</h4>
+                <p className="text-xs text-nexus-subtext leading-relaxed">
                   Your consultation and customised course structure are free. Training delivery is a separately scoped engagement.
                 </p>
               </div>
             ) : isProductDemo ? (
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-nx-text">Technical Product Demo</h4>
-                <p className="text-xs text-nx-text2 leading-relaxed">
+                <h4 className="text-sm font-medium text-white">Technical Product Demo</h4>
+                <p className="text-xs text-nexus-subtext leading-relaxed">
                   A discussion of your product requirements and a demonstration of relevant capabilities.
                 </p>
               </div>
             ) : isCareers ? (
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-nx-text">Talent Profile Review</h4>
-                <p className="text-xs text-nx-text2 leading-relaxed">
+                <h4 className="text-sm font-medium text-white">Talent Profile Review</h4>
+                <p className="text-xs text-nexus-subtext leading-relaxed">
                   Our team will review your profile and contact you if a matching opportunity is open.
                 </p>
               </div>
             ) : isPartnership ? (
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-nx-text">Collaboration Discussion</h4>
-                <p className="text-xs text-nx-text2 leading-relaxed">
+                <h4 className="text-sm font-medium text-white">Collaboration Discussion</h4>
+                <p className="text-xs text-nexus-subtext leading-relaxed">
                   An initial discussion of mutual value, complementary expertise and partnership scope.
                 </p>
               </div>
             ) : (
               <div className="space-y-2">
-                <h4 className="text-sm font-medium text-nx-text">Free Technical Consultation</h4>
-                <p className="text-xs text-nx-text2 leading-relaxed">
+                <h4 className="text-sm font-medium text-white">Free Technical Consultation</h4>
+                <p className="text-xs text-nexus-subtext leading-relaxed">
                   An initial requirements discussion and recommendation. Formal assessments, prototypes and project deliverables are scoped and priced separately.
                 </p>
               </div>

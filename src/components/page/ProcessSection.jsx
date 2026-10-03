@@ -18,16 +18,16 @@ export default function ProcessSection({ items = [] }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, delay: i * 0.08, ease: EASE }}
-            className="nx-card p-4 sm:p-5"
+            className="relative rounded-xl border border-nexus-border bg-nexus-card p-4 sm:p-5"
           >
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full border border-nx-accent bg-nx-base font-mono text-sm font-bold text-nx-text shadow-nx-glow">
+            <div className="font-mono text-xl sm:text-2xl font-semibold text-nexus-cyan/40 mb-2">
               {String(i + 1).padStart(2, "0")}
             </div>
             <div className="relative">
               {hasSeparateTitle && (
-                <h4 className="font-heading text-sm sm:text-base font-semibold text-nx-text mb-1">{it.title}</h4>
+                <h4 className="font-heading text-sm sm:text-base font-semibold text-white mb-1">{it.title}</h4>
               )}
-              <p className="text-xs sm:text-sm leading-relaxed text-nx-text2">{mainText}</p>
+              <p className="text-xs sm:text-sm leading-relaxed text-nexus-subtext">{mainText}</p>
             </div>
           </motion.div>
         );

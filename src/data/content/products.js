@@ -190,7 +190,7 @@ export const products = [
     tagline: "AI-powered SAP GUI and Fiori test automation",
     badge: "MVP in development",
     icon: "PlayCircle",
-    accent: "from-[#00AEEF]/40 to-nexus-card",
+    accent: "from-nexus-purple/40 to-nexus-card",
     seoTitle: "FlowGenAI AI SAP Test Automation MVP | NexusIQ",
     metaDescription: "FlowGenAI is an MVP in development for AI-powered SAP GUI and Fiori test automation. Explore flowgenai with NexusIQ Solutions.",
     heroTitle: "Bring AI into the effort behind SAP testing.",

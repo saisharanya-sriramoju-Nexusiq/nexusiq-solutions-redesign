@@ -14,51 +14,49 @@ const SERVICES = [
 export default function ServicesSection() {
   const v = useHomeVariants();
   return (
-    <section id="services" className="relative bg-nx-alt section-pad">
+    <section id="services" className="relative bg-nexus-surface section-pad">
       <div className="page-container">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[5fr_7fr] md:gap-[72px]">
           {/* Left column — eyebrow, headline, body, link */}
           <motion.div {...v.heading} className="md:pt-1">
             <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-[26px] bg-nx-accent" />
-              <span className="text-xs font-medium uppercase tracking-[0.2em] text-nx-text2">
+              <span className="h-px w-[26px] bg-nexus-cyan" />
+              <span className="text-xs font-medium uppercase tracking-[0.2em] text-nexus-muted">
                 One partner. Five capabilities.
               </span>
             </div>
-            <h2 className="nx-title-line font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-nx-text">
+            <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-white">
               Five ways to move your business forward.
             </h2>
-            <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-nx-text2">
+            <p className="mt-6 max-w-[42ch] text-lg leading-relaxed text-gray-300">
               Find the right use case, strengthen your team or build what comes next. Bring together the capabilities your business needs.
             </p>
             <Link
               to="/services"
-              className="group mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-nx-accent transition-colors duration-200 hover:text-nx-accent-hover"
+              className="group mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan"
             >
               Explore all capabilities
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </motion.div>
 
-          {/* Right column — numbered service cards */}
-          <motion.div {...v.container} className="space-y-3">
+          {/* Right column — numbered hairline list */}
+          <motion.div {...v.container}>
             {SERVICES.map((s) => (
-              <motion.div key={s.title} {...v.item}>
+              <motion.div key={s.title} {...v.item} className="border-t border-nexus-border last:border-b">
                 <Link
                   to={s.href}
-                  className="nx-card group flex items-center justify-between gap-6 px-5 py-[14px]"
+                  className="group flex items-center justify-between gap-6 py-[14px] transition-colors"
                 >
                   <div className="flex items-baseline gap-5">
-                    <span className="font-mono text-sm tabular-nums text-nx-text2 transition-colors duration-300 group-hover:text-nx-accent">
+                    <span className="font-mono text-sm tabular-nums text-nexus-muted transition-colors duration-300 group-hover:text-nexus-cyan">
                       {s.num}
                     </span>
-                    <span className="font-heading text-xl sm:text-2xl font-bold text-nx-text">
+                    <span className="font-heading text-xl sm:text-2xl font-bold text-nexus-text transition-colors duration-300 group-hover:text-nexus-cyan">
                       {s.title}
                     </span>
                   </div>
-                  <span className="nx-tile h-9 w-9 shrink-0">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-nexus-muted transition-colors duration-300 group-hover:text-nexus-cyan" />
                 </Link>
               </motion.div>
             ))}

@@ -17,12 +17,12 @@ export default function BenefitsSection({ items = [] }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.45, delay: i * 0.06, ease: EASE }}
-            className="nx-card p-4 sm:p-5"
+            className="rounded-xl border border-nexus-border bg-nexus-card p-4 sm:p-5"
           >
             {hasTitle && (
-              <h4 className="font-heading text-sm sm:text-base md:text-lg font-semibold text-nx-text mb-1.5">{it.title}</h4>
+              <h4 className="font-heading text-sm sm:text-base md:text-lg font-semibold text-white mb-1.5">{it.title}</h4>
             )}
-            <p className="text-xs sm:text-sm font-normal leading-relaxed text-nx-text2">{text}</p>
+            <p className="text-xs sm:text-sm font-normal leading-relaxed text-nexus-subtext">{text}</p>
           </motion.div>
         );
       })}

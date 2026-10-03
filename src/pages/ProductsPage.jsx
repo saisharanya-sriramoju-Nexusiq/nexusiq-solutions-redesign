@@ -28,7 +28,7 @@ export default function ProductsPage() {
         breadcrumb={[{ label: "Home", href: "/" }, { label: "Products" }]}
       />
 
-      <SectionShell bg="bg-nx-base">
+      <SectionShell bg="bg-nexus-bg">
         <div className="grid gap-6 lg:grid-cols-3">
           {products.map((p, i) => (
             <motion.div
@@ -40,23 +40,23 @@ export default function ProductsPage() {
             >
               <Link
                 to={`/products/${p.slug}`}
-                className="nx-card group flex h-full flex-col"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card transition-all duration-300 hover:-translate-y-1.5 hover:border-nexus-cyan/40 hover:shadow-[0_24px_70px_-20px_rgba(31,202,227,0.35)]"
               >
-                <div className="relative h-32 bg-gradient-to-br from-nx-brand to-nx-surface p-6">
-                  <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-nx-accent/20 blur-3xl" />
-                  <div className="nx-tile relative h-14 w-14 !rounded-2xl">
-                    <PageIcon name={p.icon} className="h-6 w-6" />
+                <div className={`relative h-32 bg-gradient-to-br ${p.accent} p-6`}>
+                  <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full bg-nexus-cyan/20 blur-3xl" />
+                  <div className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-nexus-bg/60 ring-1 ring-nexus-cyan/30 backdrop-blur">
+                    <PageIcon name={p.icon} className="h-6 w-6 text-nexus-cyan" />
                   </div>
                   {p.badge && (
-                    <span className="absolute top-6 right-6 rounded-full border border-nx-accent/30 bg-nx-accent/10 px-2.5 py-0.5 text-xs font-medium text-nx-accent">
+                    <span className="absolute top-6 right-6 rounded-full border border-nexus-cyan/40 bg-nexus-cyan/15 px-2.5 py-0.5 text-xs font-medium text-nexus-cyan">
                       {p.badge}
                     </span>
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <h3 className="font-heading text-xl font-semibold text-nx-text">{p.name}</h3>
-                  <p className="mt-4 flex-1 text-sm leading-relaxed text-nx-text2">{p.description}</p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-nx-accent">
+                  <h3 className="font-heading text-xl font-semibold text-white group-hover:text-nexus-cyan">{p.name}</h3>
+                  <p className="mt-4 flex-1 text-sm leading-relaxed text-nexus-subtext">{p.description}</p>
+                  <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-nexus-subtext group-hover:text-nexus-cyan">
                     Explore {p.name} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>

@@ -31,7 +31,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
   if (!content) {
     return (
       <div className="flex min-h-[60vh] items-center justify-center pt-32">
-        <p className="text-nx-text2">Page content is being prepared.</p>
+        <p className="text-nexus-muted">Page content is being prepared.</p>
       </div>
     );
   }
@@ -59,10 +59,10 @@ export default function ContentPage({ content, breadcrumb = [] }) {
       />
 
       {intro.length > 0 && (
-        <SectionShell bg="bg-nx-base" title={content.introTitle}>
+        <SectionShell bg="bg-nexus-bg" title={content.introTitle}>
           <div className="max-w-3xl space-y-3">
             {intro.map((p, i) => (
-              <p key={i} className="text-sm sm:text-base leading-relaxed text-nx-text2">{p}</p>
+              <p key={i} className="text-sm sm:text-base leading-relaxed text-gray-300">{p}</p>
             ))}
           </div>
         </SectionShell>
@@ -70,7 +70,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
 
       {subPages.length > 0 && (
         <SectionShell
-          bg="bg-nx-alt"
+          bg="bg-nexus-surface"
           kicker={content.subPagesKicker !== undefined ? content.subPagesKicker : "In this section"}
           title={content.subPagesTitle !== undefined ? content.subPagesTitle : "Explore the practice"}
         >
@@ -84,11 +84,11 @@ export default function ContentPage({ content, breadcrumb = [] }) {
           subtitle={content.capabilitiesSubtitle}
           kicker={content.capabilitiesKicker}
           items={capabilities}
-          bg="bg-nx-base"
+          bg="bg-nexus-bg"
         />
       ) : capabilities.length > 0 ? (
         <SectionShell
-          bg="bg-nx-base"
+          bg="bg-nexus-bg"
           kicker={content.capabilitiesKicker}
           title={capabilityTitle(content)}
           subtitle={content.capabilitiesSubtitle}
@@ -100,7 +100,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
       {content.benefitsLayout === "editorial-split" || (content.benefitsQuestions && content.benefitsQuestions.length > 0) ? (
         <EditorialSplitSection
           id={content.benefitsId}
-          bg="bg-nx-alt"
+          bg="bg-nexus-surface"
           kicker={content.benefitsKicker}
           title={content.benefitsTitle || "Advice informed by implementation experience"}
           description={content.benefitsDescription || content.benefitsSubtitle}
@@ -111,7 +111,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
       ) : benefits.length > 0 ? (
         <SectionShell
           id={content.benefitsId}
-          bg="bg-nx-alt"
+          bg="bg-nexus-surface"
           kicker={content.benefitsKicker}
           title={content.benefitsTitle || "Benefits & business outcomes"}
           subtitle={content.benefitsSubtitle}
@@ -122,7 +122,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
 
       {process.length > 0 && (
         <SectionShell
-          bg="bg-nx-base"
+          bg="bg-nexus-bg"
           kicker={content.processKicker}
           title={content.processTitle || "Our engagement process"}
           subtitle={content.processSubtitle}
@@ -132,16 +132,16 @@ export default function ContentPage({ content, breadcrumb = [] }) {
       )}
 
       {content.textSections && content.textSections.map((sec, i) => (
-        <SectionShell key={i} bg={i % 2 === 0 ? "bg-nx-base" : "bg-nx-alt"} title={sec.title}>
+        <SectionShell key={i} bg={i % 2 === 0 ? "bg-nexus-bg" : "bg-nexus-surface"} title={sec.title}>
           <div className="max-w-3xl space-y-4">
             {sec.paragraphs.map((p, pIdx) => (
-              <p key={pIdx} className="text-xs sm:text-sm leading-relaxed text-nx-text2">{p}</p>
+              <p key={pIdx} className="text-xs sm:text-sm leading-relaxed text-nexus-subtext">{p}</p>
             ))}
             {sec.button && (
               <div className="pt-2">
                 <Link
                   to={sec.button.href}
-                  className="inline-flex items-center gap-2 nx-btn-secondary rounded-xl px-5 py-2.5 text-sm font-semibold"
+                  className="inline-flex items-center gap-2 rounded-xl bg-nexus-cyan/15 px-5 py-2.5 text-sm font-semibold text-nexus-cyan border border-nexus-cyan/30 hover:bg-nexus-cyan/25 transition-colors"
                 >
                   {sec.button.text} &rarr;
                 </Link>
@@ -149,7 +149,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
             )}
             {sec.link && (
               <div className="pt-2">
-                <Link to={sec.link.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-nx-accent transition-colors duration-250 hover:text-nx-accent-hover hover:underline">
+                <Link to={sec.link.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan hover:underline">
                   {sec.link.text} &rarr;
                 </Link>
               </div>
@@ -157,7 +157,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
             {sec.links && sec.links.length > 0 && (
               <div className="flex flex-wrap gap-4 pt-3">
                 {sec.links.map((lnk, lIdx) => (
-                  <Link key={lIdx} to={lnk.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-nx-accent transition-colors duration-250 hover:text-nx-accent-hover hover:underline">
+                  <Link key={lIdx} to={lnk.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan hover:underline">
                     {lnk.text} &rarr;
                   </Link>
                 ))}
@@ -169,7 +169,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
 
       {features.length > 0 && (
         <SectionShell
-          bg="bg-nx-alt"
+          bg="bg-nexus-surface"
           kicker={content.featuresKicker || "Technology"}
           title={content.featuresTitle || "Technology & features"}
           subtitle={content.featuresSubtitle}
@@ -179,7 +179,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
       )}
 
       {stats.length > 0 && (
-        <SectionShell bg="bg-nx-base" kicker="By the numbers" title={content.statsTitle || "Illustrative impact"}>
+        <SectionShell bg="bg-nexus-bg" kicker="By the numbers" title={content.statsTitle || "Illustrative impact"}>
           <StatsBand items={stats} />
         </SectionShell>
       )}
@@ -193,7 +193,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
   if (isCinematic) {
     return (
       <>
-        <div className="relative z-20 bg-nx-base border-b border-nx-accent/[0.16]">
+        <div className="relative z-20 bg-nexus-bg border-b border-nexus-border/40 shadow-2xl">
           {mainSections}
         </div>
 
