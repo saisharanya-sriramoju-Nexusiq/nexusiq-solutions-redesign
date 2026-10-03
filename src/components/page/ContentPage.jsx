@@ -141,7 +141,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
               <div className="pt-2">
                 <Link
                   to={sec.button.href}
-                  className="inline-flex items-center gap-2 rounded-xl bg-nexus-cyan/15 px-5 py-2.5 text-sm font-semibold text-nexus-cyan border border-nexus-cyan/30 hover:bg-nexus-cyan/25 transition-colors"
+                  className="btn-outline-navy inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold"
                 >
                   {sec.button.text} &rarr;
                 </Link>
@@ -149,7 +149,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
             )}
             {sec.link && (
               <div className="pt-2">
-                <Link to={sec.link.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan hover:underline">
+                <Link to={sec.link.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-nexus-blue hover:underline">
                   {sec.link.text} &rarr;
                 </Link>
               </div>
@@ -157,7 +157,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
             {sec.links && sec.links.length > 0 && (
               <div className="flex flex-wrap gap-4 pt-3">
                 {sec.links.map((lnk, lIdx) => (
-                  <Link key={lIdx} to={lnk.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan hover:underline">
+                  <Link key={lIdx} to={lnk.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-nexus-blue hover:underline">
                     {lnk.text} &rarr;
                   </Link>
                 ))}

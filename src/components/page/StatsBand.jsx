@@ -14,7 +14,7 @@ export default function StatsBand({ items = [] }) {
           transition={{ duration: 0.4, delay: (i % 4) * 0.06, ease: EASE }}
           className="bg-nexus-navy p-6"
         >
-          <div className="font-heading text-3xl font-semibold text-white">{s.value}</div>
+          <div className="font-heading text-3xl font-semibold text-nexus-text">{s.value}</div>
           <div className="mt-1.5 text-xs leading-snug text-nexus-on-navy">{s.label}</div>
           {s.note && <div className="mt-2 font-mono text-[10px] uppercase tracking-wider text-nexus-on-navy">{s.note}</div>}
         </motion.div>
