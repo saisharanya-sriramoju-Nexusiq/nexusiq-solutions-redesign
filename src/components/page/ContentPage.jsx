@@ -62,7 +62,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
         <SectionShell bg="bg-nexus-bg" title={content.introTitle}>
           <div className="max-w-3xl space-y-3">
             {intro.map((p, i) => (
-              <p key={i} className="text-sm sm:text-base leading-relaxed text-gray-300">{p}</p>
+              <p key={i} className="text-sm sm:text-base leading-relaxed text-nexus-subtext">{p}</p>
             ))}
           </div>
         </SectionShell>
@@ -193,7 +193,7 @@ export default function ContentPage({ content, breadcrumb = [] }) {
   if (isCinematic) {
     return (
       <>
-        <div className="relative z-20 bg-nexus-bg border-b border-nexus-border/40 shadow-2xl">
+        <div className="relative z-20 bg-nexus-bg border-b border-nexus-border">
           {mainSections}
         </div>
 

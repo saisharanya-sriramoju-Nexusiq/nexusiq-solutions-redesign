@@ -18,10 +18,10 @@ const STYLES = `
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 
-  --foreground: #F8FAFC;
-  --background: #030B24;
-  --primary: #1FCAE3;
-  --secondary: #2291E2;
+  --foreground: #FFFFFF;
+  --background: #00165A;
+  --primary: #00B4F5;
+  --secondary: #00B4F5;
   --destructive: #EF4444;
   --border: rgba(255, 255, 255, 0.12);
   --muted-foreground: #94A3B8;
@@ -97,11 +97,7 @@ const STYLES = `
   line-height: 0.75;
   font-weight: 900;
   letter-spacing: -0.05em;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklch, var(--foreground) 6%, transparent);
-  background: linear-gradient(180deg, color-mix(in oklch, var(--foreground) 12%, transparent) 0%, transparent 60%);
-  -webkit-background-clip: text;
-  background-clip: text;
+  color: rgba(255, 255, 255, 0.06);
 }
 
 /* Metallic Text Glow */
@@ -189,10 +185,7 @@ export default function CinematicCTA({
         style={{ clipPath: "polygon(0% 0, 100% 0%, 100% 100%, 0 100%)" }}
       >
         {/* Fixed cinematic container inside curtain wrapper */}
-        <div className="fixed bottom-0 left-0 flex min-h-[75vh] sm:min-h-[82vh] w-full flex-col justify-center items-center overflow-hidden bg-[#030B24] text-white cinematic-footer-wrapper">
-          {/* Ambient Breathing Aurora Light & Grid */}
-          <div className="footer-aurora absolute left-1/2 top-1/2 h-[55vh] w-[75vw] -translate-x-1/2 -translate-y-1/2 animate-footer-breathe rounded-[50%] blur-[80px] pointer-events-none z-0" />
-          <div className="footer-bg-grid absolute inset-0 z-0 pointer-events-none opacity-80" />
+        <div className="fixed bottom-0 left-0 flex min-h-[75vh] sm:min-h-[82vh] w-full flex-col justify-center items-center overflow-hidden bg-nexus-navy text-white cinematic-footer-wrapper">
 
           {/* Giant Parallax Background Text */}
           <div
@@ -208,9 +201,9 @@ export default function CinematicCTA({
           <div className="relative z-10 mx-auto max-w-3xl px-6 pt-8 sm:pt-10 text-center flex flex-col items-center">
             {/* Eyebrow Pill Badge */}
             {eyebrow && (
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-nexus-cyan/30 bg-nexus-cyan/10 px-3.5 py-1 shadow-[0_0_14px_rgba(31,202,227,0.2)]">
-                <span className="h-1.5 w-1.5 rounded-full bg-nexus-cyan animate-pulse" />
-                <span className="text-[11px] font-bold uppercase tracking-widest text-nexus-cyan">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-md border border-white/20 px-3.5 py-1">
+                <span className="h-1.5 w-1.5 rounded-full bg-nexus-cyan" />
+                <span className="text-[11px] font-semibold uppercase tracking-widest text-nexus-on-navy">
                   {eyebrow}
                 </span>
               </div>
@@ -219,7 +212,7 @@ export default function CinematicCTA({
             {/* Headline with Metallic Text Glow */}
             <h2
               ref={headingRef}
-              className="font-heading text-section-title font-black tracking-tight leading-[1.12] text-balance mb-4 footer-text-glow max-w-2xl"
+              className="font-heading text-section-title font-semibold tracking-[-0.02em] leading-[1.12] text-balance mb-4 text-white max-w-2xl"
             >
               {title}
             </h2>
@@ -228,7 +221,7 @@ export default function CinematicCTA({
             {subtitle && (
               <p
                 ref={subtitleRef}
-                className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-normal leading-relaxed text-gray-300 mb-7"
+                className="mx-auto max-w-xl text-xs sm:text-sm md:text-base font-normal leading-relaxed text-nexus-on-navy mb-7"
               >
                 {subtitle}
               </p>
@@ -239,10 +232,10 @@ export default function CinematicCTA({
               <MagneticButton
                 as={Link}
                 to={buttonHref}
-                className="footer-glass-pill group inline-flex items-center gap-2.5 rounded-full px-6 sm:px-8 py-3 sm:py-3.5 font-bold text-xs sm:text-sm md:text-base text-white bg-gradient-to-r from-nexus-cyan/20 to-blue-500/20 border border-nexus-cyan/40 hover:border-nexus-cyan shadow-[0_0_24px_rgba(31,202,227,0.3)] transition-all"
+                className="btn-cyan group inline-flex items-center gap-2.5 px-6 sm:px-8 py-3 sm:py-3.5 font-semibold text-xs sm:text-sm md:text-base"
               >
                 <span>{buttonText}</span>
-                <ArrowRight className="h-4 w-4 text-nexus-cyan transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </MagneticButton>
             </div>
           </div>

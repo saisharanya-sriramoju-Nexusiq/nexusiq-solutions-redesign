@@ -51,31 +51,31 @@
     --aurora-glow-edge: 213 69% 97%;
     --aurora-cyan: 204 100% 39%;      /* #0077C8 — text-safe accent */
     --aurora-blue: 204 100% 39%;
-    --aurora-line: 225 100% 18%;      /* navy, used at low alpha for hairlines */
+    --aurora-line: 225 100% 17.6%;      /* navy, used at low alpha for hairlines */
     --navy-base: 0 0% 100%;
-    --navy-text: 225 100% 18%;
+    --navy-text: 225 100% 17.6%;
     --navy-muted: 223 24% 47%;
-    --navy-heading: 225 100% 18%;
-    --navy-border: 225 100% 18%;
+    --navy-heading: 225 100% 17.6%;
+    --navy-border: 225 100% 17.6%;
     --navy-surface: 213 69% 97%;
     --navy-card: 0 0% 100%;
     --navy-elevated: 206 85% 95%;
 
     /* ===== Semantic (shadcn) tokens ===== */
     --background: 0 0% 100%;
-    --foreground: 225 100% 18%;
+    --foreground: 225 100% 17.6%;
     --card: 0 0% 100%;
-    --card-foreground: 225 100% 18%;
+    --card-foreground: 225 100% 17.6%;
     --popover: 0 0% 100%;
-    --popover-foreground: 225 100% 18%;
-    --primary: 225 100% 18%;
+    --popover-foreground: 225 100% 17.6%;
+    --primary: 225 100% 17.6%;
     --primary-foreground: #FFFFFF;
     --secondary: 206 85% 95%;
-    --secondary-foreground: 225 100% 18%;
+    --secondary-foreground: 225 100% 17.6%;
     --muted: 213 69% 97%;
     --muted-foreground: #5B6B94;
     --accent: 206 85% 95%;
-    --accent-foreground: 225 100% 18%;
+    --accent-foreground: 225 100% 17.6%;
     --destructive: 0 65% 46%;
     --destructive-foreground: 0 0% 100%;
     --border: rgba(0, 22, 90, 0.10);

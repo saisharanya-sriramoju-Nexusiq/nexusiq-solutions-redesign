@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 
 export default function FaqSection({
   kicker = "FAQ",
@@ -19,7 +19,7 @@ export default function FaqSection({
   if (!items || items.length === 0) return null;
 
   return (
-    <section id={id} className={`relative ${bg} section-pad border-t border-nexus-border/50`}>
+    <section id={id} className={`relative ${bg} section-pad border-t border-nexus-border`}>
       <div className="page-container">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start">
           {/* Left Column: Kicker & Title */}
@@ -29,42 +29,39 @@ export default function FaqSection({
                 {kicker}
               </div>
             )}
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-white leading-[1.16]">
-              <span className="headline-gradient">{title}</span>
+            <h2 className="heading-bar font-heading text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-[-0.02em] text-nexus-text leading-[1.16]">
+              <span>{title}</span>
             </h2>
             {subtitle && (
-              <p className="mt-4 text-xs sm:text-sm leading-relaxed text-nexus-muted max-w-sm">
+              <p className="mt-4 text-sm leading-relaxed text-nexus-muted max-w-sm">
                 {subtitle}
               </p>
             )}
           </div>
 
-          {/* Right Column: FAQ Items with hairline dividers */}
-          <div className="lg:col-span-7 w-full divide-y divide-nexus-border/80 border-y border-nexus-border/80">
+          {/* Right Column: FAQ rows with hairline borders */}
+          <div className="lg:col-span-7 w-full divide-y divide-nexus-border border-y border-nexus-border">
             {items.map((f, i) => {
               const isOpen = openIndex === i;
               const question = f.q || f.question;
               const answer = f.a || f.answer;
 
               return (
-                <div key={i} className="transition-colors">
+                <div
+                  key={i}
+                  className={`relative transition-colors ${isOpen ? "before:absolute before:left-0 before:top-0 before:h-full before:w-[3px] before:bg-nexus-cyan" : ""}`}
+                >
                   <button
                     type="button"
                     onClick={() => toggle(i)}
-                    className="group flex w-full items-center justify-between gap-4 py-4 sm:py-4.5 text-left transition-colors"
+                    className="group flex w-full items-center justify-between gap-4 py-4 pl-4 text-left transition-colors sm:py-5"
                     aria-expanded={isOpen}
                   >
-                    <span className="font-heading text-sm sm:text-base font-semibold text-white transition-colors group-hover:text-nexus-cyan">
+                    <span className="font-heading text-sm sm:text-base font-semibold text-nexus-text transition-colors group-hover:text-nexus-blue">
                       {question}
                     </span>
-                    <span
-                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
-                        isOpen
-                          ? "bg-nexus-cyan text-[#040C22] rotate-180 shadow-[0_0_12px_rgba(31,202,227,0.35)]"
-                          : "bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 group-hover:bg-nexus-cyan/20"
-                      }`}
-                    >
-                      <ChevronDown className="h-3.5 w-3.5" />
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center text-nexus-text">
+                      {isOpen ? <Minus className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                     </span>
                   </button>
 
@@ -77,8 +74,8 @@ export default function FaqSection({
                         transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                         className="overflow-hidden"
                       >
-                        <div className="pb-4 pt-1">
-                          <p className="text-xs sm:text-sm leading-relaxed text-nexus-subtext">
+                        <div className="pb-4 pl-4 pt-1">
+                          <p className="text-sm leading-relaxed text-nexus-subtext">
                             {answer}
                           </p>
                         </div>

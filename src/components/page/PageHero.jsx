@@ -16,21 +16,17 @@ export default function PageHero({
 }) {
   return (
     <section className="hero-bg relative overflow-hidden pt-[80px] sm:pt-[84px] pb-16">
-      {/* Ambient background glow accents */}
-      <div className="pointer-events-none absolute -right-24 top-1/3 h-[420px] w-[420px] -translate-y-1/2 rounded-full bg-cyan-500/10 blur-[110px] -z-10" />
-      <div className="pointer-events-none absolute left-1/4 -top-20 h-[300px] w-[300px] rounded-full bg-blue-600/10 blur-[100px] -z-10" />
-
       {/* Breadcrumb — left-aligned, sits just below the navbar */}
       {breadcrumb.length > 0 && (
         <div className="page-container relative z-10 mb-6 sm:mb-8">
           <nav className="flex flex-wrap items-center gap-1.5 text-xs text-nexus-muted">
             {breadcrumb.map((b, i) => (
               <span key={i} className="flex items-center gap-1.5">
-                {i > 0 && <ChevronRight className="h-3 w-3 text-nexus-muted/60" />}
+                {i > 0 && <ChevronRight className="h-3 w-3 text-nexus-muted" />}
                 {b.href ? (
-                  <Link to={b.href} className="transition-colors hover:text-nexus-cyan">{b.label}</Link>
+                  <Link to={b.href} className="transition-colors hover:text-nexus-blue hover:underline">{b.label}</Link>
                 ) : (
-                  <span className="text-nexus-subtext">{b.label}</span>
+                  <span className="text-nexus-text">{b.label}</span>
                 )}
               </span>
             ))}
@@ -38,39 +34,35 @@ export default function PageHero({
         </div>
       )}
 
-      {/* Main content — sized to content, horizontally centered */}
-      <div className="page-container relative z-10 w-full text-center">
+      {/* Main content — left-aligned */}
+      <div className="page-container relative z-10 w-full text-left">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE }}
+          transition={{ duration: 0.4, ease: EASE }}
         >
           {eyebrow && (
-            <div className="mb-3 sm:mb-4 flex items-center justify-center gap-2.5 text-xs font-semibold tracking-[0.2em] uppercase text-nexus-muted">
+            <div className="mb-3 sm:mb-4 flex items-center justify-start gap-2.5 text-xs font-semibold tracking-[0.2em] uppercase text-nexus-muted">
               <span>{eyebrow}</span>
             </div>
           )}
 
-          <h1 className="mx-auto max-w-[900px] font-heading text-page-title font-bold leading-[1.12] tracking-tight text-white text-balance">
-            {typeof title === "string" ? (
-              <span className="headline-gradient">{title}</span>
-            ) : (
-              title
-            )}
+          <h1 className="heading-bar max-w-[900px] font-heading text-page-title font-semibold leading-[1.12] tracking-[-0.02em] text-nexus-text text-balance">
+            {typeof title === "string" ? <span>{title}</span> : title}
           </h1>
 
           {subtitle && (
-            <p className="mx-auto mt-4 sm:mt-5 max-w-[720px] text-xs sm:text-sm md:text-base font-normal leading-[1.65] text-nexus-subtext text-pretty">
+            <p className="mt-4 sm:mt-5 max-w-[720px] text-sm md:text-base font-normal leading-[1.65] text-nexus-subtext text-pretty">
               {subtitle}
             </p>
           )}
 
           {(primaryCta || secondaryCta) && (
-            <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-start gap-3.5 sm:gap-4">
               {primaryCta && (
                 <Link
                   to={primaryCta.href}
-                  className="inline-flex items-center gap-2 rounded-lg bg-nexus-brand px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium text-white transition-all shadow-[0_0_18px_rgba(31,202,227,0.25)] hover:shadow-[0_0_24px_rgba(31,202,227,0.4)] hover:scale-[1.02]"
+                  className="btn-aurora inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium"
                 >
                   {primaryCta.text}
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -80,14 +72,14 @@ export default function PageHero({
                 secondaryCta.href?.startsWith("#") ? (
                   <a
                     href={secondaryCta.href}
-                    className="inline-flex items-center gap-2 rounded-lg border border-nexus-border bg-nexus-card/80 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium text-white transition-all hover:bg-nexus-surface hover:border-nexus-cyan/40 hover:scale-[1.02]"
+                    className="btn-outline-navy inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium"
                   >
                     {secondaryCta.text}
                   </a>
                 ) : (
                   <Link
                     to={secondaryCta.href}
-                    className="inline-flex items-center gap-2 rounded-lg border border-nexus-border bg-nexus-card/80 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium text-white transition-all hover:bg-nexus-surface hover:border-nexus-cyan/40 hover:scale-[1.02]"
+                    className="btn-outline-navy inline-flex items-center gap-2 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-medium"
                   >
                     {secondaryCta.text}
                   </Link>
@@ -97,13 +89,13 @@ export default function PageHero({
           )}
 
           {supportingText && (
-            <p className="mx-auto mt-3.5 sm:mt-4 max-w-xl text-[11px] sm:text-xs leading-relaxed text-nexus-muted">
+            <p className="mt-3.5 sm:mt-4 max-w-xl text-[11px] sm:text-xs leading-relaxed text-nexus-muted">
               {supportingText}
             </p>
           )}
 
           {children && (
-            <div className="mt-6 sm:mt-8 flex flex-col items-center">
+            <div className="mt-6 sm:mt-8 flex flex-col items-start">
               {children}
             </div>
           )}

@@ -38,7 +38,7 @@ export default function EditorialSplitSection({
   }
 
   return (
-    <section id={id} className={`relative ${bg} section-pad border-t border-nexus-border/50`}>
+    <section id={id} className={`relative ${bg} section-pad border-t border-nexus-border`}>
       <div className="page-container">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-12 xl:gap-16 items-start">
           {/* Left Column: Title & Description */}
@@ -53,7 +53,7 @@ export default function EditorialSplitSection({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, ease: EASE }}
-              className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-bold tracking-tight text-white leading-[1.15]"
+              className="heading-bar font-heading text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-[-0.02em] text-nexus-text leading-[1.15]"
             >
               {title}
             </motion.h2>
@@ -95,7 +95,7 @@ export default function EditorialSplitSection({
                   transition={{ duration: 0.45, delay: 0.08 * idx, ease: EASE }}
                   className="py-4 sm:py-5"
                 >
-                  <h3 className="font-heading text-lg sm:text-xl md:text-2xl font-medium tracking-tight text-white leading-snug">
+                  <h3 className="font-heading text-lg sm:text-xl md:text-2xl font-medium tracking-[-0.02em] text-nexus-text leading-snug">
                     {q}
                   </h3>
                 </motion.div>
