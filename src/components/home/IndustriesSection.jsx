@@ -28,15 +28,15 @@ export default function IndustriesSection() {
         <motion.div {...v.heading} className="mx-auto max-w-3xl text-center">
           <div className="mb-5 flex items-center justify-center gap-3">
             <span className="h-px w-[26px] bg-nexus-cyan" />
-            <span className="text-xs font-medium uppercase tracking-[0.2em] text-nexus-cyan">
+            <span className="text-xs font-medium uppercase tracking-[0.2em] text-nexus-blue">
               Industry understanding
             </span>
           </div>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-balance text-white">
+          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.02em] text-balance text-nexus-text">
             Your industry.<br />
-            Your <span className="text-nexus-cyan">operating reality.</span>
+            Your <span className="text-nexus-blue">operating reality.</span>
           </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-gray-300">
+          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-nexus-subtext">
             Make AI relevant to the decisions your teams make, the systems they depend on and the customers they serve.
           </p>
         </motion.div>
@@ -53,11 +53,11 @@ export default function IndustriesSection() {
                 <Link to={it.href} className="group flex w-full flex-col items-center text-center">
                   <span className="h-[5px] w-[5px] rounded-full bg-nexus-cyan" />
                   <span className="h-[14px] w-px bg-nexus-border" />
-                  <span className="flex h-[62px] w-[62px] items-center justify-center rounded-full border border-nexus-border bg-nexus-card transition-colors duration-300 group-hover:border-nexus-cyan group-hover:bg-nexus-cyan/10">
-                    <Icon className="h-6 w-6 text-nexus-cyan" strokeWidth={1.5} />
+                  <span className="flex h-[62px] w-[62px] items-center justify-center rounded-full border border-nexus-border bg-white transition-colors duration-300 group-hover:border-nexus-cyan group-hover:bg-nexus-tint">
+                    <Icon className="h-6 w-6 text-nexus-blue" strokeWidth={1.5} />
                   </span>
                   <span className="mt-4 text-sm md:text-base font-normal text-nexus-text">{it.label}</span>
-                  <span className="mt-3 flex h-8 w-8 items-center justify-center rounded-full border border-nexus-border text-nexus-muted transition-colors duration-300 group-hover:border-nexus-cyan group-hover:text-nexus-cyan">
+                  <span className="mt-3 flex h-8 w-8 items-center justify-center rounded-full border border-nexus-border text-nexus-muted transition-colors duration-300 group-hover:border-nexus-cyan group-hover:text-nexus-blue">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                 </Link>

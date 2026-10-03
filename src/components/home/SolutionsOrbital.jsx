@@ -74,7 +74,7 @@ export default function SolutionsOrbital() {
         <button
           onClick={prev}
           aria-label="Previous solution"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-nexus-border bg-nexus-card/90 text-nexus-subtext backdrop-blur-sm transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-nexus-border bg-white text-nexus-subtext transition-colors hover:border-nexus-cyan/50 hover:text-nexus-blue"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
@@ -107,16 +107,16 @@ export default function SolutionsOrbital() {
                         onMouseEnter={() => setHovered(i)}
                         onMouseLeave={() => setHovered(null)}
                         className={
-                          "group block w-[140px] rounded-2xl border bg-nexus-card/95 p-4 text-center backdrop-blur-sm transition-[box-shadow,border-color] duration-[800ms] ease-out " +
-                          (isFocus
-                            ? "border-nexus-cyan/70 shadow-[0_0_40px_rgba(31,202,227,0.5),0_0_80px_rgba(31,202,227,0.18)]"
-                            : "border-nexus-border shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] hover:border-nexus-cyan/40")
+                          "group block w-[140px] rounded-[10px] border bg-white p-4 text-center transition-[box-shadow,border-color] duration-[800ms] ease-out " +
+                                                     (isFocus
+                                                       ? "border-nexus-cyan shadow-[0_8px_24px_rgba(0,22,90,0.12)]"
+                                                       : "border-nexus-border shadow-[0_1px_2px_rgba(0,22,90,0.06)] hover:border-nexus-cyan/50")
                         }
                       >
-                        <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-nexus-cyan/15">
+                        <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-lg bg-nexus-tint text-nexus-blue transition-transform duration-300 group-hover:scale-110">
                           <s.icon className="h-4 w-4" strokeWidth={1.75} />
                         </div>
-                        <div className="text-sm font-semibold leading-tight text-white">{s.label}</div>
+                        <div className="text-sm font-semibold leading-tight text-nexus-text">{s.label}</div>
                         <div className="mt-1 text-[11px] leading-tight text-nexus-muted">{s.tagline}</div>
                       </Link>
                     </motion.div>
@@ -131,11 +131,10 @@ export default function SolutionsOrbital() {
             <motion.div
               animate={reduce ? {} : { scale: [1, 1.05, 1] }}
               transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              className="relative flex h-[150px] w-[150px] flex-col items-center justify-center rounded-full border border-nexus-cyan/40 bg-nexus-card"
+              className="relative flex h-[150px] w-[150px] flex-col items-center justify-center rounded-full border border-nexus-cyan bg-white shadow-[0_1px_2px_rgba(0,22,90,0.06)]"
             >
-              <div className="absolute inset-0 rounded-full bg-nexus-cyan/15 blur-2xl" />
-              <span className="relative font-heading text-2xl font-bold text-white">AI</span>
-              <span className="relative mt-1 text-[7px] font-medium tracking-[0.15em] text-nexus-cyan">NEXUSIQ SOLUTIONS</span>
+              <span className="relative font-heading text-2xl font-semibold text-nexus-text">AI</span>
+              <span className="relative mt-1 text-[7px] font-medium tracking-[0.15em] text-nexus-blue">NEXUSIQ SOLUTIONS</span>
             </motion.div>
           </div>
         </div>
@@ -144,7 +143,7 @@ export default function SolutionsOrbital() {
         <button
           onClick={next}
           aria-label="Next solution"
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-nexus-border bg-nexus-card/90 text-nexus-subtext backdrop-blur-sm transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-nexus-border bg-white text-nexus-subtext transition-colors hover:border-nexus-cyan/50 hover:text-nexus-blue"
         >
           <ChevronRight className="h-5 w-5" />
         </button>

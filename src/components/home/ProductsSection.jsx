@@ -45,22 +45,22 @@ export default function ProductsSection() {
             <motion.div key={p.title} {...cardEntrance(idx, reduce)}>
               <Link
                 to={p.href}
-                className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-7 transition-all duration-[280ms] ease-out hover:-translate-y-1.5 hover:scale-[1.01] hover:border-nexus-cyan/50 hover:shadow-[0_10px_40px_-12px_rgba(31,202,227,0.22)]"
+                className="nx-card nx-card-hover group flex h-full flex-col p-7"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-nexus-cyan/10 ring-1 ring-nexus-cyan/20 transition-colors duration-300 group-hover:bg-nexus-cyan/20 group-hover:ring-nexus-cyan/40">
-                    <p.icon className="h-5 w-5 text-nexus-cyan transition-all duration-300 group-hover:scale-[1.04] group-hover:text-white" strokeWidth={1.75} />
+                  <div className="nx-icon-tile !h-11 !w-11">
+                    <p.icon className="h-5 w-5" strokeWidth={1.75} />
                   </div>
                   {p.badge && (
-                    <span className="rounded-full border border-nexus-cyan/30 bg-nexus-cyan/10 px-3 py-1 text-[11px] font-medium text-nexus-cyan">
+                    <span className="rounded-md border border-nexus-blue/30 bg-nexus-tint px-3 py-1 text-[11px] font-medium text-nexus-blue">
                       {p.badge}
                     </span>
                   )}
                 </div>
                 <div className="data-label mt-5">{p.label}</div>
-                <h4 className="mt-2 font-heading text-lg md:text-xl lg:text-2xl font-bold text-white">{p.title}</h4>
-                <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-muted">{p.description}</p>
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan">
+                <h4 className="mt-2 font-heading text-lg md:text-xl lg:text-2xl font-semibold text-nexus-text">{p.title}</h4>
+                <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">{p.description}</p>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-nexus-blue">
                   Explore {p.title}
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </span>

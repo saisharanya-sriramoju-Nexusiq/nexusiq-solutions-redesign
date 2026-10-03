@@ -37,7 +37,7 @@ export default function CaseStudies() {
           <SectionHeading kicker="Selected experience" title="See the work behind the possibilities." />
           <Link
             to="/case-studies"
-            className="group hidden items-center gap-2 rounded-lg border border-nexus-border px-5 py-3 text-sm font-medium text-nexus-subtext transition-colors hover:border-nexus-cyan/50 hover:text-nexus-cyan md:inline-flex"
+            className="btn-outline-navy group hidden items-center gap-2 px-5 py-3 text-sm font-medium md:inline-flex"
           >
             Explore our work
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -49,14 +49,13 @@ export default function CaseStudies() {
             <motion.div key={c.title} {...cardEntrance(idx, reduce)}>
               <Link
                 to={c.href}
-                className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-gradient-to-br ${c.gradient} p-7 transition-all duration-[280ms] ease-out hover:-translate-y-1.5 hover:scale-[1.01] hover:border-nexus-cyan/50 hover:shadow-[0_10px_40px_-12px_rgba(31,202,227,0.22)]`}
+                className="nx-card nx-card-hover group flex h-full flex-col overflow-hidden p-7"
               >
-                <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-nexus-cyan/10 blur-3xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="relative flex h-full flex-col">
-                  <div className="data-label mb-4 text-nexus-cyan transition-colors duration-300 group-hover:text-white">{c.tag}</div>
-                  <h4 className="font-heading text-lg md:text-xl lg:text-2xl font-bold leading-snug text-white">{c.title}</h4>
+                  <div className="data-label mb-4 !text-nexus-blue">{c.tag}</div>
+                  <h4 className="font-heading text-lg md:text-xl lg:text-2xl font-semibold leading-snug text-nexus-text">{c.title}</h4>
                   <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">{c.description}</p>
-                  <span className="mt-6 inline-flex items-center gap-1.5 border-t border-nexus-border pt-5 text-sm font-medium text-nexus-cyan">
+                  <span className="mt-6 inline-flex items-center gap-1.5 border-t border-nexus-border pt-5 text-sm font-medium text-nexus-blue">
                     Read case study
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </span>

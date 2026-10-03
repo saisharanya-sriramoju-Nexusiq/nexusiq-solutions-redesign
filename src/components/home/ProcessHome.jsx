@@ -132,24 +132,8 @@ export default function ProcessHome() {
     <section
       ref={ref}
       id="process"
-      className="relative overflow-hidden bg-[#03152D] section-pad"
+      className="relative overflow-hidden bg-nexus-surface section-pad"
     >
-      {/* Abstract organic blob — upper right, behind content, subtle parallax float */}
-      <motion.div
-        aria-hidden
-        className="pointer-events-none absolute z-0 -right-[28%] -top-[18%] opacity-40 sm:opacity-60 md:-right-[12%] md:-top-[8%] md:opacity-90"
-        animate={reduce ? undefined : { y: [0, -16, 0], x: [0, 8, 0] }}
-        transition={reduce ? undefined : { duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <svg width="660" height="580" viewBox="0 0 660 580" fill="none" className="block">
-          <path
-            d="M318 38 C436 28 556 92 596 208 C634 322 560 452 438 502 C316 552 174 508 112 406 C52 304 78 158 204 80 C244 56 282 46 318 38 Z"
-            fill="#06203F"
-          />
-          <circle cx="524" cy="184" r="48" fill="#041A33" />
-          <circle cx="524" cy="184" r="48" fill="none" stroke="#0a2c52" strokeWidth="1" opacity="0.6" />
-        </svg>
-      </motion.div>
 
       {/* Content */}
       <div className="page-container relative z-10">
@@ -157,23 +141,23 @@ export default function ProcessHome() {
         <div className="mx-auto max-w-3xl text-center">
           <motion.p
             {...fadeUp(0)}
-            className="text-xs font-medium uppercase tracking-[0.28em] text-nexus-cyan/70"
+            className="text-xs font-medium uppercase tracking-[0.28em] text-nexus-muted"
           >
             From opportunity to adoption
           </motion.p>
 
           <motion.h2
             {...fadeUp(0.08)}
-            className="mt-6 font-heading text-section-title font-bold tracking-tight text-white"
+            className="mt-6 font-heading text-section-title font-semibold tracking-[-0.02em] text-nexus-text"
           >
             Move from possibility to
             <br />
-            <span className="text-nexus-cyan">a plan you can act on.</span>
+            <span className="text-nexus-blue">a plan you can act on.</span>
           </motion.h2>
 
           <motion.p
             {...fadeUp(0.16)}
-            className="mx-auto mt-6 max-w-[760px] text-body font-normal leading-relaxed text-gray-300 md:max-w-[820px]"
+            className="mx-auto mt-6 max-w-[760px] text-body font-normal leading-relaxed text-nexus-subtext md:max-w-[820px]"
           >
             An AI initiative needs more than a compelling demo. Align the business problem, the data and
             the people who will use the solution.
@@ -205,7 +189,7 @@ export default function ProcessHome() {
                 initial={HIDDEN_NODE}
                 animate={nodeC[i]}
                 style={{ willChange: "transform, opacity" }}
-                className="flex h-16 w-16 items-center justify-center rounded-full border border-nexus-cyan bg-[#03152D] font-mono text-base font-bold text-white"
+                className="flex h-16 w-16 items-center justify-center rounded-full border border-nexus-cyan bg-white font-mono text-base font-bold text-nexus-text"
               >
                 {s.num}
               </motion.div>
@@ -215,10 +199,10 @@ export default function ProcessHome() {
                 initial={HIDDEN_CARD}
                 animate={cardC[i]}
                 style={{ willChange: "transform, opacity" }}
-                className="mt-6 w-full rounded-[14px] border border-nexus-border bg-nexus-card p-6"
+                className="nx-card mt-6 w-full p-6"
               >
-                <h3 className="font-heading text-lg md:text-xl font-semibold text-white">{s.title}</h3>
-                <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-muted">{s.description}</p>
+                <h3 className="font-heading text-lg md:text-xl font-semibold text-nexus-text">{s.title}</h3>
+                <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-subtext">{s.description}</p>
               </motion.div>
             </div>
           ))}
@@ -233,7 +217,7 @@ export default function ProcessHome() {
         >
           <Link
             to="/why-nexusiq/our-approach"
-            className="group inline-flex items-center gap-2 rounded-full border border-nexus-cyan/50 px-8 py-4 text-lg font-medium text-nexus-cyan transition-all duration-300 hover:border-nexus-cyan hover:shadow-[0_0_24px_-4px_rgba(32,206,228,0.45)]"
+            className="btn-outline-navy group inline-flex items-center gap-2 px-8 py-4 text-lg font-medium"
           >
             Our Approach
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

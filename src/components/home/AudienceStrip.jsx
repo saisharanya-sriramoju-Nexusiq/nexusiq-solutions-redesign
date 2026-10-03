@@ -5,7 +5,7 @@ const AUDIENCE_TAGS = ["Enterprises", "GCCs", "Mid-sized companies", "Startups"]
 
 export default function AudienceStrip() {
   return (
-    <section className="pt-4 pb-10" style={{ backgroundColor: "#01061B" }}>
+    <section className="bg-nexus-surface pt-4 pb-10">
       <div className="page-container">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
@@ -20,7 +20,7 @@ export default function AudienceStrip() {
             {AUDIENCE_TAGS.map((t) => (
               <span
                 key={t}
-                className="rounded-full border border-nexus-border bg-nexus-card px-3 py-1 text-xs text-nexus-subtext"
+                className="rounded-md border border-nexus-border bg-white px-3 py-1 text-xs text-nexus-subtext"
               >
                 {t}
               </span>
