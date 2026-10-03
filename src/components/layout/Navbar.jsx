@@ -1,6 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import {
   ArrowRight, ChevronDown, Menu, X,
   Sparkles, Compass, ShieldCheck, Network, Handshake,
@@ -121,17 +121,22 @@ function FeaturedCard({ featured }) {
 
 /* ---------- Menu link — small cyan icon + label, glass hover ---------- */
 function MenuLink({ entry, overview = false }) {
+  const location = useLocation();
+  const isActive = location.pathname === entry.href;
   return (
     <Link
       to={entry.href}
-      className="group flex items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 transition-all duration-200 hover:border-nexus-cyan/50 hover:bg-nexus-surface"
+      className="group relative flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-200 hover:bg-nexus-surface"
     >
+      {isActive && (
+        <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-full bg-nexus-cyan" aria-hidden="true" />
+      )}
       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-nexus-tint text-nexus-blue transition-colors duration-200">
         <NavIcon name={entry.icon} />
       </span>
       <span
         className={
-          "text-sm transition-colors duration-200 group-hover:text-nexus-blue " +
+          "whitespace-nowrap text-sm transition-colors duration-200 group-hover:text-nexus-blue " +
           (overview ? "font-medium text-nexus-text" : "text-nexus-subtext")
         }
       >
@@ -144,47 +149,59 @@ function MenuLink({ entry, overview = false }) {
 /* ---------- Mega menu grid — plain links with subtle icon chips ---------- */
 function MenuGrid({ active }) {
   const items = active.sections.flatMap((s) => s.items);
-  const twoCol = items.length > 6;
+  const twoCol = items.length >= 7;
+  const [first, ...rest] = items;
+  const gridStyle = twoCol
+    ? {
+        gridTemplateColumns: "repeat(2, 1fr)",
+        gridTemplateRows: `repeat(${Math.ceil(rest.length / 2)}, auto)`,
+        gridAutoFlow: "column",
+        columnGap: "8px",
+        rowGap: "4px",
+      }
+    : { gridTemplateColumns: "1fr", rowGap: "4px" };
   return (
-    <motion.div
-      variants={container}
-      initial="hidden"
-      animate="show"
-      className={twoCol ? "grid gap-x-12 gap-y-1.5 md:grid-cols-2" : "space-y-1.5"}
-    >
-      {items.map((entry, i) => (
-        <Fragment key={entry.href}>
-          <motion.div variants={itemV} className={twoCol && i === 0 ? "md:col-span-2" : ""}>
-            <MenuLink entry={entry} overview={i === 0} />
-          </motion.div>
-          {i === 0 && (
-            <div
-              className={(twoCol ? "md:col-span-2 " : "") + "mb-1 h-px w-full"}
-              style={{ background: "var(--nx-border)" }}
-            />
-          )}
-        </Fragment>
-      ))}
-    </motion.div>
+    <div>
+      {first && <MenuLink entry={first} overview />}
+      <div className="mx-3 my-1.5 h-px" style={{ background: "var(--nx-border)" }} />
+      <div className="grid" style={gridStyle}>
+        {rest.map((entry) => (
+          <MenuLink key={entry.href} entry={entry} />
+        ))}
+      </div>
+    </div>
   );
 }
 
 /* ---------- Shared mega panel — anchored to the navbar, viewport-safe ---------- */
-function SharedMegaPanel({ active, instantClose, onEnter, onClose }) {
+function SharedMegaPanel({ active, anchorLeft, instantClose, onEnter, onClose }) {
+  const reduce = useReducedMotion();
+  const [left, setLeft] = useState(16);
+
+  // Align with the trigger; if the box would pass the right edge, sit 16px from it.
+  // Measured when the new box mounts so the width is never the previous panel's.
+  const boxRef = (el) => {
+    if (!el) return;
+    const next = Math.max(16, Math.min(anchorLeft, window.innerWidth - 16 - el.offsetWidth));
+    setLeft((prev) => (prev === next ? prev : next));
+  };
+
   // On route navigation we skip AnimatePresence entirely so the panel unmounts
   // instantly (no exit animation lingering over the new page). Hover open/close
   // still goes through AnimatePresence for the animated transition.
   const content = active && (
     <motion.div
       key={active.label}
-      initial={{ opacity: 0, y: 10, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: 8, scale: 0.99 }}
-      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-      className="px-6 pt-3 lg:px-8"
+      initial={{ opacity: 0, y: reduce ? 0 : -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: reduce ? 0 : -4 }}
+      transition={{ duration: reduce ? 0 : 0.15, ease: "easeOut" }}
+      className="pt-2"
+      style={{ width: "max-content", maxWidth: "calc(100vw - 32px)" }}
     >
       <div
-        className="relative mx-auto w-[1040px] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[10px] border p-6 pt-5 shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
+        ref={boxRef}
+        className="relative rounded-xl border p-3 shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
         style={{ background: "var(--nx-white)", borderColor: "var(--nx-border)" }}
       >
         <MenuGrid active={active} />
@@ -192,7 +209,7 @@ function SharedMegaPanel({ active, instantClose, onEnter, onClose }) {
     </motion.div>
   );
   return (
-    <div className="absolute inset-x-0 top-full z-50" onMouseEnter={onEnter} onClick={onClose}>
+    <div className="absolute top-full z-50" style={{ left }} onMouseEnter={onEnter} onClick={onClose}>
       {instantClose ? content : <AnimatePresence mode="wait">{content}</AnimatePresence>}
     </div>
   );
@@ -202,7 +219,7 @@ function SharedMegaPanel({ active, instantClose, onEnter, onClose }) {
 function NavTrigger({ item, active, onHover }) {
   const open = active;
   return (
-    <div onMouseEnter={() => onHover(item)}>
+    <div onMouseEnter={(e) => onHover(item, e.currentTarget.getBoundingClientRect().left)}>
       <Link
         to={item.href}
         className="group relative flex items-center gap-1 px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300"
@@ -324,6 +341,7 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [activeMenu, setActiveMenu] = useState(null);
   const [instantClose, setInstantClose] = useState(false);
+  const [anchorLeft, setAnchorLeft] = useState(16);
   const closeTimer = useRef();
   const headerRef = useRef(null);
 
@@ -369,9 +387,10 @@ export default function Navbar() {
     };
   }, [activeMenu]);
 
-  const openMenu = (item) => {
+  const openMenu = (item, left = 16) => {
     clearTimeout(closeTimer.current);
     setInstantClose(false);
+    setAnchorLeft(left);
     setActiveMenu(item);
   };
   const cancelClose = () => clearTimeout(closeTimer.current);
@@ -434,7 +453,7 @@ export default function Navbar() {
         </div>
 
         {/* Shared mega panel — centered to navbar container, never overflows */}
-        <SharedMegaPanel active={activeMenu} instantClose={instantClose} onEnter={cancelClose} onClose={closeMenu} />
+        <SharedMegaPanel active={activeMenu} anchorLeft={anchorLeft} instantClose={instantClose} onEnter={cancelClose} onClose={closeMenu} />
       </header>
       <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>
