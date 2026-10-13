@@ -17,6 +17,13 @@ import CompanyPage from '@/pages/CompanyPage';
 import ServicesPage from '@/pages/ServicesPage';
 import SolutionsPage from '@/pages/SolutionsPage';
 import IndustriesPage from '@/pages/IndustriesPage';
+import Login from '@/pages/Login';
+import Register from '@/pages/Register';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
+import ProtectedRoute from '@/components/ProtectedRoute';
+import AdminGuard from '@/components/admin/AdminGuard';
+import AdminContent from '@/pages/AdminContent';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -63,6 +70,15 @@ const AuthenticatedApp = () => {
         <Route path="/insights/:category/:slug" element={<InsightsPage />} />
         <Route path="/company" element={<Navigate to="/company/about" replace />} />
         <Route path="/company/:page" element={<CompanyPage />} />
+      </Route>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login?returnTo=%2Fadmin%2Fcontent" replace />} />}>
+        <Route element={<AdminGuard />}>
+          <Route path="/admin/content" element={<AdminContent />} />
+        </Route>
       </Route>
       <Route path="*" element={<PageNotFound />} />
     </Routes>

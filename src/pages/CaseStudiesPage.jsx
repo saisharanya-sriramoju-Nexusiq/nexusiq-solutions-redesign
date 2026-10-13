@@ -1,5 +1,8 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import CaseStudyDetail from "@/components/content/CaseStudyDetail";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -10,8 +13,6 @@ import {
   Layers,
 } from "lucide-react";
 import {
-  caseStudies,
-  caseStudyMap,
   caseStudiesOverview,
   FUNCTIONAL_DOMAINS,
   INDUSTRY_VERTICALS,
@@ -34,16 +35,16 @@ function CaseCard({ c, index }) {
         className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="data-label !text-nexus-blue">{c.domain}</span>
+          <span className="data-label !text-nexus-blue">{c.domains}</span>
           <span className="rounded-md border border-nexus-border bg-nexus-bg/60 px-2 py-0.5 text-xs text-nexus-muted">
-            Client: {c.client}
+            Client: {c.client_name}
           </span>
         </div>
         <h4 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-nexus-navy group-hover:text-nexus-blue">
           {c.title}
         </h4>
         <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">
-          {c.businessNeed}
+          {c.summary}
         </p>
         <div className="mt-6 flex items-center justify-between border-t border-nexus-border/60 pt-4">
           <span className="text-xs font-medium text-nexus-muted">{c.industry}</span>
@@ -75,21 +76,32 @@ export default function CaseStudiesPage() {
 
   // Keep hooks unconditional: this calculation is harmless for detail routes
   // and preserves the same hook order when navigating between routes.
-  const filtered = useMemo(() => {
-    return caseStudies.filter((c) => {
-      const matchDomain =
-        selectedDomain === "All" ||
-        (c.domains && c.domains.includes(selectedDomain)) ||
-        c.domain.includes(selectedDomain);
-      const matchIndustry =
-        selectedIndustry === "All" || c.industry === selectedIndustry;
-      return matchDomain && matchIndustry;
-    });
-  }, [selectedDomain, selectedIndustry]);
+  const isDetail = splat.length === 1 && splat[0] !== "functional" && splat[0] !== "industry";
+
+  const { data: listData } = useQuery({
+    queryKey: ["public-content", "CaseStudy", selectedDomain, selectedIndustry],
+    enabled: !isDetail,
+    queryFn: () => {
+      const query = { status: "Published" };
+      if (selectedDomain !== "All") query.domains = { $regex: selectedDomain.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") };
+      if (selectedIndustry !== "All") query.industry = selectedIndustry;
+      return base44.entities.CaseStudy.filter(query, { sort: "-published_date", limit: 100 });
+    },
+  });
+  const filtered = listData?.items || [];
+
+  const { data: detailData, isLoading: detailLoading } = useQuery({
+    queryKey: ["public-content", "CaseStudy", "slug", splat[0]],
+    enabled: isDetail,
+    queryFn: () => base44.entities.CaseStudy.filter({ slug: splat[0], status: "Published" }, { limit: 1 }),
+  });
 
   // Detail view: /case-studies/:slug or /case-studies/:slug/
   if (splat.length === 1 && splat[0] !== "functional" && splat[0] !== "industry") {
-    const study = caseStudyMap[splat[0]];
+    if (detailLoading) {
+      return <div className="min-h-[60vh] pt-40 text-center text-nexus-muted">Loading…</div>;
+    }
+    const study = detailData?.items?.[0];
     if (!study) {
       return (
         <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 pt-40 text-center">
@@ -238,112 +250,6 @@ export default function CaseStudiesPage() {
           </div>
         )}
       </SectionShell>
-    </>
-  );
-}
-
-function CaseStudyDetail({ study }) {
-  useEffect(() => {
-    document.title = study.seoTitle || `${study.title} | NexusIQ Case Study`;
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc && study.metaDescription) {
-      metaDesc.setAttribute("content", study.metaDescription);
-    }
-  }, [study]);
-
-  return (
-    <>
-      {/* Hero header */}
-      <PageHero
-        title={study.title}
-        breadcrumb={[
-          { label: "Home", href: "/" },
-          { label: "Case Studies", href: "/case-studies/" },
-          { label: study.title }
-        ]}
-      >
-        {/* Engagement Metadata */}
-        <div className="flex flex-wrap items-center gap-6 border-t border-nexus-border/60 pt-6 text-sm">
-          <div>
-            <span className="text-nexus-muted">Client: </span>
-            <span className="font-medium text-nexus-navy">{study.client}</span>
-          </div>
-          <div className="h-4 w-px bg-nexus-border" />
-          <div>
-            <span className="text-nexus-muted">Domain: </span>
-            <span className="font-medium text-nexus-navy">{study.domain}</span>
-          </div>
-          <div className="h-4 w-px bg-nexus-border" />
-          <div>
-            <span className="text-nexus-muted">Industry: </span>
-            <span className="font-medium text-nexus-navy">{study.industry}</span>
-          </div>
-        </div>
-      </PageHero>
-
-      {/* Main Content & Sidebar */}
-      <section className="bg-nexus-bg section-pad">
-        <div className="page-container">
-          <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
-            {/* Exactly the 4 copy deck sections */}
-            <div className="space-y-8">
-              <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">The business need</h3>
-                <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
-                  {study.businessNeed}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">The delivered work</h3>
-                <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
-                  {study.deliveredWork}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">What the engagement demonstrates</h3>
-                <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
-                  {study.demonstrates}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">Applying the approach to your organisation</h3>
-                <p className="mt-3 text-sm md:text-base leading-relaxed text-nexus-subtext">
-                  {study.applyingApproach}
-                </p>
-              </div>
-            </div>
-
-            {/* Sidebar with only CTA & Related Links from copy deck */}
-            <aside className="space-y-6">
-              {study.cta && (
-                <div className="space-y-4 rounded-2xl border border-nexus-cyan/30 bg-nexus-cyan/5 p-6">
-                  <h3 className="font-heading text-base font-semibold text-nexus-navy">
-                    {study.cta.title}
-                  </h3>
-                  <p className="text-xs leading-relaxed text-nexus-subtext">
-                    {study.cta.description}
-                  </p>
-                  <Link
-                    to={study.cta.buttonHref}
-                    className="btn-aurora inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium"
-                  >
-                    {study.cta.buttonText}
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                  {study.cta.supportingText && (
-                    <p className="text-[11px] leading-relaxed text-nexus-muted">
-                      {study.cta.supportingText}
-                    </p>
-                  )}
-                </div>
-              )}
-            </aside>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

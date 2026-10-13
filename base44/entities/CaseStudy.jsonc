@@ -1,0 +1,146 @@
+{
+  "name": "CaseStudy",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Case study title"
+    },
+    "slug": {
+      "type": "string",
+      "description": "Unique URL slug, generated from the title"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Short summary shown on cards"
+    },
+    "challenge": {
+      "type": "string",
+      "description": "Rich text (HTML)"
+    },
+    "solution": {
+      "type": "string",
+      "description": "Rich text (HTML)"
+    },
+    "results": {
+      "type": "string",
+      "description": "Rich text (HTML)"
+    },
+    "applying_approach": {
+      "type": "string",
+      "description": "Rich text (HTML), optional closing section"
+    },
+    "industry": {
+      "type": "string",
+      "description": "Industry used by the public filter"
+    },
+    "domains": {
+      "type": "string",
+      "description": "Functional domains separated by semicolons, used by the public filter"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "Draft",
+        "Published"
+      ],
+      "default": "Draft"
+    },
+    "meta_title": {
+      "type": "string"
+    },
+    "meta_description": {
+      "type": "string"
+    },
+    "cta_title": {
+      "type": "string"
+    },
+    "cta_description": {
+      "type": "string"
+    },
+    "cta_button_text": {
+      "type": "string"
+    },
+    "cta_button_href": {
+      "type": "string"
+    },
+    "cta_supporting_text": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "Published"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "editor"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "editor"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "editor"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "editor"
+          }
+        }
+      ]
+    }
+  }
+}
