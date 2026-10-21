@@ -68,7 +68,20 @@ const NexEditorField = forwardRef(function NexEditorField({ value = "", onChange
     <div>
       {status === "loading" && <p className="text-sm text-nexus-muted">Loading editor…</p>}
       {status === "error" && (
-        <p className="text-sm text-destructive">The editor could not be loaded. Check your connection and reload.</p>
+        <p className="text-sm text-destructive">
+          The editor could not be loaded. Check your connection and{" "}
+          <button
+            type="button"
+            className="underline"
+            onClick={() => {
+              setStatus("loading");
+              setInitKey((k) => k + 1);
+            }}
+          >
+            try again
+          </button>
+          .
+        </p>
       )}
       <div ref={containerRef} />
     </div>

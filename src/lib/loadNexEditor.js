@@ -1,36 +1,59 @@
 const CSS_URL = "https://nexeditor.com/nexeditor/nexeditor.css";
 const JS_URL = "https://nexeditor.com/nexeditor/nexeditor.js";
+const ATTEMPTS = 3;
 
 let loadPromise = null;
 
-// Loads the NexEditor stylesheet and script exactly once per page, however many editors mount.
-export default function loadNexEditor() {
-  if (window.NexEditor) return Promise.resolve(window.NexEditor);
-  if (loadPromise) return loadPromise;
+function addStylesheet() {
+  if (document.querySelector(`link[data-nexeditor="css"]`)) return;
+  const link = document.createElement("link");
+  link.rel = "stylesheet";
+  link.href = CSS_URL;
+  link.dataset.nexeditor = "css";
+  document.head.appendChild(link);
+}
 
-  if (!document.querySelector(`link[data-nexeditor="css"]`)) {
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = CSS_URL;
-    link.dataset.nexeditor = "css";
-    document.head.appendChild(link);
-  }
-
-  loadPromise = new Promise((resolve, reject) => {
+function loadScript(attempt) {
+  return new Promise((resolve, reject) => {
     const script = document.createElement("script");
-    script.src = JS_URL;
+    // Later attempts bypass a cached failure
+    script.src = attempt === 0 ? JS_URL : `${JS_URL}?retry=${Date.now()}`;
     script.async = true;
     script.dataset.nexeditor = "js";
     script.onload = () => {
       if (window.NexEditor) resolve(window.NexEditor);
-      else reject(new Error("NexEditor script loaded but window.NexEditor is missing"));
+      else {
+        script.remove();
+        reject(new Error("NexEditor script loaded but window.NexEditor is missing"));
+      }
     };
     script.onerror = () => {
-      loadPromise = null;
       script.remove();
       reject(new Error("Failed to load NexEditor script"));
     };
     document.head.appendChild(script);
   });
+}
+
+// Loads the NexEditor stylesheet and script once per page, retrying on network failure.
+export default function loadNexEditor() {
+  if (window.NexEditor) return Promise.resolve(window.NexEditor);
+  if (loadPromise) return loadPromise;
+
+  addStylesheet();
+
+  loadPromise = (async () => {
+    let lastError;
+    for (let i = 0; i < ATTEMPTS; i++) {
+      try {
+        return await loadScript(i);
+      } catch (e) {
+        lastError = e;
+        await new Promise((r) => setTimeout(r, 800 * (i + 1)));
+      }
+    }
+    loadPromise = null;
+    throw lastError;
+  })();
   return loadPromise;
 }
