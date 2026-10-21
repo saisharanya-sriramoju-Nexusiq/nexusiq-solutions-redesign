@@ -10,6 +10,7 @@ import { slugify } from "@/lib/slug";
 import { insightCategories } from "@/data/content/insights";
 import RichTextField from "./RichTextField";
 import CoverImageField from "./CoverImageField";
+import { composeLegacyHtml, titleFromHtml } from "./caseStudyContent";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -42,7 +43,11 @@ function Field({ f, value, onChange, form }) {
 }
 
 export default function ContentForm({ config, record, onDone }) {
-  const [form, setForm] = useState(() => ({ status: "Draft", ...(record || {}) }));
+  const [form, setForm] = useState(() => {
+    const base = { status: "Draft", ...(record || {}) };
+    if (config.singleEditor && record && !record.content) base.content = composeLegacyHtml(record);
+    return base;
+  });
   const [slugEdited, setSlugEdited] = useState(!!record?.slug);
   const [saving, setSaving] = useState(null);
   const { toast } = useToast();
@@ -54,11 +59,12 @@ export default function ContentForm({ config, record, onDone }) {
     setForm((p) => ({ ...p, title: v, ...(slugEdited ? {} : { slug: slugify(v) }) }));
 
   const save = async (status) => {
-    if (!form.title?.trim()) {
-      toast({ title: "Title is required", variant: "destructive" });
+    const title = config.singleEditor ? titleFromHtml(form.content) : form.title;
+    if (!title?.trim()) {
+      toast({ title: config.singleEditor ? "Write the case study first. Its first line becomes the title." : "Title is required", variant: "destructive" });
       return;
     }
-    const slug = slugify(form.slug || form.title);
+    const slug = slugify(form.slug || title);
     if (!slug) {
       toast({ title: "Please enter a valid URL slug", variant: "destructive" });
       return;
@@ -74,6 +80,7 @@ export default function ContentForm({ config, record, onDone }) {
       const { id, created_date, updated_date, created_by_id, created_by, ...rest } = form;
       const data = {
         ...rest,
+        title,
         slug,
         status,
         published_date: status === "Published" ? rest.published_date || today() : rest.published_date,

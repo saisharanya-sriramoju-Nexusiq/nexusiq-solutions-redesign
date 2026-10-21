@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/page/PageHero";
 import RichContent from "@/components/content/RichContent";
 import { Image } from "@/components/ui/image";
+import { stripLeadingTitle } from "@/components/admin/caseStudyContent";
 
 const DEFAULT_CTA = {
   title: "Have a similar requirement?",
@@ -79,7 +80,12 @@ export default function CaseStudyDetail({ study }) {
               {study.cover_image && (
                 <Image src={study.cover_image} alt={study.title} className="aspect-video w-full rounded-2xl" />
               )}
-              {SECTIONS.filter(([, key]) => study[key]).map(([heading, key]) => (
+              {study.content && (
+                <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
+                  <RichContent html={stripLeadingTitle(study.content, study.title)} />
+                </div>
+              )}
+              {!study.content && SECTIONS.filter(([, key]) => study[key]).map(([heading, key]) => (
                 <div key={key} className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
                   <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">{heading}</h3>
                   <RichContent html={study[key]} />

@@ -21,6 +21,10 @@
       "type": "string",
       "description": "Short summary shown on cards"
     },
+    "content": {
+      "type": "string",
+      "description": "Entire case study as one rich text document (HTML). The title is its first line."
+    },
     "challenge": {
       "type": "string",
       "description": "Rich text (HTML)"

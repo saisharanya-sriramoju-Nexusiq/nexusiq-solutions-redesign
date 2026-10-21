@@ -286,6 +286,9 @@
   .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 }
 
+/* NexEditor sets a fixed wrapper height that is shorter than its toolbar + editing area */
+.nexeditor-container, .nexeditor-wrapper { height: auto !important; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
