@@ -1,4 +1,4 @@
-const CSS_URL = "https://nexeditor.com/nexeditor/nexeditor.css";
+const CSS_URL = "https://nexeditor.com/nexeditor/nexeditor-cdn.css";
 const JS_URL = "https://nexeditor.com/nexeditor/nexeditor.js";
 const ATTEMPTS = 3;
 
