@@ -21,12 +21,7 @@ export const CONTENT_TYPES = {
     publicPath: "/insights",
     singleEditor: true,
     fields: [
-      { name: "content", label: "Insight", type: "rich", required: true, hint: "Write the whole insight here. The first line becomes the title and the web address; the next paragraph becomes the summary." },
-      { name: "author", label: "Author", type: "text" },
-      { name: "category", label: "Category", type: "category" },
-      { name: "cover_image", label: "Cover image", type: "image" },
-      { name: "published_date", label: "Published date", type: "date" },
-      ...SEO_FIELDS,
+      { name: "content", label: "Insight", type: "rich", required: true, hint: "Write the whole insight here. The first line becomes the title and the web address; the next paragraph becomes the summary, and the first image becomes the cover." },
     ],
   },
 };

@@ -83,7 +83,10 @@ export default function ContentForm({ config, record, onDone }) {
         title,
         slug,
         status,
-        ...(config.entity === "Insight" ? { summary: summaryFromHtml(form.content) } : {}),
+        ...(config.entity === "Insight" ? {
+          summary: summaryFromHtml(form.content),
+          cover_image: new DOMParser().parseFromString(form.content || "", "text/html").querySelector("img")?.getAttribute("src") || rest.cover_image || "",
+        } : {}),
         published_date: status === "Published" ? rest.published_date || today() : rest.published_date,
       };
       if (record) await Entity.update(record.id, data);
