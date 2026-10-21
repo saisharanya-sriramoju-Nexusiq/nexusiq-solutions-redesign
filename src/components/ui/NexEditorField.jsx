@@ -80,7 +80,8 @@ const NexEditorField = forwardRef(function NexEditorField({ value = "", onChange
           >
             try again
           </button>
-          .
+          . If it keeps failing, make sure <strong>{window.location.hostname}</strong> is registered exactly
+          like this (no https://, no trailing slash) in your NexEditor dashboard.
         </p>
       )}
       <div ref={containerRef} />
