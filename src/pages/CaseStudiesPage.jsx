@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { stripHtml } from "@/lib/stripHtml";
 import CaseStudyDetail from "@/components/content/CaseStudyDetail";
 import { motion } from "framer-motion";
 import {
@@ -44,7 +45,7 @@ function CaseCard({ c, index }) {
           {c.title}
         </h4>
         <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">
-          {c.summary}
+          {stripHtml(c.summary)}
         </p>
         <div className="mt-6 flex items-center justify-between border-t border-nexus-border/60 pt-4">
           <span className="text-xs font-medium text-nexus-muted">{c.industry}</span>

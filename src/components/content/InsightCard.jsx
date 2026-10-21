@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
+import { stripHtml } from "@/lib/stripHtml";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -24,7 +25,7 @@ export default function InsightCard({ item, index }) {
             {item.title}
           </h4>
           {item.summary && (
-            <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">{item.summary}</p>
+            <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">{stripHtml(item.summary)}</p>
           )}
           <div className="mt-6 flex items-center justify-between border-t border-nexus-border/60 pt-4">
             <span className="text-xs font-medium text-nexus-muted">{item.author}</span>

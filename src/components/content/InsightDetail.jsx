@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import PageHero from "@/components/page/PageHero";
+import { stripHtml } from "@/lib/stripHtml";
 import RichContent from "@/components/content/RichContent";
 import { Image } from "@/components/ui/image";
 
@@ -17,7 +18,7 @@ export default function InsightDetail({ insight }) {
       <PageHero
         eyebrow={insight.category}
         title={insight.title}
-        subtitle={insight.summary}
+        subtitle={stripHtml(insight.summary)}
         breadcrumb={[
           { label: "Home", href: "/" },
           { label: "Insights", href: "/insights/" },
