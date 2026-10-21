@@ -10,7 +10,7 @@ import { slugify } from "@/lib/slug";
 import { insightCategories } from "@/data/content/insights";
 import RichTextField from "./RichTextField";
 import CoverImageField from "./CoverImageField";
-import { composeLegacyHtml, titleFromHtml } from "./caseStudyContent";
+import { composeLegacyHtml, titleFromHtml, summaryFromHtml } from "./caseStudyContent";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -83,6 +83,7 @@ export default function ContentForm({ config, record, onDone }) {
         title,
         slug,
         status,
+        ...(config.entity === "Insight" ? { summary: summaryFromHtml(form.content) } : {}),
         published_date: status === "Published" ? rest.published_date || today() : rest.published_date,
       };
       if (record) await Entity.update(record.id, data);

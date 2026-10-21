@@ -22,7 +22,11 @@
     },
     "summary": {
       "type": "string",
-      "description": "Short summary shown on cards"
+      "description": "Short summary shown on cards, taken from the first paragraph after the title"
+    },
+    "content": {
+      "type": "string",
+      "description": "Entire insight as one rich text document (HTML). The title is its first line."
     },
     "body": {
       "type": "string",
