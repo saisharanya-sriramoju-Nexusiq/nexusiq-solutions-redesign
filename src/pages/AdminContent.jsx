@@ -3,11 +3,14 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
 import { LogOut } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
 import DownloadRequests from "@/components/admin/DownloadRequests";
 import ContentManager from "@/components/admin/ContentManager";
 import { CONTENT_TYPES } from "@/components/admin/contentConfig";
 
 export default function AdminContent() {
+  const { user } = useAuth();
+  const isAdmin = user?.role === "admin";
   return (
     <div className="min-h-screen bg-muted/40">
       <header className="border-b bg-white">
@@ -27,12 +30,12 @@ export default function AdminContent() {
             {Object.entries(CONTENT_TYPES).map(([k, c]) => (
               <TabsTrigger key={k} value={k}>{c.label}</TabsTrigger>
             ))}
-            <TabsTrigger value="downloads">Download Requests</TabsTrigger>
+            {isAdmin && <TabsTrigger value="downloads">Download Requests</TabsTrigger>}
           </TabsList>
           {Object.entries(CONTENT_TYPES).map(([k, c]) => (
             <TabsContent key={k} value={k}><ContentManager config={c} /></TabsContent>
           ))}
-          <TabsContent value="downloads"><DownloadRequests /></TabsContent>
+          {isAdmin && <TabsContent value="downloads"><DownloadRequests /></TabsContent>}
         </Tabs>
       </main>
     </div>
