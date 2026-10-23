@@ -351,6 +351,10 @@
 .dark .bg-white { background-color: var(--nx-alt); }
 .dark .btn-cyan, .dark .btn-aurora { background: linear-gradient(120deg, #20CEE4, #2389E2); color: #040C22; }
 .dark .btn-outline-navy { border-color: #FFFFFF; color: #FFFFFF; }
+.dark .hero-cta-primary, .dark .hero-cta-secondary { border-radius: 9999px !important; }
+.dark .hero-cta-primary { border: 1px solid rgba(0, 119, 200, 0.6); font-weight: 500; }
+.dark .hero-cta-secondary { background: #131A33; border: 1px solid rgba(255, 255, 255, 0.14); color: #FFFFFF; font-weight: 700; }
+.dark .hero-cta-secondary:hover { background: #1B2442; }
 .dark img[alt="NexusIQ Solutions"] { filter: none !important; }
 
 /* NexEditor sets a fixed wrapper height that is shorter than its toolbar + editing area */

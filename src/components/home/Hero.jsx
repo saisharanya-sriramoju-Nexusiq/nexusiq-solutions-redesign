@@ -47,7 +47,7 @@ export default function Hero() {
             <MagneticButton>
               <Link
                 to="/company/contact"
-                className="btn-aurora group inline-flex items-center gap-2 px-8 py-4 text-lg font-medium"
+                className="btn-aurora hero-cta-primary group inline-flex items-center gap-2 px-8 py-4 text-lg font-medium"
               >
                 Discuss Your AI Priorities
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -55,7 +55,7 @@ export default function Hero() {
             </MagneticButton>
             <Link
               to="/services"
-              className="btn-outline-navy inline-flex items-center gap-2 px-8 py-4 text-lg font-medium"
+              className="btn-outline-navy hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 text-lg font-medium"
             >
               Explore Our Services
             </Link>
