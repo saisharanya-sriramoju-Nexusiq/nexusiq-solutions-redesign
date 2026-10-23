@@ -1,11 +1,14 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
-import PageHero from "@/components/page/PageHero";
-import RichContent from "@/components/content/RichContent";
-import { Image } from "@/components/ui/image";
-import DownloadLeadButtons from "@/components/content/DownloadLeadButtons";
 import { stripLeadingTitle } from "@/components/admin/caseStudyContent";
+import { parseCaseStudy } from "@/lib/parseCaseStudy";
+import { stripHtml } from "@/lib/stripHtml";
+import RichContent from "@/components/content/RichContent";
+import CaseHero from "@/components/content/case/CaseHero";
+import CaseChallenge from "@/components/content/case/CaseChallenge";
+import CaseTimeline from "@/components/content/case/CaseTimeline";
+import CaseBento from "@/components/content/case/CaseBento";
+import CaseOutcomes from "@/components/content/case/CaseOutcomes";
+import CaseCta from "@/components/content/case/CaseCta";
 
 const DEFAULT_CTA = {
   title: "Have a similar requirement?",
@@ -40,84 +43,32 @@ export default function CaseStudyDetail({ study }) {
     ? stripLeadingTitle(study.content, study.title)
     : SECTIONS.filter(([, key]) => study[key]).map(([heading, key]) => `<h2>${heading}</h2>${study[key]}`).join("");
 
+  const sections = parseCaseStudy(`<h1>x</h1>${exportHtml}`);
+  const [challenge, delivered, outcomes, approach] = sections;
+  const structured = sections.length >= 3;
+
+  // The intro line repeats the first section on most pages, so only show it when it adds something.
+  const summary = stripHtml(study.summary || "");
+  const subtitle = summary && !(challenge && challenge.items.join(" ") === summary) ? summary : "";
+
   return (
     <>
-      <PageHero
-        title={study.title}
-        breadcrumb={[
-          { label: "Home", href: "/" },
-          { label: "Case Studies", href: "/case-studies/" },
-          { label: study.title },
-        ]}
-      >
-        <div className="flex flex-wrap items-center gap-6 border-t border-nexus-border/60 pt-6 text-sm">
-          {study.client_name && (
-            <div>
-              <span className="text-nexus-muted">Client: </span>
-              <span className="font-medium text-nexus-navy">{study.client_name}</span>
-            </div>
-          )}
-          {study.domains && (
-            <>
-              <div className="h-4 w-px bg-nexus-border" />
-              <div>
-                <span className="text-nexus-muted">Domain: </span>
-                <span className="font-medium text-nexus-navy">{study.domains}</span>
-              </div>
-            </>
-          )}
-          {study.industry && (
-            <>
-              <div className="h-4 w-px bg-nexus-border" />
-              <div>
-                <span className="text-nexus-muted">Industry: </span>
-                <span className="font-medium text-nexus-navy">{study.industry}</span>
-              </div>
-            </>
-          )}
-        </div>
-      </PageHero>
-
-      <section className="bg-nexus-bg section-pad">
-        <div className="page-container">
-          <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
-            <div className="space-y-8">
-              <DownloadLeadButtons contentType="Case Study" title={study.title} slug={study.slug} html={exportHtml} />
-              {study.cover_image && (
-                <Image src={study.cover_image} alt={study.title} className="aspect-video w-full rounded-2xl" />
-              )}
-              {study.content && (
-                <div className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                  <RichContent html={stripLeadingTitle(study.content, study.title)} />
-                </div>
-              )}
-              {!study.content && SECTIONS.filter(([, key]) => study[key]).map(([heading, key]) => (
-                <div key={key} className="rounded-2xl border border-nexus-border bg-nexus-card/70 p-8">
-                  <h3 className="font-heading text-xl sm:text-2xl font-bold text-nexus-navy">{heading}</h3>
-                  <RichContent html={study[key]} />
-                </div>
-              ))}
-            </div>
-
-            <aside className="space-y-6">
-              <div className="space-y-4 rounded-2xl border border-nexus-cyan/30 bg-nexus-cyan/5 p-6">
-                <h3 className="font-heading text-base font-semibold text-nexus-navy">{cta.title}</h3>
-                <p className="text-xs leading-relaxed text-nexus-subtext">{cta.description}</p>
-                <Link
-                  to={cta.buttonHref}
-                  className="btn-aurora inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium"
-                >
-                  {cta.buttonText}
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-                {cta.supportingText && (
-                  <p className="text-[11px] leading-relaxed text-nexus-muted">{cta.supportingText}</p>
-                )}
-              </div>
-            </aside>
+      <CaseHero study={study} exportHtml={exportHtml} subtitle={subtitle} />
+      {structured ? (
+        <>
+          <CaseChallenge section={challenge} />
+          <CaseTimeline section={delivered} />
+          <CaseBento study={study} section={approach} />
+          <CaseOutcomes section={outcomes} />
+        </>
+      ) : (
+        <section className="bg-nexus-bg section-pad">
+          <div className="page-container max-w-3xl">
+            <RichContent html={exportHtml} />
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+      <CaseCta cta={cta} />
     </>
   );
 }

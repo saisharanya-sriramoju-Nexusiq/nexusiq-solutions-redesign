@@ -6,9 +6,10 @@ import { stripHtml } from "@/lib/stripHtml";
 
 const EASE = [0.16, 1, 0.3, 1];
 
-export default function InsightCard({ item, index }) {
+export default function InsightCard({ item, index, featured = false }) {
   return (
     <motion.div
+      className={featured ? "md:col-span-2 lg:col-span-3" : ""}
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -16,10 +17,10 @@ export default function InsightCard({ item, index }) {
     >
       <Link
         to={`/insights/${item.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
+        className={`group flex h-full flex-col overflow-hidden rounded-2xl ${featured ? "lg:flex-row" : ""} border border-nexus-border bg-nexus-card transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_8px_24px_rgba(0,22,90,0.08)]`}
       >
-        {item.cover_image && <Image src={item.cover_image} alt={item.title} className="aspect-video w-full" />}
-        <div className="flex flex-1 flex-col p-6">
+        {item.cover_image && <Image src={item.cover_image} alt={item.title} className={`aspect-video w-full ${featured ? "lg:w-1/2" : ""}`} />}
+        <div className={`flex flex-1 flex-col ${featured ? "p-6 lg:justify-center lg:p-10" : "p-6"}`}>
           {item.category && <span className="data-label !text-nexus-blue">{item.category}</span>}
           <h4 className="mt-3 font-heading text-lg md:text-xl font-bold text-nexus-navy group-hover:text-nexus-blue">
             {item.title}
