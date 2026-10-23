@@ -16,19 +16,31 @@ export function composeLegacyHtml(record) {
   return parts.join("");
 }
 
-// The title is the first line of the document.
-export function titleFromHtml(html = "") {
+// Non-empty text lines of the document; handles both block elements and loose text split by <br>.
+function textLines(html = "") {
   const doc = new DOMParser().parseFromString(html, "text/html");
-  const first = [...doc.body.children].find((el) => el.textContent.trim());
-  return (first ? first.textContent : "").trim().slice(0, 140);
+  doc.body.querySelectorAll("br").forEach((br) => br.replaceWith("\n"));
+  const lines = [];
+  doc.body.childNodes.forEach((node) => {
+    const text = (node.textContent || "").trim();
+    if (!text) return;
+    if (node.nodeType === 3) text.split("\n").forEach((l) => l.trim() && lines.push({ text: l.trim() }));
+    else lines.push({ text: text.split("\n")[0].trim(), el: node, full: text });
+  });
+  return lines;
 }
 
-// Text of the first block after the title, used as the card summary.
+// The title is the first line of the document.
+export function titleFromHtml(html = "") {
+  const first = textLines(html)[0];
+  return (first ? first.text : "").slice(0, 140);
+}
+
+// Text of the first line after the title, used as the card summary.
 export function summaryFromHtml(html = "") {
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  const blocks = [...doc.body.children].filter((el) => el.textContent.trim());
-  const next = blocks.slice(1).find((el) => /^(P|DIV)$/.test(el.tagName)) || blocks[1];
-  return (next ? next.textContent : "").trim().slice(0, 240);
+  const lines = textLines(html);
+  const next = lines[1];
+  return (next ? next.full || next.text : "").trim().slice(0, 240);
 }
 
 // Removes the first block when it repeats the title (the page hero already shows it).
