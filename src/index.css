@@ -355,7 +355,7 @@
 .dark .bg-white { background-color: var(--nx-card); }
 .dark footer.bg-nexus-navy { background-color: #030B24; }
 .dark header.fixed { border-bottom-color: rgba(31, 202, 227, 0.1) !important; }
-.dark .hero-bg.relative {
+.dark .hero-bg {
   background:
     radial-gradient(ellipse 55% 55% at 85% 12%, rgba(31, 202, 227, 0.22), transparent 70%),
     linear-gradient(180deg, #0A2A66 0%, #071B4D 40%, #030B24 100%);
