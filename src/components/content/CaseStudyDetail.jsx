@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import PageHero from "@/components/page/PageHero";
 import RichContent from "@/components/content/RichContent";
 import { Image } from "@/components/ui/image";
+import DownloadLeadButtons from "@/components/content/DownloadLeadButtons";
 import { stripLeadingTitle } from "@/components/admin/caseStudyContent";
 
 const DEFAULT_CTA = {
@@ -34,6 +35,10 @@ export default function CaseStudyDetail({ study }) {
     buttonHref: study.cta_button_href || DEFAULT_CTA.buttonHref,
     supportingText: study.cta_supporting_text,
   };
+
+  const exportHtml = study.content
+    ? stripLeadingTitle(study.content, study.title)
+    : SECTIONS.filter(([, key]) => study[key]).map(([heading, key]) => `<h2>${heading}</h2>${study[key]}`).join("");
 
   return (
     <>
@@ -77,6 +82,7 @@ export default function CaseStudyDetail({ study }) {
         <div className="page-container">
           <div className="grid gap-10 lg:grid-cols-[2fr_1fr]">
             <div className="space-y-8">
+              <DownloadLeadButtons contentType="Case Study" title={study.title} slug={study.slug} html={exportHtml} />
               {study.cover_image && (
                 <Image src={study.cover_image} alt={study.title} className="aspect-video w-full rounded-2xl" />
               )}

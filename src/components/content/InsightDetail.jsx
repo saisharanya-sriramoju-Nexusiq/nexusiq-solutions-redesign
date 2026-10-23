@@ -3,6 +3,7 @@ import PageHero from "@/components/page/PageHero";
 import { stripHtml } from "@/lib/stripHtml";
 import RichContent from "@/components/content/RichContent";
 import { Image } from "@/components/ui/image";
+import DownloadLeadButtons from "@/components/content/DownloadLeadButtons";
 import { stripLeadingTitle } from "@/components/admin/caseStudyContent";
 
 export default function InsightDetail({ insight }) {
@@ -31,6 +32,14 @@ export default function InsightDetail({ insight }) {
       <section className="bg-nexus-bg section-pad">
         <div className="page-container">
           <div className="max-w-3xl">
+            <div className="mb-8">
+              <DownloadLeadButtons
+                contentType="Insight"
+                title={insight.title}
+                slug={insight.slug}
+                html={insight.content ? stripLeadingTitle(insight.content, insight.title) : insight.body || ""}
+              />
+            </div>
             {insight.cover_image && (
               <Image src={insight.cover_image} alt={insight.title} className="mb-8 aspect-video w-full rounded-2xl" />
             )}
