@@ -360,6 +360,7 @@
     radial-gradient(ellipse 55% 55% at 85% 12%, rgba(31, 202, 227, 0.22), transparent 70%),
     linear-gradient(180deg, #0A2A66 0%, #071B4D 40%, #030B24 100%);
 }
+.dark .cta-card { background: transparent; border: 0 !important; box-shadow: none; }
 .dark .audience-strip { background-color: #01061B; }
 .dark .process-home { background-color: #03152D; }
 .dark .btn-cyan, .dark .btn-aurora { background: linear-gradient(120deg, #20CEE4, #2389E2); color: #040C22; }

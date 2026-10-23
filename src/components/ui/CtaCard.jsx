@@ -2,7 +2,7 @@
 export default function CtaCard({ eyebrow, title, subtitle, headingRef, subtitleRef, children }) {
   return (
     <div
-      className="mx-auto flex w-fit max-w-full flex-col items-center rounded-[20px] bg-nexus-navy text-center shadow-[0_12px_32px_rgba(0,22,90,0.12)]"
+      className="cta-card mx-auto flex w-fit max-w-full flex-col items-center rounded-[20px] bg-nexus-navy text-center shadow-[0_12px_32px_rgba(0,22,90,0.12)]"
       style={{
         padding: "clamp(1.75rem, 1.1rem + 2.6vw, 4rem) clamp(1.25rem, 0.6rem + 3.2vw, 4.5rem)",
         border: "1px solid rgba(0,180,245,0.25)",
