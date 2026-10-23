@@ -357,8 +357,8 @@
 .dark header.fixed { border-bottom-color: rgba(31, 202, 227, 0.1) !important; }
 .dark .hero-bg.relative {
   background:
-    radial-gradient(ellipse 60% 70% at 78% 55%, rgba(35, 137, 226, 0.28), transparent 70%),
-    linear-gradient(135deg, #040B26 0%, #061540 50%, #0A2A5C 100%);
+    radial-gradient(ellipse 55% 55% at 85% 12%, rgba(31, 202, 227, 0.22), transparent 70%),
+    linear-gradient(180deg, #0A2A66 0%, #071B4D 40%, #030B24 100%);
 }
 .dark .audience-strip { background-color: #01061B; }
 .dark .process-home { background-color: #03152D; }
