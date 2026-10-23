@@ -104,7 +104,7 @@ export default function InsightsPage() {
         {items.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {items.map((item, i) => (
-              <InsightCard key={item.id} item={item} index={i} />
+              <InsightCard key={item.id} item={item} index={i} featured={i === 0 && items.length > 1} />
             ))}
           </div>
         ) : (

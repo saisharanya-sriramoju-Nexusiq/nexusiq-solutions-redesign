@@ -2,12 +2,9 @@ import { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { stripHtml } from "@/lib/stripHtml";
 import CaseStudyDetail from "@/components/content/CaseStudyDetail";
-import { motion } from "framer-motion";
 import {
   ArrowRight,
-  ArrowUpRight,
   RotateCcw,
   Filter,
   Building2,
@@ -21,42 +18,7 @@ import {
 import PageHero from "@/components/page/PageHero";
 import SectionShell from "@/components/page/SectionShell";
 
-const EASE = [0.16, 1, 0.3, 1];
-
-function CaseCard({ c, index }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: (index % 3) * 0.08, ease: EASE }}
-    >
-      <Link
-        to={`/case-studies/${c.slug}/`}
-        className="group flex h-full flex-col rounded-2xl border border-nexus-border bg-nexus-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="data-label !text-nexus-blue">{c.domains}</span>
-          <span className="rounded-md border border-nexus-border bg-nexus-bg/60 px-2 py-0.5 text-xs text-nexus-muted">
-            Client: {c.client_name}
-          </span>
-        </div>
-        <h4 className="mt-4 font-heading text-lg md:text-xl lg:text-2xl font-bold text-nexus-navy group-hover:text-nexus-blue">
-          {c.title}
-        </h4>
-        <p className="mt-3 flex-1 text-sm md:text-base leading-relaxed text-nexus-subtext">
-          {stripHtml(c.summary)}
-        </p>
-        <div className="mt-6 flex items-center justify-between border-t border-nexus-border/60 pt-4">
-          <span className="text-xs font-medium text-nexus-muted">{c.industry}</span>
-          <span className="inline-flex items-center gap-1 text-xs font-medium text-nexus-subtext group-hover:text-nexus-blue">
-            Read case study <ArrowUpRight className="h-3.5 w-3.5" />
-          </span>
-        </div>
-      </Link>
-    </motion.div>
-  );
-}
+import CaseStudyCard from "@/components/content/CaseStudyCard";
 
 export default function CaseStudiesPage() {
   const params = useParams();
@@ -228,7 +190,7 @@ export default function CaseStudiesPage() {
         {filtered.length > 0 ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((c, i) => (
-              <CaseCard key={c.slug} c={c} index={i} />
+              <CaseStudyCard key={c.slug} c={c} index={i} featured={i === 0 && !hasActiveFilters && filtered.length > 1} />
             ))}
           </div>
         ) : (
