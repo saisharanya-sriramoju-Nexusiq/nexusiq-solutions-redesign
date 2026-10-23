@@ -36,13 +36,23 @@ function loadScript(attempt) {
 }
 
 // NexEditor's stylesheet has global rules that restyle the rest of the admin UI, so it is removed when the editor closes.
+// The script also injects global <style> tags (modal/utility rules) that override the admin list layout; they are
+// detached with the editor and put back the next time it opens.
+const INJECTED = 'style[data-nexeditor-immediate-modal], style[data-nexeditor-modal-fix]';
+const detachedStyles = [];
+
 export function removeNexEditorStyles() {
   document.querySelectorAll('link[data-nexeditor="css"]').forEach((l) => l.remove());
+  document.querySelectorAll(INJECTED).forEach((s) => {
+    detachedStyles.push(s);
+    s.remove();
+  });
 }
 
 // Loads the NexEditor stylesheet and script once per page, retrying on network failure.
 export default function loadNexEditor() {
   addStylesheet();
+  detachedStyles.splice(0).forEach((s) => document.head.appendChild(s));
   if (window.NexEditor) return Promise.resolve(window.NexEditor);
   if (loadPromise) return loadPromise;
 
