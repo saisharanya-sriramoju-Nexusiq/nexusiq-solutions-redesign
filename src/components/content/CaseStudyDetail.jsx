@@ -59,7 +59,7 @@ export default function CaseStudyDetail({ study }) {
           </div>
         </section>
       )}
-      <CaseCta cta={cta} />
+      <CaseCta cta={cta} study={study} exportHtml={exportHtml} />
     </>
   );
 }
