@@ -132,7 +132,7 @@ export default function ProcessHome() {
     <section
       ref={ref}
       id="process"
-      className="relative overflow-hidden bg-nexus-surface section-pad"
+      className="process-home relative overflow-hidden bg-nexus-surface section-pad"
     >
 
       {/* Content */}

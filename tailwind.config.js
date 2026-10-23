@@ -47,7 +47,7 @@ module.exports = {
                 nexus: {
                     bg: 'rgb(var(--nx-white-rgb) / <alpha-value>)',
                     surface: 'rgb(var(--nx-alt-rgb) / <alpha-value>)',
-                    card: 'rgb(var(--nx-white-rgb) / <alpha-value>)',
+                    card: 'rgb(var(--nx-card-rgb) / <alpha-value>)',
                     elevated: 'rgb(var(--nx-tint-rgb) / <alpha-value>)',
                     tint: 'rgb(var(--nx-tint-rgb) / <alpha-value>)',
                     border: 'var(--nx-border)',
