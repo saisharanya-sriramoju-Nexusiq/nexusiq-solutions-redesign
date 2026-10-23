@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, forwardRef, useImperativeHandle } from "react";
-import loadNexEditor from "@/lib/loadNexEditor";
+import loadNexEditor, { removeNexEditorStyles } from "@/lib/loadNexEditor";
 
 // Controlled NexEditor wrapper. value = HTML string, onChange(html) fires on edits.
 // Ref exposes getHtml() and setHtml(html).
@@ -55,6 +55,8 @@ const NexEditorField = forwardRef(function NexEditorField({ value = "", onChange
       if (container) container.innerHTML = "";
     };
   }, [initKey]);
+
+  useEffect(() => removeNexEditorStyles, []);
 
   // External value change (e.g. a record loaded for editing) that the editor didn't produce.
   useEffect(() => {

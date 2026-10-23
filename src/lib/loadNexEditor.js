@@ -35,12 +35,16 @@ function loadScript(attempt) {
   });
 }
 
+// NexEditor's stylesheet has global rules that restyle the rest of the admin UI, so it is removed when the editor closes.
+export function removeNexEditorStyles() {
+  document.querySelectorAll('link[data-nexeditor="css"]').forEach((l) => l.remove());
+}
+
 // Loads the NexEditor stylesheet and script once per page, retrying on network failure.
 export default function loadNexEditor() {
+  addStylesheet();
   if (window.NexEditor) return Promise.resolve(window.NexEditor);
   if (loadPromise) return loadPromise;
-
-  addStylesheet();
 
   loadPromise = (async () => {
     let lastError;
