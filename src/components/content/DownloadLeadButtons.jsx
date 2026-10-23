@@ -49,12 +49,12 @@ export default function DownloadLeadButtons({ contentType, title, slug, html }) 
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
-        <button type="button" onClick={() => setFormat("pdf")} className="inline-flex items-center gap-2 text-lg font-medium text-nexus-blue transition-colors hover:text-nexus-navy">
-          <Download className="h-6 w-6" /> PDF
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <button type="button" onClick={() => setFormat("pdf")} className="inline-flex items-center gap-2 text-sm font-medium text-nexus-blue transition-colors hover:text-nexus-navy">
+          <Download className="h-4 w-4" /> PDF
         </button>
-        <button type="button" onClick={() => setFormat("word")} className="inline-flex items-center gap-2 text-lg font-medium text-nexus-blue transition-colors hover:text-nexus-navy">
-          <Download className="h-6 w-6" /> Word
+        <button type="button" onClick={() => setFormat("word")} className="inline-flex items-center gap-2 text-sm font-medium text-nexus-blue transition-colors hover:text-nexus-navy">
+          <Download className="h-4 w-4" /> Word
         </button>
       </div>
 
