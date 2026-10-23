@@ -4,10 +4,7 @@ import { parseCaseStudy } from "@/lib/parseCaseStudy";
 import { stripHtml } from "@/lib/stripHtml";
 import RichContent from "@/components/content/RichContent";
 import CaseHero from "@/components/content/case/CaseHero";
-import CaseChallenge from "@/components/content/case/CaseChallenge";
-import CaseTimeline from "@/components/content/case/CaseTimeline";
-import CaseBento from "@/components/content/case/CaseBento";
-import CaseOutcomes from "@/components/content/case/CaseOutcomes";
+import CaseSections from "@/components/content/case/CaseSections";
 import CaseCta from "@/components/content/case/CaseCta";
 
 const DEFAULT_CTA = {
@@ -44,8 +41,7 @@ export default function CaseStudyDetail({ study }) {
     : SECTIONS.filter(([, key]) => study[key]).map(([heading, key]) => `<h2>${heading}</h2>${study[key]}`).join("");
 
   const sections = parseCaseStudy(`<h1>x</h1>${exportHtml}`);
-  const [challenge, delivered, outcomes, approach] = sections;
-  const structured = sections.length >= 3;
+  const challenge = sections[0];
 
   // The intro line repeats the first section on most pages, so only show it when it adds something.
   const summary = stripHtml(study.summary || "");
@@ -54,13 +50,8 @@ export default function CaseStudyDetail({ study }) {
   return (
     <>
       <CaseHero study={study} exportHtml={exportHtml} subtitle={subtitle} />
-      {structured ? (
-        <>
-          <CaseChallenge section={challenge} />
-          <CaseTimeline section={delivered} />
-          <CaseBento study={study} section={approach} />
-          <CaseOutcomes section={outcomes} />
-        </>
+      {sections.length > 0 ? (
+        <CaseSections sections={sections} />
       ) : (
         <section className="bg-nexus-bg section-pad">
           <div className="page-container max-w-3xl">
