@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ChevronRight, ArrowRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
-import DownloadLeadButtons from "@/components/content/DownloadLeadButtons";
 
 const EASE = [0.16, 1, 0.3, 1];
 
@@ -59,7 +58,6 @@ export default function CaseHero({ study, exportHtml, subtitle }) {
             <Link to="/company/contact/" className="btn-aurora inline-flex items-center gap-2 px-6 py-3 text-sm font-medium !text-white">
               Discuss a Similar Project <ArrowRight className="h-4 w-4" />
             </Link>
-            <DownloadLeadButtons contentType="Case Study" title={study.title} slug={study.slug} html={exportHtml} />
           </div>
         </motion.div>
 
