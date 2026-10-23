@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { FileText, FileDown, Loader2 } from "lucide-react";
+import { Download, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -49,9 +49,13 @@ export default function DownloadLeadButtons({ contentType, title, slug, html }) 
 
   return (
     <>
-      <div className="flex flex-wrap gap-3">
-        <Button type="button" onClick={() => setFormat("pdf")}><FileDown /> Download PDF</Button>
-        <Button type="button" variant="outline" onClick={() => setFormat("word")}><FileText /> Download Word</Button>
+      <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
+        <button type="button" onClick={() => setFormat("pdf")} className="inline-flex items-center gap-2 text-lg font-medium text-nexus-blue transition-colors hover:text-nexus-navy">
+          <Download className="h-6 w-6" /> PDF
+        </button>
+        <button type="button" onClick={() => setFormat("word")} className="inline-flex items-center gap-2 text-lg font-medium text-nexus-blue transition-colors hover:text-nexus-navy">
+          <Download className="h-6 w-6" /> Word
+        </button>
       </div>
 
       <Dialog open={!!format} onOpenChange={(o) => !o && close()}>
