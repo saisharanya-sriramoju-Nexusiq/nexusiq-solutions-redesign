@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ChevronRight, ArrowRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { Image } from "@/components/ui/image";
 
 const EASE = [0.16, 1, 0.3, 1];
@@ -52,12 +52,6 @@ export default function CaseHero({ study, exportHtml, subtitle }) {
             {study.client_name && <Meta label="Client">{study.client_name}</Meta>}
             {domains.length > 0 && <Meta label="Domain">{domains.join("  |  ")}</Meta>}
             {study.industry && <Meta label="Industry">{study.industry}</Meta>}
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link to="/company/contact/" className="btn-aurora inline-flex items-center gap-2 px-6 py-3 text-sm font-medium !text-white">
-              Discuss a Similar Project <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
         </motion.div>
 
