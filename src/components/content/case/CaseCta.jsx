@@ -21,7 +21,6 @@ export default function CaseCta({ cta, study, exportHtml }) {
               </Link>
               <DownloadLeadButtons contentType="Case Study" title={study.title} slug={study.slug} html={exportHtml} />
             </div>
-            {cta.supportingText && <p className="text-xs text-nexus-muted">{cta.supportingText}</p>}
           </div>
         </div>
       </div>
