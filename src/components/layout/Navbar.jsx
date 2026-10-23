@@ -10,6 +10,7 @@ import {
   Library, LayoutGrid, Mail, Briefcase,
 } from "lucide-react";
 import Logo from "./Logo";
+import ThemeToggle from "./ThemeToggle";
 import { navigation } from "@/data/navigation";
 
 const ICON_MAP = {
@@ -412,7 +413,7 @@ export default function Navbar() {
         onMouseEnter={cancelClose}
         onMouseLeave={scheduleClose}
         style={{
-          backgroundColor: "rgba(255,255,255,0.92)",
+          backgroundColor: "var(--nx-nav-bg)",
           backdropFilter: "blur(10px)",
           WebkitBackdropFilter: "blur(10px)",
           borderBottom: "1px solid var(--nx-border)",
@@ -439,6 +440,7 @@ export default function Navbar() {
 
           {/* CTAs */}
           <div className="hidden h-full items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
+            <ThemeToggle />
             <Link to="/company/contact">
               <MagneticButton className="btn-cyan group relative overflow-hidden px-4 py-2 text-xs sm:text-sm font-semibold">
                 Let's talk
@@ -447,9 +449,12 @@ export default function Navbar() {
           </div>
 
           {/* Mobile toggle */}
-          <button onClick={() => setMobileOpen(true)} className="rounded-lg p-1.5 text-nexus-subtext lg:hidden" aria-label="Open menu">
-            <Menu className="h-5 w-5" />
-          </button>
+          <div className="flex items-center gap-1 lg:hidden">
+            <ThemeToggle />
+            <button onClick={() => setMobileOpen(true)} className="rounded-lg p-1.5 text-nexus-subtext" aria-label="Open menu">
+              <Menu className="h-5 w-5" />
+            </button>
+          </div>
         </div>
 
         {/* Shared mega panel — centered to navbar container, never overflows */}
