@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import Logo from "./Logo";
 import ThemeToggle from "./ThemeToggle";
+import PalettePicker from "./PalettePicker";
 import { navigation } from "@/data/navigation";
 
 const ICON_MAP = {
@@ -57,125 +58,93 @@ function MagneticButton({ children, className, ...props }) {
   );
 }
 
-/* ---------- Mega menu content ---------- */
-const container = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.045, delayChildren: 0.05 } },
-};
-const itemV = {
-  hidden: { opacity: 0, y: 12 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
-};
+/* ---------- Mega menu panel ---------- */
+const EASE_OUT = [0.16, 1, 0.3, 1];
 
-function MegaCard({ entry }) {
-  return (
-    <Link
-      to={entry.href || "#"}
-      className="group relative flex items-start gap-3.5 overflow-hidden rounded-2xl border border-transparent p-3.5 transition-all duration-300 hover:border-nexus-cyan/50 hover:bg-white/[0.04]"
-    >
-      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-nexus-cyan/10 text-nexus-cyan ring-1 ring-nexus-cyan/20 transition-all duration-300 group-hover:scale-110 group-hover:bg-nexus-cyan/15 group-hover:shadow-[0_0_20px_rgba(31,202,227,0.25)]">
-        <NavIcon name={entry.icon} />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5">
-          <span className="text-sm md:text-base font-bold text-nexus-subtext transition-colors group-hover:text-nexus-cyan">
-            {entry.label}
-          </span>
-          {entry.isProduct && (
-            <ArrowRight className="h-3.5 w-3.5 text-nexus-cyan opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:opacity-100" />
-          )}
-        </span>
-        {entry.description && (
-          <span className="mt-0.5 block text-xs leading-relaxed text-nexus-muted">
-            {entry.description}
-          </span>
-        )}
-        {entry.isProduct && (
-          <span className="mt-1.5 block text-[11px] font-medium text-nexus-cyan/80">
-            Learn More
-          </span>
-        )}
-      </span>
-    </Link>
-  );
-}
-
-function FeaturedCard({ featured }) {
-  return (
-    <Link
-      to={featured.href || "#"}
-      className="group relative block h-full overflow-hidden rounded-2xl border border-nexus-cyan/20 bg-gradient-to-br from-nexus-brand/40 to-nexus-card p-5 transition-all duration-300 hover:border-nexus-cyan/45 hover:shadow-[0_0_40px_rgba(31,202,227,0.18)]"
-    >
-      <div className="absolute -right-10 -top-10 h-36 w-36 rounded-full bg-nexus-cyan/20 blur-3xl transition-opacity duration-500 group-hover:opacity-80" />
-      <div className="relative flex h-full flex-col">
-        <div className="data-label mb-2 text-nexus-highlight">{featured.tag}</div>
-        <div className="text-base font-semibold leading-snug text-nexus-heading">{featured.title}</div>
-        <p className="mt-2 flex-1 text-xs leading-relaxed text-nexus-subtext">{featured.description}</p>
-        <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-nexus-cyan">
-          {featured.cta}
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-        </span>
-      </div>
-    </Link>
-  );
-}
-
-/* ---------- Menu link — small cyan icon + label, glass hover ---------- */
-function MenuLink({ entry, overview = false }) {
+/** Overview row at the top of a panel (the section's hub page). */
+function HubLink({ entry }) {
   const location = useLocation();
   const isActive = location.pathname === entry.href;
   return (
     <Link
       to={entry.href}
-      className="group relative flex items-center gap-3 rounded-lg px-3 py-2.5 transition-colors duration-200 hover:bg-nexus-surface"
+      aria-current={isActive ? "page" : undefined}
+      className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 transition-colors duration-200 hover:bg-nexus-tint"
     >
-      {isActive && (
-        <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-full bg-nexus-cyan" aria-hidden="true" />
-      )}
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-nexus-tint text-nexus-blue transition-colors duration-200">
+      <span className="flex items-center gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-nexus-tint text-nexus-blue">
+          <NavIcon name={entry.icon} />
+        </span>
+        <span>
+          <span className="hud-readout block !text-[0.6rem]">Overview</span>
+          <span className="block text-sm font-bold text-nexus-text transition-colors group-hover:text-nexus-blue">{entry.label}</span>
+        </span>
+      </span>
+      <ArrowRight className="h-4 w-4 shrink-0 text-nexus-muted transition-transform duration-200 group-hover:translate-x-1 group-hover:text-nexus-blue" />
+    </Link>
+  );
+}
+
+/** One page link: icon chip and title. */
+function MegaItem({ entry }) {
+  const location = useLocation();
+  const isActive = location.pathname === entry.href;
+  return (
+    <Link
+      to={entry.href}
+      aria-current={isActive ? "page" : undefined}
+      className="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 transition-colors duration-200 hover:bg-nexus-tint"
+    >
+      {isActive && <span aria-hidden="true" className="absolute bottom-2 left-0 top-2 w-[3px] rounded-full bg-nexus-cyan" />}
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-nexus-tint text-nexus-blue transition-colors duration-200 group-hover:bg-nexus-card">
         <NavIcon name={entry.icon} />
       </span>
-      <span
-        className={
-          "whitespace-nowrap text-sm transition-colors duration-200 group-hover:text-nexus-blue " +
-          (overview ? "font-medium text-nexus-text" : "text-nexus-subtext")
-        }
-      >
-        {entry.label}
+      <span className="min-w-0">
+        <span className="block text-sm font-semibold leading-snug text-nexus-text transition-colors duration-200 group-hover:text-nexus-blue">
+          {entry.label}
+        </span>
       </span>
     </Link>
   );
 }
 
-/* ---------- Mega menu grid — plain links with subtle icon chips ---------- */
-function MenuGrid({ active }) {
+function MegaPanelBody({ active }) {
+  const reduce = useReducedMotion();
   const items = active.sections.flatMap((s) => s.items);
-  const twoCol = items.length >= 7;
-  const [first, ...rest] = items;
-  const gridStyle = twoCol
-    ? {
-        gridTemplateColumns: "repeat(2, 1fr)",
-        gridTemplateRows: `repeat(${Math.ceil(rest.length / 2)}, auto)`,
-        gridAutoFlow: "column",
-        columnGap: "8px",
-        rowGap: "4px",
-      }
-    : { gridTemplateColumns: "1fr", rowGap: "4px" };
+  const [hub, ...rest] = items;
+  const twoCols = rest.length > 5;
+
+  // items rise in one after another
+  const list = { hidden: {}, show: { transition: { staggerChildren: reduce ? 0 : 0.035, delayChildren: 0.04 } } };
+  const row = {
+    hidden: { opacity: 0, y: reduce ? 0 : 8 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.3, ease: EASE_OUT } },
+  };
+
   return (
     <div>
-      {first && <MenuLink entry={first} overview />}
-      <div className="mx-3 my-1.5 h-px" style={{ background: "var(--nx-border)" }} />
-      <div className="grid" style={gridStyle}>
-        {rest.map((entry) => (
-          <MenuLink key={entry.href} entry={entry} />
-        ))}
+      <div className="min-w-0">
+        <HubLink entry={hub} />
+        <div className="mx-3 my-1.5 h-px" style={{ background: "var(--nx-border)" }} />
+        <motion.div
+          variants={list}
+          initial="hidden"
+          animate="show"
+          className={`grid gap-x-1 gap-y-0.5 ${twoCols ? "sm:grid-cols-2" : ""}`}
+        >
+          {rest.map((entry) => (
+            <motion.div key={entry.href} variants={row}>
+              <MegaItem entry={entry} />
+            </motion.div>
+          ))}
+        </motion.div>
       </div>
     </div>
   );
 }
 
 /* ---------- Shared mega panel — anchored to the navbar, viewport-safe ---------- */
-function SharedMegaPanel({ active, anchorLeft, instantClose, onEnter, onClose }) {
+function SharedMegaPanel({ active, anchorLeft, instantClose, onEnter, onClose, panelRef, onKeyDown }) {
   const reduce = useReducedMotion();
   const [left, setLeft] = useState(16);
 
@@ -187,43 +156,67 @@ function SharedMegaPanel({ active, anchorLeft, instantClose, onEnter, onClose })
     setLeft((prev) => (prev === next ? prev : next));
   };
 
+  // menus with many entries get a wider panel so their two columns stay comfortable
+  const wide = active ? active.sections.flatMap((s) => s.items).length - 1 > 5 : false;
+
   // On route navigation we skip AnimatePresence entirely so the panel unmounts
   // instantly (no exit animation lingering over the new page). Hover open/close
   // still goes through AnimatePresence for the animated transition.
   const content = active && (
     <motion.div
       key={active.label}
-      initial={{ opacity: 0, y: reduce ? 0 : -4 }}
+      initial={{ opacity: 0, y: reduce ? 0 : -6 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: reduce ? 0 : -4 }}
-      transition={{ duration: reduce ? 0 : 0.15, ease: "easeOut" }}
+      exit={{ opacity: 0, y: reduce ? 0 : -6 }}
+      transition={{ duration: reduce ? 0 : 0.18, ease: "easeOut" }}
       className="pt-2"
-      style={{ width: "max-content", maxWidth: "calc(100vw - 32px)" }}
     >
       <div
         ref={boxRef}
-        className="relative rounded-xl border p-3 shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
+        className={`relative rounded-2xl border p-3 shadow-[0_24px_60px_-24px_rgba(20,17,15,0.4)] ${
+          wide ? "w-[min(600px,calc(100vw-32px))]" : "w-[min(420px,calc(100vw-32px))]"
+        }`}
         style={{ background: "var(--nx-white)", borderColor: "var(--nx-border)" }}
       >
-        <MenuGrid active={active} />
+        <MegaPanelBody active={active} />
       </div>
     </motion.div>
   );
   return (
-    <div className="absolute top-full z-50" style={{ left }} onMouseEnter={onEnter} onClick={onClose}>
+    <div
+      ref={panelRef}
+      role="group"
+      aria-label={active ? `${active.label} menu` : undefined}
+      className="absolute top-full z-50"
+      style={{ left }}
+      onMouseEnter={onEnter}
+      onClick={onClose}
+      onKeyDown={onKeyDown}
+    >
       {instantClose ? content : <AnimatePresence mode="wait">{content}</AnimatePresence>}
     </div>
   );
 }
 
 /* ---------- Nav trigger ---------- */
-function NavTrigger({ item, active, onHover }) {
+function NavTrigger({ item, active, current, onHover, register }) {
   const open = active;
   return (
-    <div onMouseEnter={(e) => onHover(item, e.currentTarget.getBoundingClientRect().left)}>
+    <div onMouseEnter={(e) => onHover(item, e.currentTarget.getBoundingClientRect().left, false)}>
       <Link
         to={item.href}
-        className="group relative flex items-center gap-1 px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300"
+        ref={(el) => register(item.label, el)}
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-current={current ? "page" : undefined}
+        onKeyDown={(e) => {
+          // keyboard users: Down arrow opens the panel and moves into it
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            onHover(item, e.currentTarget.getBoundingClientRect().left, true);
+          }
+        }}
+        className="group relative flex items-center gap-1 px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300 whitespace-nowrap lg:px-[clamp(0.1rem,0.3vw,0.5rem)] lg:text-[clamp(10px,1.05vw,12px)] xl:px-[clamp(0.2rem,calc(1.4vw_-_0.85rem),0.38rem)] xl:text-[11px] xl:uppercase xl:tracking-[0.1em]"
         style={{ color: "var(--nx-navy)" }}
       >
         {item.label}
@@ -239,13 +232,14 @@ function NavTrigger({ item, active, onHover }) {
   );
 }
 
-function NavLink({ item }) {
+function NavLink({ item, onEnter }) {
   const location = useLocation();
   const isActive = location.pathname === item.href;
   return (
     <Link
       to={item.href}
-      className="group relative flex items-center px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300"
+      onMouseEnter={onEnter}
+      className="group relative flex items-center px-3 py-1.5 text-xs sm:text-[13px] md:text-sm font-semibold tracking-tight transition-colors duration-300 whitespace-nowrap lg:px-[clamp(0.1rem,0.3vw,0.5rem)] lg:text-[clamp(10px,1.05vw,12px)] xl:px-[clamp(0.2rem,calc(1.4vw_-_0.85rem),0.38rem)] xl:text-[11px] xl:uppercase xl:tracking-[0.1em]"
       style={{ color: "var(--nx-navy)" }}
     >
       {item.label}
@@ -275,7 +269,7 @@ function MobileDrawer({ open, onClose }) {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed right-0 top-0 z-[70] h-full w-[88%] max-w-sm overflow-y-auto bg-nexus-bg lg:hidden"
+            data-lenis-prevent className="fixed right-0 top-0 z-[70] h-full w-[88%] max-w-sm overflow-y-auto bg-nexus-bg lg:hidden"
           >
             <div className="flex items-center justify-between border-b border-nexus-border p-5">
               <Logo variant="nav" className="h-[40px]" />
@@ -345,6 +339,9 @@ export default function Navbar() {
   const [anchorLeft, setAnchorLeft] = useState(16);
   const closeTimer = useRef();
   const headerRef = useRef(null);
+  const panelRef = useRef(null);
+  const triggers = useRef({});
+  const focusPanel = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
@@ -353,9 +350,6 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Close any open mega menu immediately on route change (no exit animation,
-  // so it never lingers over the newly navigated page). Hover-open/close still
-  // use the normal animated transition via the instantClose flag below.
   // Close any open mega menu immediately on route change (no exit animation,
   // so it never lingers over the newly navigated page). Hover-open/close still
   // use the normal animated transition via the instantClose flag below.
@@ -388,12 +382,24 @@ export default function Navbar() {
     };
   }, [activeMenu]);
 
-  const openMenu = (item, left = 16) => {
+  // keyboard open: once the panel has mounted, move focus to its first link
+  useEffect(() => {
+    if (activeMenu && focusPanel.current) {
+      focusPanel.current = false;
+      const id = requestAnimationFrame(() => panelRef.current?.querySelector("a")?.focus());
+      return () => cancelAnimationFrame(id);
+    }
+    return undefined;
+  }, [activeMenu]);
+
+  const openMenu = (item, left = 16, viaKeyboard = false) => {
     clearTimeout(closeTimer.current);
     setInstantClose(false);
     setAnchorLeft(left);
+    focusPanel.current = viaKeyboard;
     setActiveMenu(item);
   };
+  const register = (label, el) => { triggers.current[label] = el; };
   const cancelClose = () => clearTimeout(closeTimer.current);
   const scheduleClose = () => {
     clearTimeout(closeTimer.current);
@@ -403,6 +409,16 @@ export default function Navbar() {
     clearTimeout(closeTimer.current);
     setInstantClose(false);
     setActiveMenu(null);
+  };
+
+  // arrow keys move through the open panel; Esc closes it and hands focus back to its trigger
+  const onPanelKeyDown = (e) => {
+    const links = [...(panelRef.current?.querySelectorAll("a") ?? [])];
+    const i = links.indexOf(document.activeElement);
+    if (e.key === "ArrowDown") { e.preventDefault(); links[(i + 1) % links.length]?.focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); links[(i - 1 + links.length) % links.length]?.focus(); }
+    else if (e.key === "Escape") { const t = triggers.current[activeMenu?.label]; closeMenu(); t?.focus(); }
+    else if (e.key === "Tab") { closeMenu(); }
   };
 
   return (
@@ -428,21 +444,29 @@ export default function Navbar() {
           </Link>
 
           {/* Center nav */}
-          <nav className="hidden h-full items-center lg:flex">
+          <nav className="nav-pill my-auto hidden h-[42px] items-center lg:flex">
             {navigation.map((item) =>
               item.type === "link" ? (
-                <NavLink key={item.label} item={item} />
+                <NavLink key={item.label} item={item} onEnter={scheduleClose} />
               ) : (
-                <NavTrigger key={item.label} item={item} active={activeMenu?.label === item.label} onHover={openMenu} />
+                <NavTrigger
+                  key={item.label}
+                  item={item}
+                  active={activeMenu?.label === item.label}
+                  current={location.pathname === item.href || location.pathname.startsWith(item.href.replace(/\/$/, "") + "/")}
+                  onHover={openMenu}
+                  register={register}
+                />
               )
             )}
           </nav>
 
           {/* CTAs */}
           <div className="hidden h-full items-center gap-3 lg:flex" onMouseEnter={scheduleClose}>
+            <PalettePicker />
             <ThemeToggle />
             <Link to="/company/contact">
-              <MagneticButton className="btn-cyan group relative overflow-hidden px-4 py-2 text-xs sm:text-sm font-semibold">
+              <MagneticButton className="btn-cyan group relative overflow-hidden whitespace-nowrap px-4 py-2 text-xs sm:text-sm font-semibold">
                 Let's talk
               </MagneticButton>
             </Link>
@@ -450,6 +474,7 @@ export default function Navbar() {
 
           {/* Mobile toggle */}
           <div className="flex items-center gap-1 lg:hidden">
+            <PalettePicker />
             <ThemeToggle />
             <button onClick={() => setMobileOpen(true)} className="rounded-lg p-1.5 text-nexus-subtext" aria-label="Open menu">
               <Menu className="h-5 w-5" />
@@ -458,7 +483,15 @@ export default function Navbar() {
         </div>
 
         {/* Shared mega panel — centered to navbar container, never overflows */}
-        <SharedMegaPanel active={activeMenu} anchorLeft={anchorLeft} instantClose={instantClose} onEnter={cancelClose} onClose={closeMenu} />
+        <SharedMegaPanel
+          active={activeMenu}
+          anchorLeft={anchorLeft}
+          instantClose={instantClose}
+          onEnter={cancelClose}
+          onClose={closeMenu}
+          panelRef={panelRef}
+          onKeyDown={onPanelKeyDown}
+        />
       </header>
       <MobileDrawer open={mobileOpen} onClose={() => setMobileOpen(false)} />
     </>

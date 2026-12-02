@@ -57,6 +57,7 @@ module.exports = {
                     cyan: 'rgb(var(--nx-cyan-rgb) / <alpha-value>)',
                     'cyan-hover': 'var(--nx-cyan-hover)',
                     highlight: 'rgb(var(--nx-cyan-rgb) / <alpha-value>)',
+                    orange: 'rgb(var(--nx-orange-rgb) / <alpha-value>)',
                     navy: 'rgb(var(--nx-navy-rgb) / <alpha-value>)',
                     'navy-hover': 'var(--nx-navy-hover)',
                     'on-navy': 'var(--nx-footer-muted)',
@@ -84,6 +85,7 @@ module.exports = {
                 }
             },
             fontFamily: {
+                display: ['Orbitron', 'Gotham', 'system-ui', 'sans-serif'],
                 gotham: ['Gotham', 'system-ui', 'sans-serif'],
                 sans: ['Gotham', 'system-ui', 'sans-serif'],
             },

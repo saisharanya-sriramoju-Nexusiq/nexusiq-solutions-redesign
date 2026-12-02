@@ -1,70 +1,61 @@
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
-import {
-  ArrowUpRight, Car, Factory, Landmark, Cpu, Heart,
-  ShoppingCart, Flame, Briefcase, Building2,
-} from "lucide-react";
 import { useHomeVariants } from "@/lib/homeMotion";
-import IndustriesMarquee from "./IndustriesMarquee";
+import { DecryptText, BlurIn, ScrollFill, spotlight } from "./starterMotion";
+import MascotAccent from "@/components/mascot/MascotAccent";
 
 const INDUSTRIES = [
-  { label: "Automotive", href: "/industries/automotive", icon: Car },
-  { label: "Manufacturing", href: "/industries/manufacturing", icon: Factory },
-  { label: "Banking and Financial Services", href: "/industries/banking-financial-services", icon: Landmark },
-  { label: "Technology", href: "/industries/technology", icon: Cpu },
-  { label: "Healthcare and Life Sciences", href: "/industries/healthcare-life-sciences", icon: Heart },
-  { label: "Retail and Consumer", href: "/industries/retail-consumer", icon: ShoppingCart },
-  { label: "Oil and Gas", href: "/industries/oil-gas", icon: Flame },
-  { label: "Enterprise Services", href: "/industries/enterprise-services", icon: Briefcase },
-  { label: "Government and Public Sector", href: "/industries/government-public-sector", icon: Building2 },
+  { label: "Oil and gas", href: "/industries/oil-gas" },
+  { label: "Enterprise services", href: "/industries/enterprise-services" },
+  { label: "Government and public sector", href: "/industries/government-public-sector" },
+  { label: "Automotive", href: "/industries/automotive" },
+  { label: "Manufacturing", href: "/industries/manufacturing" },
+  { label: "Banking and financial services", href: "/industries/banking-financial-services" },
+  { label: "Technology", href: "/industries/technology" },
 ];
 
 export default function IndustriesSection() {
   const v = useHomeVariants();
   return (
-    <section id="industries" className="relative bg-nexus-bg section-pad">
+    <section id="industries" className="relative bg-nexus-surface section-pad">
+      {/* mascot in the empty side gutter beside the heading (wide screens only) */}
+      <MascotAccent pose="compliance" side="left" className="absolute top-20 left-[2.5%] hidden min-[1180px]:block" imgClass="h-[190px]" />
       <div className="page-container">
-        {/* Centered header */}
-        <motion.div {...v.heading} className="mx-auto max-w-3xl text-center">
-          <div className="mb-5 flex items-center justify-center gap-3">
-            <span className="h-px w-[26px] bg-nexus-cyan" />
-            <span className="text-xs font-medium uppercase tracking-[0.2em] text-nexus-blue">
-              Industry understanding
-            </span>
+        <motion.div {...v.heading} className="flex flex-col items-center gap-5 text-center">
+          <div className="mx-auto max-w-3xl">
+            <h2 className="text-balance text-2xl text-nexus-text sm:text-3xl md:text-4xl">
+              <DecryptText text="AI That Understands How" />{" "}
+              <span className="headline-gradient">
+                <DecryptText text="Your Industry Works" delay={0.15} />
+              </span>
+            </h2>
+            <ScrollFill className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-nexus-subtext">
+              A bank and a car maker do not run on the same rules. Their data, risks, and daily tasks are different. So AI has to fit each one.
+            </ScrollFill>
+            <BlurIn delay={0.4} className="mx-auto mt-4 max-w-2xl text-base font-semibold text-nexus-text">We work with teams in:</BlurIn>
           </div>
-          <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.02em] text-balance text-nexus-text">
-            Your industry.<br />
-            Your <span className="text-nexus-blue">operating reality.</span>
-          </h2>
-          <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-nexus-subtext">
-            Make AI relevant to the decisions your teams make, the systems they depend on and the customers they serve.
-          </p>
         </motion.div>
 
-        {/* Auto-scrolling icon row */}
-        <IndustriesMarquee
-          items={INDUSTRIES}
-          containerProps={v.container}
-          className="mt-16"
-          renderItem={(it, idx) => {
-            const Icon = it.icon;
-            return (
-              <motion.div key={idx} {...v.item} className="w-[150px] shrink-0">
-                <Link to={it.href} className="group flex w-full flex-col items-center text-center">
-                  <span className="h-[5px] w-[5px] rounded-full bg-nexus-cyan" />
-                  <span className="h-[14px] w-px bg-nexus-border" />
-                  <span className="flex h-[62px] w-[62px] items-center justify-center rounded-full border border-nexus-border bg-white transition-colors duration-300 group-hover:border-nexus-cyan group-hover:bg-nexus-tint">
-                    <Icon className="h-6 w-6 text-nexus-blue" strokeWidth={1.5} />
+        {/* catalog grid */}
+        <motion.div {...v.container} className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {INDUSTRIES.map((it) => (
+            <motion.div key={it.label} {...v.item}>
+              <div
+                {...spotlight}
+                className="nx-spotlight nx-scan group relative flex h-full min-h-[84px] items-center justify-between gap-4 overflow-hidden rounded-xl border border-nexus-border bg-nexus-card px-5 py-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-nexus-cyan/60 hover:shadow-[0_14px_30px_-20px_rgb(var(--nx-cyan-rgb)/0.55)]"
+              >
+                <span className="min-w-0">
+                  <span className="block text-base font-bold leading-snug text-nexus-text transition-colors duration-300 group-hover:text-nexus-blue">
+                    {it.label}
                   </span>
-                  <span className="mt-4 text-sm md:text-base font-normal text-nexus-text">{it.label}</span>
-                  <span className="mt-3 flex h-8 w-8 items-center justify-center rounded-full border border-nexus-border text-nexus-muted transition-colors duration-300 group-hover:border-nexus-cyan group-hover:text-nexus-blue">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </Link>
-              </motion.div>
-            );
-          }}
-        />
+                </span>
+              </div>
+            </motion.div>
+          ))}
+        </motion.div>
+
+        <p className="mx-auto mt-10 max-w-3xl text-center text-base leading-relaxed text-nexus-subtext">
+          In the Gulf, our oil and gas, government, and banking clients rely on us as an AI solutions company Middle East and an AI development company Middle East that respects local rules. Each industry has its own rules, tools, and customers. We learn them first, then build. That is what separates a good AI solutions company from a generic vendor.
+        </p>
       </div>
     </section>
   );

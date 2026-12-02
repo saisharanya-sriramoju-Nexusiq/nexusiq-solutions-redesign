@@ -10,9 +10,9 @@ export const whyNodes = [
     content: {
       seoTitle: "Why Choose NexusIQ for AI Transformation | NexusIQ",
       metaDescription: "Move from deciding what AI should do to building the capability to do it. Explore why nexusiq with NexusIQ Solutions.",
-      eyebrow: "Why NexusIQ",
-      heroTitle: "Bring your AI ambition and execution together.",
-      heroSubtitle: "Move from deciding what AI should do to building the capability to do it. NexusIQ connects strategy, product engineering, talent, training and technology around your business priorities.",
+      layout: "why-overview",
+      heroTitle: "Why Businesses Choose NexusIQ as Their AI Partner",
+      heroSubtitle: "Most companies don’t lack AI ideas. They lack a clear plan, the right people, and a way to move from a small test to daily use. NexusIQ helps close that gap. We are an artificial intelligence consulting company that brings strategy, product building, corporate AI training, and specialist talent together, so one team stays with your project from first idea to live use.",
       primaryCta: { text: "Discuss Your Priorities", href: "/company/contact/" },
       subPages: [],
       intro: [],
@@ -21,39 +21,85 @@ export const whyNodes = [
       process: [],
       features: [],
       stats: [],
-      textSections: [
-        {
-          title: "Five services with a shared business focus",
+      page: {
+        stall: {
+          title: "Why Good AI Plans Often Stall",
           paragraphs: [
-            "Work with one partner across five services. Clarify the opportunity, build the application, bring in expertise, develop your workforce and prepare the systems behind it.",
-            "Start with one requirement and connect additional support where the initiative needs it."
+            "AI is moving fast, and it is hard to tell real business value from noise. Leaders tell us the same things again and again: the pilot worked but never scaled, the team lacks AI skills, and nobody is sure how to meet compliance rules.",
+            "We built NexusIQ to fix this. We help you plan, build, train, and staff, with clear scope and honest expectations from day one."
           ]
         },
-        {
-          title: "Experience with everyday operational complexity",
+        stay: {
+          title: "More Than Advice: We Stay Until the Work Is Live",
           paragraphs: [
-            "Our work reaches into the information and processes businesses use every day: invoices, customer messages, material records, equipment images and enterprise knowledge.",
-            "That experience helps us connect an AI capability to the details that determine whether it fits the workflow."
+            "Many firms hand over a slide deck and leave. We work differently. As an AI consulting company, we stay involved until the work runs inside your business. As an AI solutions company, we also build the software, train your team, and supply the talent.",
+            "Start with one need. Add more support only when your project calls for it."
+          ],
+          list: [
+            { label: "Strategy and advice", text: "Where to start, how to stay compliant, and how to grow your AI use over time." },
+            { label: "AI product development", text: "Custom AI apps built to be reliable and ready to scale." },
+            { label: "Live team training", text: "Hands-on sessions led by PhD experts, built around problems your team faces at work." },
+            { label: "Talent deployment", text: "Skilled AI professionals who join your team when you need extra hands." },
+            { label: "Technology and data foundations", text: "Help getting your systems and data ready, so AI has something solid to run on." }
           ]
         },
-        {
-          title: "Product building and workforce development",
+        messy: {
+          title: "We Know the Messy Side of Daily Work",
+          methods: ["Generative AI", "Intelligent automation", "Computer vision", "Predictive AI", "Agentic AI"],
           paragraphs: [
-            "Product engineering and corporate learning are both part of our work. We develop applications such as NexSAA and NexEditor, while helping employees build practical AI and technology skills.",
-            "Bring the people building your systems and the people using them into the same transformation conversation."
+            "AI that looks great in a demo can fall apart inside a real workflow. Our experience comes from the everyday material businesses depend on: invoices, customer messages, material records, equipment images, and internal company knowledge.",
+            "That is why we check how each tool fits your process before we build it. Depending on your goal, that may mean generative AI for documents and support, intelligent automation for repeat tasks, computer vision for images, predictive AI for forecasting, or agentic AI for multi-step work. We pick the method that suits the problem, not the other way around."
           ]
         },
-        {
-          title: "Clear expectations from the first discussion",
+        people: {
+          title: "Your Systems and Your People Need to Grow Together",
           paragraphs: [
-            "Use a free consultation to discuss the requirement and understand the recommended direction. For corporate training, receive a customised course structure at no cost.",
-            "Before delivery starts, agree the scope, responsibilities and commercial terms."
+            "A good tool does little if your team cannot use it with confidence. As an AI transformation company, we treat technology and people as one project. Our engineers build products such as NexSAA and NexEditor, and our trainers help employees pick up practical AI and technology skills.",
+            "For HR and L&D leaders, this means a real plan for AI workforce transformation, not a one-off workshop. We share a suggested course structure at no cost before you commit to anything."
           ]
+        },
+        leadership: {
+          title: "Led by Engineers, Backed by Experience",
+          intro: "Our leadership team has both technical and business depth:",
+          people: [
+            { name: "Yugandhar Yaddala", role: "Chief Executive Officer" },
+            { name: "Balasankararao Sapram", role: "Chief Financial Officer" },
+            { name: "Mahesh Parlapalli", role: "Chief Product Officer" },
+            { name: "Dr. Kishore Konda", role: "Director of AI" },
+            { name: "Ravi Lolla", role: "Vice President, Business Development" }
+          ],
+          closing: "When you work with us, you talk to people who understand both the code and the budget."
+        },
+        buy: {
+          title: "Built for the Way You Buy",
+          headers: ["If you are...", "Here is what you get"],
+          rows: [
+            ["A senior decision-maker", "A clear plan tied to your business goals, with measurable outcomes in mind"],
+            ["A technology or data leader", "Hands-on help with building, joining up systems, and training your team"],
+            ["An L&D or HR leader", "Practical learning programs led by PhD experts"],
+            ["In procurement", "Scope, responsibilities and commercial terms agreed before work starts"],
+            ["An investor or board member", "A responsible, step-by-step AI roadmap you can review and question"]
+          ],
+          after: "We work with startups building a first product, mid-size companies improving operations, and large enterprises and global capability centers (GCCs) that want greater skills in-house. As an AI solutions company serving India, the United States, and the Middle East, we adapt to local business needs and rules."
+        },
+        responsible: {
+          title: "AI That Is Responsible From the Start",
+          paragraph: "Speed matters, but trust matters more. We follow responsible AI practices in every project: checking for bias, planning for compliance, and building systems that serve people as well as the business. We also teach these habits to the teams we train, so good practice stays after we leave."
+        },
+        contact: {
+          title: "What Happens When You Contact Us",
+          intro: "A good AI consulting company should be clear about scope and cost from the start. Here is how we do it:",
+          steps: [
+            { label: "Free consultation.", text: "Tell us what you need. We share the direction we recommend." },
+            { label: "Clear scope.", text: "Before delivery starts, we agree on the work, who does what, and the commercial terms." },
+            { label: "Delivery and support.", text: "We build, train, or place talent, and stay available as your needs change." }
+          ],
+          closing: "No pressure and no surprises, just a clear path forward with a team that has done this before."
         }
-      ],
+      },
       cta: {
-        title: "Fit for your stage of growth",
-        subtitle: "Support for startups building a first product, mid-sized businesses improving operations, and enterprises and GCCs developing broader capability. Shape the engagement around your priorities and the strengths already inside your organisation.",
+        title: "Ready to Turn AI Plans into Real Results?",
+        subtitle: "Whether you need a clear roadmap, a working product, or training your team will actually use, NexusIQ can help. Talk to an artificial intelligence consulting company that stays until the work is live, and a trusted AI transformation company for the people side of change. Book a free talk with our team about your goals.",
         buttonText: "Discuss Your Transformation Goals",
         buttonHref: "/company/contact/"
       }
@@ -121,30 +167,36 @@ export const whyNodes = [
       heroSubtitle: "Build confidence in how AI is used. Connect purpose, permissions, evaluation and human responsibility to the application and the decisions it supports.",
       primaryCta: { text: "Discuss Your AI Governance Needs", href: "/company/contact/?service=ai-consulting" },
       intro: [],
+      capabilitiesLayout: "showcase",
       capabilities: [
         {
           icon: "Compass",
           title: "Define the intended use",
+          image: "/images/governance/cap-1.jpg",
           description: "Specify the job the AI system is there to do. Make its users, supported tasks and limits clear before expanding its role."
         },
         {
           icon: "Lock",
           title: "Control information and actions",
+          image: "/images/governance/cap-2.jpg",
           description: "Give the application access to what it needs. Define source permissions and tool access, including which agent actions require approval."
         },
         {
           icon: "Gauge",
           title: "Evaluate performance in context",
+          image: "/images/governance/cap-3.jpg",
           description: "Assess the system against representative work. Test relevant inputs, uncertain answers and failure cases against criteria that matter to the business."
         },
         {
           icon: "Users",
           title: "Keep people accountable",
+          image: "/images/governance/cap-4.jpg",
           description: "Make responsibility explicit. Identify who reviews exceptions, approves changes and owns the process around the application."
         },
         {
           icon: "TrendingUp",
           title: "Plan for change",
+          image: "/images/governance/cap-5.jpg",
           description: "Keep evaluation relevant as the application evolves. Agree how updates to models, source information and requirements will be reviewed."
         }
       ],
@@ -171,25 +223,34 @@ export const whyNodes = [
       heroTitle: "Build on the technology your business can use.",
       heroSubtitle: "Connect AI capability to the applications, data and platforms around it. We select the approach around your requirements and the environment your teams operate.",
       intro: [],
+      capabilitiesLayout: "tech-variants",
       capabilities: [
         {
           icon: "Brain",
           title: "AI and language applications",
+          image: "/images/technology/tech-1.jpg",
+          tags: ["Document understanding", "Knowledge retrieval", "Conversational interfaces", "Predictive models"],
           description: "Bring together document understanding, knowledge retrieval, conversational interfaces and predictive models to address a defined business need."
         },
         {
           icon: "Mail",
           title: "Enterprise content and communications",
+          image: "/images/technology/tech-2.jpg",
+          tags: ["Azure Communication Services", "Microsoft Copilot", "SharePoint"],
           description: "Our work includes Microsoft Azure Communication Services, Microsoft Copilot and SharePoint-based knowledge sources across different delivery stages. Use the technology conversation to establish what your environment needs."
         },
         {
           icon: "Cpu",
           title: "Application engineering",
+          image: "/images/technology/tech-3.jpg",
+          tags: ["Python", "Node.js", "Next.js", "React", "TypeScript", "MongoDB", ".NET"],
           description: "Our product engineering spans Python, Node.js, Next.js, React, TypeScript, MongoDB and .NET. We connect the application experience with the components behind it."
         },
         {
           icon: "Database",
           title: "Data and cloud learning",
+          image: "/images/technology/tech-4.jpg",
+          tags: ["Azure data platforms", "PySpark", "Cloud data engineering", "MLOps", "LLMOps"],
           description: "Develop internal capability alongside the technology. Our corporate training experience includes Azure data platforms, PySpark, cloud data engineering, MLOps and LLMOps."
         }
       ],

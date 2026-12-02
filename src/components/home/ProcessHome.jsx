@@ -1,126 +1,90 @@
-import { useEffect, useRef } from "react";
-import { motion, useReducedMotion, useInView, useAnimationControls } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-
-const EASE = [0.16, 1, 0.3, 1];
-const D_NODE = 0.5;
-const D_CARD = 0.5;
-const D_LINE = 0.7;
-const HOLD = 1.5;
-
-const HIDDEN_NODE = { opacity: 0, y: 14, scale: 0.9 };
-const SHOWN_NODE = { opacity: 1, y: 0, scale: 1 };
-const HIDDEN_CARD = { opacity: 0, y: 18 };
-const SHOWN_CARD = { opacity: 1, y: 0 };
-const HIDDEN_LINE = { scaleX: 0 };
-const SHOWN_LINE = { scaleX: 1 };
-const HIDDEN_BTN = { opacity: 0, y: 16 };
-const SHOWN_BTN = { opacity: 1, y: 0 };
+import { EASE, DecryptText, spotlight } from "./starterMotion";
+import MascotAccent from "@/components/mascot/MascotAccent";
 
 const STEPS = [
   {
     num: "01",
-    title: "Understand",
-    description:
-      "Find the business problem, the workflow friction and the outcome that matters.",
+    title: "Step 1: Understand.",
+    description: "We find the business problem, the workflow pain, and the result that matters most.",
   },
   {
     num: "02",
-    title: "Define",
-    description:
-      "Choose the use case, agree the scope and decide how success will be evaluated.",
+    title: "Step 2: Plan.",
+    description: "We choose the use case, agree on the scope, and decide how success will be measured.",
   },
   {
     num: "03",
-    title: "Deliver",
-    description:
-      "Build with feedback, validate against the agreed criteria and prepare teams for adoption.",
+    title: "Step 3: Build.",
+    description: "We create the solution and test it with the people who will use it.",
+  },
+  {
+    num: "04",
+    title: "Step 4: Adopt.",
+    description: "We train your team, support the launch, and help the tool become part of daily work.",
   },
 ];
 
-const wait = (ms) => new Promise((r) => setTimeout(r, ms));
-const raf2 = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+/** Progress (0..1 along the timeline) at which the line reaches step i. */
+const reach = (i) => 0.04 + i * 0.26;
+
+/** One step: its node pops and fills when the drawn line reaches it, then its card rises in. */
+function Step({ s, i, progress, reduce }) {
+  const t = reach(i);
+  const nodeOpacity = useTransform(progress, [t - 0.12, t], [0, 1]);
+  const nodeScale = useTransform(progress, [t - 0.12, t], [0.85, 1]);
+  const fill = useTransform(progress, [t, t + 0.1], [0, 1]);
+  const cardOpacity = useTransform(progress, [t, t + 0.14], [0, 1]);
+  const cardY = useTransform(progress, [t, t + 0.14], [24, 0]);
+
+  return (
+    <div className="flex flex-col items-center md:items-stretch">
+      {/* Timeline node */}
+      <motion.div
+        style={reduce ? undefined : { opacity: nodeOpacity, scale: nodeScale }}
+        className="relative flex h-16 w-16 items-center justify-center rounded-full border border-nexus-cyan bg-nexus-card font-mono text-base font-bold text-nexus-text"
+      >
+        <motion.span
+          aria-hidden="true"
+          style={reduce ? undefined : { opacity: fill }}
+          className="absolute inset-0 rounded-full bg-nexus-cyan/15"
+        />
+        {/* pulse ring that starts once the line has arrived */}
+        <motion.span
+          aria-hidden="true"
+          style={reduce ? { opacity: 0 } : { opacity: fill }}
+          className="nx-ping absolute inset-0 rounded-full border border-nexus-cyan"
+        />
+        <span className="relative">{s.num}</span>
+      </motion.div>
+
+      {/* Card */}
+      <motion.div
+        style={reduce ? undefined : { opacity: cardOpacity, y: cardY }}
+        {...spotlight}
+        className="nx-card nx-spotlight nx-scan mt-6 w-full overflow-hidden p-6"
+      >
+        <h3 className="font-heading text-lg font-semibold text-nexus-text md:text-xl">{s.title}</h3>
+        <p className="mt-2 text-sm leading-relaxed text-nexus-subtext md:text-base">{s.description}</p>
+      </motion.div>
+    </div>
+  );
+}
 
 export default function ProcessHome() {
   const reduce = useReducedMotion();
-  const ref = useRef(null);
-  const inView = useInView(ref, { amount: 0.2 });
+  const timelineRef = useRef(null);
 
-  const nodeC = [useAnimationControls(), useAnimationControls(), useAnimationControls()];
-  const cardC = [useAnimationControls(), useAnimationControls(), useAnimationControls()];
-  const lineC = [useAnimationControls(), useAnimationControls()];
-  const btnC = useAnimationControls();
-  const buttonShown = useRef(false);
-
-  useEffect(() => {
-    // Reduced motion: show the finished state once, no looping.
-    if (reduce) {
-      nodeC.forEach((c) => c.set(SHOWN_NODE));
-      cardC.forEach((c) => c.set(SHOWN_CARD));
-      lineC.forEach((c) => c.set(SHOWN_LINE));
-      btnC.set(SHOWN_BTN);
-      buttonShown.current = true;
-      return;
-    }
-
-    // Scrolled out of view: reset the looping elements to their hidden start,
-    // so re-entering replays from the beginning. The button is left untouched.
-    if (!inView) {
-      nodeC.forEach((c) => c.set(HIDDEN_NODE));
-      cardC.forEach((c) => c.set(HIDDEN_CARD));
-      lineC.forEach((c) => c.set(HIDDEN_LINE));
-      return;
-    }
-
-    let cancelled = false;
-
-    const playOnce = async () => {
-      // Instant, invisible reset: set hidden with no transition, force a reflow,
-      // then re-enable transitions before replaying.
-      await Promise.all([
-        ...nodeC.map((c) => c.set(HIDDEN_NODE)),
-        ...cardC.map((c) => c.set(HIDDEN_CARD)),
-        ...lineC.map((c) => c.set(HIDDEN_LINE)),
-      ]);
-      await raf2();
-
-      // Step 1 — node 1 + card 1 appear, line begins drawing toward node 2.
-      nodeC[0].start({ ...SHOWN_NODE, transition: { duration: D_NODE, ease: EASE } });
-      cardC[0].start({ ...SHOWN_CARD, transition: { duration: D_CARD, ease: EASE } });
-      lineC[0].start({ ...SHOWN_LINE, transition: { duration: D_LINE, ease: EASE } });
-      await wait(D_LINE * 1000); // line reaches node 2
-
-      // Step 2 — node 2 + card 2 appear, line continues toward node 3 (continuous handoff).
-      nodeC[1].start({ ...SHOWN_NODE, transition: { duration: D_NODE, ease: EASE } });
-      cardC[1].start({ ...SHOWN_CARD, transition: { duration: D_CARD, ease: EASE } });
-      lineC[1].start({ ...SHOWN_LINE, transition: { duration: D_LINE, ease: EASE } });
-      await wait(D_LINE * 1000); // line reaches node 3
-
-      // Step 3 — node 3 + card 3 appear; button reveals once, then stays permanently.
-      nodeC[2].start({ ...SHOWN_NODE, transition: { duration: D_NODE, ease: EASE } });
-      cardC[2].start({ ...SHOWN_CARD, transition: { duration: D_CARD, ease: EASE } });
-      if (!buttonShown.current) {
-        btnC.start({ ...SHOWN_BTN, transition: { duration: 0.5, ease: EASE } });
-        buttonShown.current = true;
-      }
-      await wait(Math.max(D_NODE, D_CARD) * 1000); // let the step settle
-      await wait(HOLD * 1000); // hold the fully-revealed state
-    };
-
-    (async () => {
-      while (!cancelled) await playOnce();
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [inView, reduce]);
+  // 0 when the timeline top is 78% down the viewport, 1 when its bottom reaches 62%
+  const { scrollYProgress } = useScroll({ target: timelineRef, offset: ["start 78%", "end 62%"] });
+  const lineScale = useTransform(scrollYProgress, [reach(0), reach(3)], [0, 1]);
 
   const fadeUp = (delay) =>
     reduce
-      ? { initial: { opacity: 1, y: 0 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } }
+      ? {}
       : {
           initial: { opacity: 0, y: 16 },
           whileInView: { opacity: 1, y: 0 },
@@ -129,97 +93,58 @@ export default function ProcessHome() {
         };
 
   return (
-    <section
-      ref={ref}
-      id="process"
-      className="process-home relative overflow-hidden bg-nexus-surface section-pad"
-    >
-
-      {/* Content */}
+    <section id="process" className="process-home relative overflow-hidden bg-nexus-bg section-pad">
+      {/* mascot in the empty side gutter beside the heading (wide screens only) */}
+      <MascotAccent pose="calendar" side="right" className="absolute top-20 right-[2.5%] hidden min-[1180px]:block" imgClass="h-[190px]" />
       <div className="page-container relative z-10">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">
-          <motion.p
-            {...fadeUp(0)}
-            className="text-xs font-medium uppercase tracking-[0.28em] text-nexus-muted"
-          >
-            From opportunity to adoption
-          </motion.p>
-
-          <motion.h2
-            {...fadeUp(0.08)}
-            className="mt-6 font-heading text-section-title font-semibold tracking-[-0.02em] text-nexus-text"
-          >
-            Move from possibility to
+          <h2 className="font-heading text-section-title font-semibold tracking-[-0.02em] text-nexus-text">
+            <DecryptText text="A Clear Path from" />
             <br />
-            <span className="text-nexus-blue">a plan you can act on.</span>
-          </motion.h2>
+            <span className="headline-gradient">
+              <DecryptText text="First Idea to Daily Use" delay={0.2} />
+            </span>
+          </h2>
 
           <motion.p
-            {...fadeUp(0.16)}
+            {...fadeUp(0.2)}
             className="mx-auto mt-6 max-w-[760px] text-body font-normal leading-relaxed text-nexus-subtext md:max-w-[820px]"
           >
-            An AI initiative needs more than a compelling demo. Align the business problem, the data and
-            the people who will use the solution.
+            A good plan matters more than a flashy demo. This is how we work with you:
           </motion.p>
         </div>
 
-        {/* Connector timeline + cards */}
-        <div className="relative mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8 lg:mt-28">
-          {/* Connecting lines (desktop/tablet only) — sit behind circles, at circle vertical center (top-8 = 32px) */}
-          <motion.div
-            aria-hidden
-            initial={HIDDEN_LINE}
-            animate={lineC[0]}
-            style={{ transformOrigin: "left center", willChange: "transform, opacity" }}
-            className="absolute left-8 top-8 hidden h-[1.5px] w-[calc(33.3333%+10.67px)] bg-nexus-cyan/50 md:block"
+        {/* Scroll-drawn connector timeline + cards */}
+        <div ref={timelineRef} className="relative mt-20 grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-8 lg:mt-28">
+          {/* base track, always faintly visible (desktop/tablet only) */}
+          <div
+            aria-hidden="true"
+            className="absolute left-8 top-8 hidden h-[1.5px] w-[calc(75%+24px)] bg-nexus-border md:block"
           />
+          {/* the line that draws itself as you scroll */}
           <motion.div
-            aria-hidden
-            initial={HIDDEN_LINE}
-            animate={lineC[1]}
-            style={{ transformOrigin: "left center", willChange: "transform, opacity" }}
-            className="absolute left-[calc(33.3333%+42.67px)] top-8 hidden h-[1.5px] w-[calc(33.3333%+10.67px)] bg-nexus-cyan/50 md:block"
+            aria-hidden="true"
+            style={{ scaleX: reduce ? 1 : lineScale, transformOrigin: "left center" }}
+            className="absolute left-8 top-8 hidden h-[2px] w-[calc(75%+24px)] bg-gradient-to-r from-nexus-cyan to-nexus-orange md:block"
           />
 
           {STEPS.map((s, i) => (
-            <div key={s.num} className="flex flex-col items-center md:items-stretch">
-              {/* Timeline node */}
-              <motion.div
-                initial={HIDDEN_NODE}
-                animate={nodeC[i]}
-                style={{ willChange: "transform, opacity" }}
-                className="flex h-16 w-16 items-center justify-center rounded-full border border-nexus-cyan bg-white font-mono text-base font-bold text-nexus-text"
-              >
-                {s.num}
-              </motion.div>
-
-              {/* Card */}
-              <motion.div
-                initial={HIDDEN_CARD}
-                animate={cardC[i]}
-                style={{ willChange: "transform, opacity" }}
-                className="nx-card mt-6 w-full p-6"
-              >
-                <h3 className="font-heading text-lg md:text-xl font-semibold text-nexus-text">{s.title}</h3>
-                <p className="mt-2 text-sm md:text-base leading-relaxed text-nexus-subtext">{s.description}</p>
-              </motion.div>
-            </div>
+            <Step key={s.num} s={s} i={i} progress={scrollYProgress} reduce={reduce} />
           ))}
         </div>
 
-        {/* Our Approach button — centered under all three cards */}
-        <motion.div
-          initial={HIDDEN_BTN}
-          animate={btnC}
-          style={{ willChange: "transform, opacity" }}
-          className="mt-8 flex justify-center"
-        >
+        <motion.p {...fadeUp(0)} className="mx-auto mt-10 max-w-3xl text-center text-base leading-relaxed text-nexus-subtext">
+          If you are searching for an AI consulting firm in the USA that stays with you after launch, this is the approach we follow.
+        </motion.p>
+
+        {/* Our Approach button */}
+        <motion.div {...fadeUp(0)} className="mt-8 flex justify-center">
           <Link
             to="/why-nexusiq/our-approach"
             className="btn-outline-navy group inline-flex items-center gap-2 px-8 py-4 text-lg font-medium"
           >
-            Our Approach
+            See Our Approach
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </motion.div>

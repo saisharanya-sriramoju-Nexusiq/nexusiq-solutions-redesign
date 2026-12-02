@@ -6,7 +6,7 @@ export default function SiteLayout() {
   return (
     <div className="min-h-screen bg-nexus-bg">
       <Navbar />
-      <main>
+      <main className="overflow-x-clip">
         <Outlet />
       </main>
       <Footer />

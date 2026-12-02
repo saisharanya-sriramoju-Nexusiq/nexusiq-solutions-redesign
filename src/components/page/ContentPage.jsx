@@ -12,6 +12,8 @@ import SubPageGrid from "./SubPageGrid";
 import FaqSection from "./FaqSection";
 import CTASection from "@/components/home/CTASection";
 import CinematicCTA from "@/components/ui/CinematicCTA";
+import WhyNexusIQOverview from "@/components/why/WhyNexusIQOverview";
+import WhySubPage from "@/components/why/WhySubPage";
 
 export default function ContentPage({ content, breadcrumb = [] }) {
   useEffect(() => {
@@ -34,6 +36,13 @@ export default function ContentPage({ content, breadcrumb = [] }) {
         <p className="text-nexus-muted">Page content is being prepared.</p>
       </div>
     );
+  }
+
+  if (content.layout === "why-overview") {
+    return <WhyNexusIQOverview content={content} breadcrumb={breadcrumb} />;
+  }
+  if (content.layout === "why-sub") {
+    return <WhySubPage content={content} breadcrumb={breadcrumb} />;
   }
 
   const {

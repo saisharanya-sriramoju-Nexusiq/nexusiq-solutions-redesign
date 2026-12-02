@@ -1,7 +1,5 @@
 import { useEffect } from "react";
-import { Link } from "react-router-dom";
 import {
-  ArrowRight,
   Car,
   Factory,
   Landmark,
@@ -12,16 +10,16 @@ import {
   Building2,
   ShieldCheck,
 } from "lucide-react";
-import { motion } from "framer-motion";
 import CTASection from "@/components/home/CTASection";
-import PageHero from "@/components/page/PageHero";
-
-const EASE = [0.16, 1, 0.3, 1];
+import IndustriesHero from "@/components/industries/IndustriesHero";
+import IndustriesCarousel from "@/components/industries/IndustriesCarousel";
 
 const INDUSTRIES = [
   {
     num: "01",
     title: "Automotive",
+    bg: "#E6F0FF",
+    fg: "#2F6FDE",
     icon: Car,
     href: "/industries/automotive/",
     description:
@@ -31,6 +29,8 @@ const INDUSTRIES = [
   {
     num: "02",
     title: "Manufacturing",
+    bg: "#E4F6EE",
+    fg: "#1E9A6B",
     icon: Factory,
     href: "/industries/manufacturing/",
     description:
@@ -40,6 +40,8 @@ const INDUSTRIES = [
   {
     num: "03",
     title: "Banking and Financial Services",
+    bg: "#FCE9F6",
+    fg: "#C0489E",
     icon: Landmark,
     href: "/industries/banking-financial-services/",
     description:
@@ -49,6 +51,8 @@ const INDUSTRIES = [
   {
     num: "04",
     title: "Technology",
+    bg: "#EAE8FF",
+    fg: "#5B52D6",
     icon: Cpu,
     href: "/industries/technology/",
     description:
@@ -58,6 +62,8 @@ const INDUSTRIES = [
   {
     num: "05",
     title: "Healthcare and Life Sciences",
+    bg: "#FFF1E3",
+    fg: "#D9731A",
     icon: HeartPulse,
     href: "/industries/healthcare-life-sciences/",
     description:
@@ -67,6 +73,8 @@ const INDUSTRIES = [
   {
     num: "06",
     title: "Retail and Consumer",
+    bg: "#FFE9EC",
+    fg: "#D6455D",
     icon: ShoppingBag,
     href: "/industries/retail-consumer/",
     description:
@@ -76,6 +84,8 @@ const INDUSTRIES = [
   {
     num: "07",
     title: "Oil and Gas",
+    bg: "#FFF6D9",
+    fg: "#B88A00",
     icon: Flame,
     href: "/industries/oil-gas/",
     description:
@@ -85,6 +95,8 @@ const INDUSTRIES = [
   {
     num: "08",
     title: "Enterprise Services",
+    bg: "#EEF0F4",
+    fg: "#4A5568",
     icon: Building2,
     href: "/industries/enterprise-services/",
     description:
@@ -94,6 +106,8 @@ const INDUSTRIES = [
   {
     num: "09",
     title: "Government and Public Sector",
+    bg: "#E3F4FA",
+    fg: "#1B8CB0",
     icon: ShieldCheck,
     href: "/industries/government-public-sector/",
     description:
@@ -116,62 +130,13 @@ export default function IndustriesPage() {
 
   return (
     <>
-      <PageHero
-        eyebrow="INDUSTRIES"
-        title={<>AI built around the <span className="headline-gradient">realities of your industry.</span></>}
+      <IndustriesHero
         subtitle="Your processes, information and people shape what AI needs to do. Explore relevant applications across industries and connect them to your organisation’s next priority."
-        breadcrumb={[{ label: "Home", href: "/" }, { label: "Industries" }]}
+        ctaText="Discuss your priorities"
+        ctaHref="/company/contact/"
       />
 
-      {/* Industries Grid */}
-      <section className="bg-nexus-bg section-pad">
-        <div className="page-container">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {INDUSTRIES.map((ind, i) => {
-              const IconComponent = ind.icon;
-              return (
-                <motion.div
-                  key={ind.num}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ duration: 0.5, delay: i * 0.06, ease: EASE }}
-                  className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-nexus-border bg-nexus-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-nexus-cyan/40 hover:shadow-[0_8px_24px_rgba(0,22,90,0.08)]"
-                >
-                  <div className="relative">
-                    <div className="mb-6 flex items-center justify-between">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-nexus-border bg-nexus-surface text-nexus-blue transition-colors group-hover:border-nexus-cyan/40 group-hover:bg-nexus-cyan/10">
-                        <IconComponent className="h-6 w-6" />
-                      </div>
-                      <span className="font-mono text-xs font-semibold text-nexus-muted/60 tracking-wider">
-                        {ind.num}
-                      </span>
-                    </div>
-
-                    <h3 className="font-heading text-lg md:text-xl lg:text-2xl font-bold text-nexus-navy group-hover:text-nexus-blue transition-colors">
-                      {ind.title}
-                    </h3>
-
-                    <p className="mt-4 text-sm md:text-base leading-relaxed text-nexus-subtext">
-                      {ind.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-8 pt-4 border-t border-nexus-border/60">
-                    <Link
-                      to={ind.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-nexus-blue transition-transform group-hover:translate-x-1"
-                    >
-                      {ind.cta}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
+      <IndustriesCarousel items={INDUSTRIES} />
 
       {/* Bottom CTA */}
       <CTASection

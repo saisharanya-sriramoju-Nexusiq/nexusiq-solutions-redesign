@@ -16,6 +16,10 @@ import InsightsPage from '@/pages/InsightsPage';
 import CompanyPage from '@/pages/CompanyPage';
 import ServicesPage from '@/pages/ServicesPage';
 import SolutionsPage from '@/pages/SolutionsPage';
+import MascotAnimations from '@/pages/MascotAnimations';
+import MenuConcepts from '@/pages/MenuConcepts';
+import StallConcepts from '@/pages/StallConcepts';
+import SolutionsConcepts from '@/pages/SolutionsConcepts';
 import IndustriesPage from '@/pages/IndustriesPage';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
@@ -55,6 +59,10 @@ const AuthenticatedApp = () => {
       <Route element={<SiteLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/why-nexusiq/*" element={<ContentRoutePage basePath="/why-nexusiq" />} />
+        <Route path="/mascot-animations" element={<MascotAnimations />} />
+        <Route path="/menu-concepts" element={<MenuConcepts />} />
+        <Route path="/stall-concepts" element={<StallConcepts />} />
+        <Route path="/solutions-concepts" element={<SolutionsConcepts />} />
         <Route path="/solutions" element={<SolutionsPage />} />
         <Route path="/solutions/*" element={<ContentRoutePage basePath="/solutions" />} />
         <Route path="/services" element={<ServicesPage />} />

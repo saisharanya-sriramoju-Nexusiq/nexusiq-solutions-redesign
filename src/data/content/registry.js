@@ -9,6 +9,10 @@ const map = new Map();
 
 // Why NexusIQ — the rich "Why NexusIQ" page is the section landing.
 flattenSection(whyNodes.slice(1), "/why-nexusiq", "Why NexusIQ", map, whyNodes[0].content);
+// Sub-pages of Why NexusIQ use the animated, interactive page layout.
+for (const [path, value] of map) {
+  if (path.startsWith("/why-nexusiq/")) map.set(path, { ...value, layout: "why-sub" });
+}
 
 // Solutions overview aligned with Page 08 Solutions copy deck
 const solutionsOverview = {

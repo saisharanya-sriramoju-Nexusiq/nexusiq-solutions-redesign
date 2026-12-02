@@ -19,7 +19,7 @@ export default function PageHero({
       {/* Breadcrumb — left-aligned, sits just below the navbar */}
       {breadcrumb.length > 0 && (
         <div className="page-container relative z-10 mb-6 sm:mb-8">
-          <nav className="flex flex-wrap items-center gap-1.5 text-xs text-nexus-muted">
+          <nav className="flex flex-wrap items-center justify-start gap-1.5 text-xs text-nexus-muted">
             {breadcrumb.map((b, i) => (
               <span key={i} className="flex items-center gap-1.5">
                 {i > 0 && <ChevronRight className="h-3 w-3 text-nexus-muted" />}
@@ -34,31 +34,31 @@ export default function PageHero({
         </div>
       )}
 
-      {/* Main content — left-aligned */}
-      <div className="page-container relative z-10 w-full text-left">
+      {/* Main content — centred */}
+      <div className="page-container relative z-10 w-full text-center">
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: EASE }}
         >
           {eyebrow && (
-            <div className="mb-3 sm:mb-4 flex items-center justify-start gap-2.5 text-xs font-semibold tracking-[0.2em] uppercase text-nexus-muted">
+            <div className="data-label mb-3 sm:mb-4 flex items-center justify-center gap-2.5">
               <span>{eyebrow}</span>
             </div>
           )}
 
-          <h1 className="heading-bar max-w-[900px] font-heading text-page-title font-semibold leading-[1.12] tracking-[-0.02em] text-nexus-text text-balance">
+          <h1 className="heading-bar mx-auto max-w-[900px] font-heading text-page-title font-semibold leading-[1.12] tracking-[-0.02em] text-nexus-text text-balance">
             {typeof title === "string" ? <span>{title}</span> : title}
           </h1>
 
           {subtitle && (
-            <p className="mt-4 sm:mt-5 max-w-[720px] text-sm md:text-base font-normal leading-[1.65] text-nexus-subtext text-pretty">
+            <p className="mx-auto mt-4 sm:mt-5 max-w-[720px] text-sm md:text-base font-normal leading-[1.65] text-nexus-subtext text-pretty">
               {subtitle}
             </p>
           )}
 
           {(primaryCta || secondaryCta) && (
-            <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-start gap-3.5 sm:gap-4">
+            <div className="mt-6 sm:mt-7 flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
               {primaryCta && (
                 <Link
                   to={primaryCta.href}
@@ -89,13 +89,13 @@ export default function PageHero({
           )}
 
           {supportingText && (
-            <p className="mt-3.5 sm:mt-4 max-w-xl text-[11px] sm:text-xs leading-relaxed text-nexus-muted">
+            <p className="mx-auto mt-3.5 sm:mt-4 max-w-xl text-[11px] sm:text-xs leading-relaxed text-nexus-muted">
               {supportingText}
             </p>
           )}
 
           {children && (
-            <div className="mt-6 sm:mt-8 flex flex-col items-start">
+            <div className="mt-6 sm:mt-8 flex flex-col items-center">
               {children}
             </div>
           )}

@@ -4,6 +4,8 @@ import { ArrowRight } from "lucide-react";
 import { useHomeVariants } from "@/lib/homeMotion";
 import MagneticButton from "@/components/ui/MagneticButton";
 import CtaCard from "@/components/ui/CtaCard";
+import { DecryptText } from "./starterMotion";
+import MascotAccent from "@/components/mascot/MascotAccent";
 
 export default function CTASection({
   eyebrow = "Your next step",
@@ -15,9 +17,10 @@ export default function CTASection({
   const v = useHomeVariants();
   return (
     <section className="relative bg-white section-pad">
+      <MascotAccent pose="success" side="right" delay={0.2} className="absolute bottom-10 right-[2.5%] z-20 hidden min-[1180px]:block" imgClass="h-[230px]" />
       <div className="page-container">
         <motion.div {...v.cta}>
-          <CtaCard eyebrow={eyebrow} title={title} subtitle={subtitle}>
+          <CtaCard eyebrow={eyebrow} title={<DecryptText text={title} />} subtitle={subtitle}>
             <MagneticButton>
               <Link
                 to={buttonHref}

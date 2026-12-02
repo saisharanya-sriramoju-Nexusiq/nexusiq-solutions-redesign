@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Plus, Minus } from "lucide-react";
+import { DecryptText } from "@/components/home/starterMotion";
+import MascotAccent from "@/components/mascot/MascotAccent";
 
 export default function FaqSection({
   kicker = "FAQ",
@@ -9,6 +11,7 @@ export default function FaqSection({
   items = [],
   bg = "bg-nexus-surface",
   id,
+  mascot,
 }) {
   const [openIndex, setOpenIndex] = useState(null);
 
@@ -30,13 +33,14 @@ export default function FaqSection({
               </div>
             )}
             <h2 className="heading-bar font-heading text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-[-0.02em] text-nexus-text leading-[1.16]">
-              <span>{title}</span>
+              <DecryptText text={title} />
             </h2>
             {subtitle && (
               <p className="mt-4 text-sm leading-relaxed text-nexus-muted max-w-sm">
                 {subtitle}
               </p>
             )}
+            {mascot && <MascotAccent pose={mascot} side="left" className="mt-10 hidden lg:block" imgClass="h-[250px]" />}
           </div>
 
           {/* Right Column: FAQ rows with hairline borders */}
@@ -47,8 +51,12 @@ export default function FaqSection({
               const answer = f.a || f.answer;
 
               return (
-                <div
+                <motion.div
                   key={i}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: i * 0.08 }}
                   className={`relative transition-colors ${isOpen ? "before:absolute before:left-0 before:top-0 before:h-full before:w-[3px] before:bg-nexus-cyan" : ""}`}
                 >
                   <button
@@ -82,7 +90,7 @@ export default function FaqSection({
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </motion.div>
               );
             })}
           </div>

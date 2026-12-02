@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Link } from "react-router-dom";
 import {
   ChevronLeft, ChevronRight,
   Brain, Sparkles, Bot, Workflow, LineChart, Eye, Database, Users,
@@ -102,8 +101,7 @@ export default function SolutionsOrbital() {
                       animate={{ scale: isFocus ? 1.08 : 1, opacity: tierOpacity(dist) }}
                       transition={{ duration: 0.8, ease: EASE }}
                     >
-                      <Link
-                        to={s.href}
+                      <div
                         onMouseEnter={() => setHovered(i)}
                         onMouseLeave={() => setHovered(null)}
                         className={
@@ -117,8 +115,7 @@ export default function SolutionsOrbital() {
                           <s.icon className="h-4 w-4" strokeWidth={1.75} />
                         </div>
                         <div className="text-sm font-semibold leading-tight text-nexus-text">{s.label}</div>
-                        <div className="mt-1 text-[11px] leading-tight text-nexus-muted">{s.tagline}</div>
-                      </Link>
+                      </div>
                     </motion.div>
                   </motion.div>
                 </div>
